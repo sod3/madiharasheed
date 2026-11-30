@@ -1,6 +1,6 @@
 # Madiha Rasheed
 
-An editorial portfolio and learning site built with the Next.js App Router, React, and TypeScript. MongoDB stores published content, inquiries, reviews, and subscriptions. Vercel Blob stores media uploaded from the editor.
+A writing and learning site built with the Next.js App Router, React, and TypeScript. MongoDB stores published content, inquiries, reviews, and subscriptions. Vercel Blob stores media uploaded from the editor.
 
 ## Develop locally
 
@@ -21,8 +21,10 @@ Copy `.env.example` to `.env.local` to connect services and set `SITE_URL` to yo
 
 Sign in at `/admin` with the configured editor credentials. Use Website settings to update the homepage, author biography, authorized portrait, impact figures, and public contact information. The built-in profile records live in `lib/profile-data.ts`, and the Social Impact project details and default figures live in `lib/impact-data.ts`.
 
-- Add experience records with an organization, dates, role type, contributions, outcomes, and skills. Use the public visibility control when each entry is ready.
+- Add experience, education, volunteering, and credentials for the About page. Use the public visibility control when each entry is ready.
+- Use **Sessions & workshops** for talks, discussions, and standalone workshops. Enter dates in UTC. If registration is open, add a registration URL or leave it blank to take inquiries through Contact. Published sessions move into the archive after they end.
 - Add published courses, curriculum modules, and batches in the editor. An open course with a configured WhatsApp number can redirect visitors to a prefilled registration message. Record confirmed participants in the editor.
+- Existing courses with the **In-person workshop** format are listed on Sessions and keep their course URLs and registration flows.
 - Use the editor’s invitation link to request a review from a verified participant. Reviews and article comments appear after approval.
 - Publish approved writing in English or Urdu. Separate paragraphs with blank lines and start section headings with `## `. Longer articles with multiple headings get a table of contents. Use the visibility control or a future UTC publication time to schedule publication.
 - Manage contact messages in Inquiries and opt-in subscriptions in Subscribers.

@@ -56,7 +56,7 @@ export function Header({ title, links, current }: {
             <Link key={link.href} href={link.href} aria-current={link.href === current ? "page" : undefined} prefetch={false}>{link.label}</Link>
           ))}
         </nav>
-        <Link href="/contact" className="button small header-contact" aria-current={contact} prefetch={false}>Get in touch</Link>
+        <Link href="/contact" className="button small outline header-contact" aria-current={contact} prefetch={false}>Get in touch</Link>
         <button
           ref={trigger}
           type="button"

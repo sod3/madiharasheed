@@ -2,10 +2,10 @@ import Link from "next/link";
 import { ChevronDown, Download, ExternalLink } from "lucide-react";
 import type { Row } from "@/db";
 import { collection } from "@/lib/content";
-import { href, text, type Settings } from "@/lib/domain";
+import { href, stars, text, type Settings } from "@/lib/domain";
 import { impactCases, impactFigures } from "@/lib/impact-data";
 import { coreCompetencies } from "@/lib/profile-data";
-import { Breadcrumb, Copy, Empty, Photo, SectionHead } from "./editorial";
+import { Breadcrumb, Copy, Photo, SectionHead } from "./editorial";
 import { LineArt } from "./line-art";
 
 function OrganizationLogo({ image, title }: { image: unknown; title: string }) {
@@ -18,7 +18,7 @@ function OrganizationLogo({ image, title }: { image: unknown; title: string }) {
   );
 }
 
-export function Organizations({ rows }: { rows: Row[] }) {
+function Organizations({ rows }: { rows: Row[] }) {
   return (
     <ul className="organization-roster">
       {rows.map((row) => (
@@ -42,30 +42,29 @@ const roleLabels: Record<string, string> = {
   volunteering: "Community & volunteering",
 };
 
-export function WorkEntry({ row, heading, compact = false }: { row: Row; heading?: string; compact?: boolean }) {
+function WorkEntry({ row }: { row: Row }) {
   const title = text(row, "title");
   const organization = text(row, "organization");
   const skills = text(row, "skills").split(/\r?\n/).filter(Boolean);
   return (
-    <article className={compact ? "work-entry compact" : "work-entry"} id={"role-" + row.id} data-reveal="">
+    <article className="work-entry" id={"role-" + row.id} data-reveal="">
       <div className="work-entry-head">
         <OrganizationLogo image={row.logo} title={organization || title} />
         <div>
           <p className="eyebrow">{organization || roleLabels[text(row, "kind")] || "Experience"}</p>
-          <h3>{heading || title}</h3>
-          {heading && <p className="work-role">{title}</p>}
+          <h3>{title}</h3>
           {row.date_label && <p className="meta">{row.date_label}</p>}
         </div>
       </div>
       {row.impact && <p className="work-result">{row.impact}</p>}
-      {(row.body || row.image || skills.length > 0 || href(row.url)) && (
+      {(row.body || row.image || row.location || skills.length > 0 || href(row.url)) && (
         <details className="disclosure">
           <summary>
-            {compact ? "Project details" : "Role details"}
-            <span className="sr"> for {heading || title}</span>
+            Role details<span className="sr"> for {title}</span>
             <ChevronDown size={18} aria-hidden="true" />
           </summary>
           <div className="disclosure-body">
+            {row.location && <p className="meta">{row.location}</p>}
             <Copy source={row.body} />
             {!!skills.length && (
               <ul className="skill-list" aria-label="Skills developed">
@@ -81,37 +80,39 @@ export function WorkEntry({ row, heading, compact = false }: { row: Row; heading
   );
 }
 
-export function Timeline({ rows }: { rows: Row[] }) {
+export function Timeline({ rows, certificates = false }: { rows: Row[]; certificates?: boolean }) {
   return (
     <ol className="journey-timeline">
-      {rows.map((row) => (
-        <li key={row.id} data-reveal="">
-          <p className="eyebrow">{row.date_label || row.category}</p>
-          <h3>{row.title}</h3>
-          {row.issuer && <p className="meta">{row.issuer}</p>}
-          {(row.body || row.signatory || href(row.url)) && (
-            <details className="disclosure">
-              <summary>Details<span className="sr"> for {row.title}</span><ChevronDown size={18} aria-hidden="true" /></summary>
-              <div className="disclosure-body">
-                <Copy source={row.body} />
-                {row.signatory && <p className="meta">{row.signatory}</p>}
-                {href(row.url) && <a className="text-link" href={href(row.url)} target="_blank" rel="noreferrer">View source</a>}
-              </div>
-            </details>
-          )}
-        </li>
-      ))}
+      {rows.map((row) => {
+        const certificate = certificates && href(row.image);
+        return (
+          <li key={row.id} data-reveal="">
+            {(row.date_label || row.category) && <p className="eyebrow">{row.date_label || row.category}</p>}
+            <h3>{row.title}</h3>
+            {row.issuer && <p className="meta">{row.issuer}</p>}
+            {(row.body || row.signatory || href(row.url) || certificate) && (
+              <details className="disclosure">
+                <summary>Details<span className="sr"> for {row.title}</span><ChevronDown size={18} aria-hidden="true" /></summary>
+                <div className="disclosure-body">
+                  <Copy source={row.body} />
+                  {row.signatory && <p className="meta">{row.signatory}</p>}
+                  {href(row.url) && <a className="text-link" href={href(row.url)} target="_blank" rel="noreferrer">View source</a>}
+                  {certificate && <div className="record-photo"><Photo src={certificate} alt={text(row, "alt") || text(row, "title")} /></div>}
+                </div>
+              </details>
+            )}
+          </li>
+        );
+      })}
     </ol>
   );
 }
 
-export function StoryVisual({ portrait, alt }: { portrait: string; alt: string }) {
+export function StoryVisual({ portrait, alt, priority = false }: { portrait: string; alt: string; priority?: boolean }) {
   return portrait ? (
-    <figure className="story-visual photo"><Photo src={portrait} alt={alt} /></figure>
+    <figure className="story-visual"><Photo src={portrait} alt={alt} hero={priority} /></figure>
   ) : (
-    <div className="story-visual geometry" aria-hidden="true">
-      <LineArt motif="orbits" />
-    </div>
+    <figure className="story-visual editorial-photo"><Photo src="/images/writing-workshop.webp" hero={priority} /></figure>
   );
 }
 
@@ -125,16 +126,19 @@ export function BioLinks({ site }: { site: Settings }) {
 }
 
 export async function About({ site }: { site: Settings }) {
-  const [education, experience, awards, timeline, media] = await Promise.all([
+  const gallery = site.show_gallery === "1";
+  const [education, experience, organizations, awards, timeline, media, testimonials] = await Promise.all([
     collection("qualifications"),
     collection("professional_experiences"),
+    collection("organizations"),
     collection("achievements"),
     collection("milestones"),
     collection("media_mentions"),
+    site.show_testimonials === "1" ? collection("testimonials") : [],
   ]);
-  const work = experience.filter((row) => !row.kind || row.kind === "experience");
-  const community = experience.filter((row) => row.kind === "volunteering" || row.kind === "fellowship");
-  const honors = awards.filter((row) => !href(row.image));
+  const work = experience.filter((row) => row.kind !== "volunteering" && row.kind !== "fellowship");
+  const volunteers = experience.filter((row) => row.kind === "volunteering");
+  const fellowships = experience.filter((row) => row.kind === "fellowship");
   const name = site.author_name || site.site_title;
   return (
     <>
@@ -143,44 +147,45 @@ export async function About({ site }: { site: Settings }) {
           <Breadcrumb title="About" />
           <div className="story-grid">
             <div>
-              <p className="eyebrow section-kicker">About · Karachi, Pakistan</p>
+              <p className="eyebrow section-kicker">The author · Karachi, Pakistan</p>
               <h1>Meet {name}.</h1>
               <Copy source={site.intro_body} />
               <div className="actions">
-                <a className="button" href={timeline.length ? "#timeline" : "#background"}>Explore my journey</a>
-                {href(site.linkedin) && <a className="text-link" href={href(site.linkedin)} target="_blank" rel="noreferrer">LinkedIn</a>}
+                <Link className="button" href="/reflections" prefetch={false}>Read my writing</Link>
+                <Link className="text-link" href="/social-impact" prefetch={false}>Explore community projects</Link>
               </div>
             </div>
-            <StoryVisual portrait={href(site.about_image) || href(site.hero_image)} alt={site.about_image_alt || site.hero_alt || name} />
+            <StoryVisual portrait={href(site.about_image) || href(site.hero_image)} alt={site.about_image_alt || site.hero_alt || name} priority />
           </div>
         </div>
       </section>
       <div className="shell section story-layout">
         <nav className="story-nav" aria-label="About sections">
-          <a href="#background">Background &amp; vision</a>
-          {!!timeline.length && <a href="#timeline">Milestones</a>}
-          {!!education.length && <a href="#education">Education</a>}
+          <a href="#background">Background &amp; perspective</a>
           {!!work.length && <a href="#experience">Professional experience</a>}
-          {!!community.length && <a href="#fellowships">Volunteering &amp; fellowships</a>}
-          <Link prefetch={false} href="/experience#organizations">Organizations</Link>
+          {!!education.length && <a href="#education">Education</a>}
+          {!!volunteers.length && <a href="#community">Volunteering</a>}
+          {!!fellowships.length && <a href="#programs">Fellowships &amp; training</a>}
+          {(awards.length > 0 || gallery) && <a href="#certificates">Achievements &amp; certificates</a>}
+          {!!organizations.length && <a href="#organizations">Organizations &amp; programs</a>}
+          {!!timeline.length && <a href="#timeline">Milestones</a>}
           <a href="#competencies">Skills &amp; interests</a>
-          {(honors.length > 0 || site.show_gallery === "1") && <a href="#certificates">Credentials</a>}
           {!!media.length && <a href="#media">Media &amp; speaking</a>}
+          {!!testimonials.length && <a href="#testimonials">Testimonials</a>}
         </nav>
         <div className="story-chapters">
           <section id="background">
-            <p className="eyebrow section-kicker">Background &amp; vision</p>
-            <h2>From education to strategy.</h2>
+            <h2>The work behind the words.</h2>
             <Copy source={site.background} />
             {site.intro_quote && <blockquote>{site.intro_quote}</blockquote>}
-            {site.philosophy && <div id="philosophy"><Copy source={site.philosophy} /></div>}
+            {site.philosophy && <div className="about-reflection" id="philosophy"><h3>{site.intro_title}</h3><Copy source={site.philosophy} /></div>}
             {site.beyond && <Copy source={site.beyond} />}
             <BioLinks site={site} />
           </section>
-          {!!timeline.length && (
-            <section id="timeline">
-              <SectionHead title="Milestones along the way" />
-              <Timeline rows={timeline} />
+          {!!work.length && (
+            <section id="experience">
+              <SectionHead title="Professional experience" />
+              <div className="work-stack" id="work">{work.map((row) => <WorkEntry row={row} key={row.id} />)}</div>
             </section>
           )}
           {!!education.length && (
@@ -189,16 +194,38 @@ export async function About({ site }: { site: Settings }) {
               <Timeline rows={education} />
             </section>
           )}
-          {!!work.length && (
-            <section id="experience">
-              <SectionHead title="Professional experience" link={{ label: "Explore all roles", href: "/experience" }} />
-              {work.slice(0, 3).map((row) => <WorkEntry row={row} key={row.id} />)}
+          {(volunteers.length > 0 || fellowships.length > 0) && (
+            <div className="story-chapters" id="fellowships">
+              {!!volunteers.length && (
+                <section id="community">
+                  <SectionHead title="Volunteering & community work" />
+                  <div className="work-stack">{volunteers.map((row) => <WorkEntry row={row} key={row.id} />)}</div>
+                </section>
+              )}
+              {!!fellowships.length && (
+                <section id="programs">
+                  <SectionHead title="Fellowships & training" />
+                  <div className="work-stack">{fellowships.map((row) => <WorkEntry row={row} key={row.id} />)}</div>
+                </section>
+              )}
+            </div>
+          )}
+          {(awards.length > 0 || gallery) && (
+            <section id="certificates">
+              <SectionHead title="Achievements & certificates" link={gallery ? { label: "Open certificate gallery", href: "/gallery" } : undefined} />
+              {!!awards.length && <Timeline rows={awards} certificates={gallery} />}
             </section>
           )}
-          {!!community.length && (
-            <section id="fellowships">
-              <SectionHead title="Volunteering & fellowships" link={{ label: "Explore all programs", href: "/experience#community" }} />
-              {community.slice(0, 3).map((row) => <WorkEntry row={row} key={row.id} />)}
+          {!!organizations.length && (
+            <section id="organizations">
+              <SectionHead title="Organizations & programs" />
+              <Organizations rows={organizations} />
+            </section>
+          )}
+          {!!timeline.length && (
+            <section id="timeline">
+              <SectionHead title="Milestones along the way" />
+              <Timeline rows={timeline} />
             </section>
           )}
           <section id="competencies">
@@ -212,86 +239,49 @@ export async function About({ site }: { site: Settings }) {
               ))}
             </div>
           </section>
-          {(honors.length > 0 || site.show_gallery === "1") && (
-            <section id="certificates">
-              <SectionHead title="Credentials & recognition" link={site.show_gallery === "1" ? { label: "Open certificate gallery", href: "/gallery" } : undefined} />
-              {!!honors.length && <Timeline rows={honors} />}
+          {!!media.length && <section id="media"><SectionHead title="Media & speaking" /><Timeline rows={media} /></section>}
+          {!!testimonials.length && (
+            <section id="testimonials">
+              <SectionHead title="From collaborators & mentees" />
+              <div className="cards two-col">
+                {testimonials.map((row) => (
+                  <figure className="panel" key={row.id}>
+                    {row.rating && <p className="stars" aria-label={row.rating + " out of 5 stars"}>{stars(Number(row.rating))}</p>}
+                    <blockquote>{row.body}</blockquote>
+                    <figcaption className="testimonial-byline">
+                      {row.image && <Photo src={row.image} alt={text(row, "alt")} />}
+                      <span><strong>{row.name}</strong><small>{[row.role, row.relationship].filter(Boolean).join(" · ")}</small></span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
             </section>
           )}
-          {!!media.length && <section id="media"><SectionHead title="Media & speaking" /><Timeline rows={media} /></section>}
         </div>
       </div>
     </>
   );
 }
 
-export async function Experience() {
-  const [rows, organizations] = await Promise.all([collection("professional_experiences"), collection("organizations")]);
-  const work = rows.filter((row) => !row.kind || row.kind === "experience");
-  const community = rows.filter((row) => row.kind === "volunteering");
-  const programs = rows.filter((row) => row.kind === "fellowship");
-  const sections = [
-    { id: "work", title: "Professional roles", rows: work },
-    { id: "community", title: "Community & volunteering", rows: community },
-    { id: "programs", title: "Fellowships & training", rows: programs },
-  ];
-
-  return (
-    <>
-      <section className="story-head">
-        <div className="shell">
-          <Breadcrumb title="Experience" />
-          <div className="story-grid">
-            <div>
-              <p className="eyebrow section-kicker">Experience</p>
-              <h1>Learning through <em>the work.</em></h1>
-              <p className="lead">Research, facilitation, operations, and career guidance, built through roles in businesses and community programs across Karachi.</p>
-            <div className="actions"><a className="button" href={"#" + (sections.find((section) => section.rows.length)?.id || "organizations")}>Explore roles</a><Link prefetch={false} className="text-link" href="/social-impact">See social impact</Link></div>
-            </div>
-            <div className="story-visual geometry experience-visual" aria-hidden="true"><LineArt motif="routes" /></div>
-          </div>
-        </div>
-      </section>
-      <div className="shell section story-layout">
-        <nav className="story-nav" aria-label="Experience sections">
-          {sections.filter((section) => section.rows.length).map(({ id, title }) => <a key={id} href={"#" + id}>{title}</a>)}
-          <a href="#organizations">Organizations</a>
-        </nav>
-        <div className="story-chapters">
-          {sections.filter((section) => section.rows.length).map(({ id, title, rows }) => (
-            <section key={id} id={id}>
-              <SectionHead title={title} />
-              {rows.map((row) => <WorkEntry row={row} key={row.id} />)}
-            </section>
-          ))}
-          {!rows.length && <Empty title="Experience records are in preparation">Published roles will appear here.</Empty>}
-        </div>
-      </div>
-      <section className="section wash" id="organizations">
-        <div className="shell">
-          <SectionHead title="Organizations & programs" description="Work, volunteer roles, and programs I’ve taken part in." />
-          <Organizations rows={organizations} />
-        </div>
-      </section>
-    </>
-  );
-}
-
-export function ImpactNumbers({ values, linkCases = false }: { values: { value: string; label: string; id?: string }[]; linkCases?: boolean }) {
+function ImpactNumbers({ values }: { values: { value: string; label: string; id?: string }[] }) {
   return (
     <ul className="impact-numbers">
       {values.map(({ value, label, id }) => (
         <li key={label} data-reveal="">
           <span className="sr">{value}</span>
           <strong aria-hidden="true" data-count={value}>{value}</strong>
-          {id ? <a href={(linkCases ? "" : "/social-impact") + "#" + id}>{label}</a> : <span>{label}</span>}
+          {id ? <a href={"#" + id}>{label}</a> : <span>{label}</span>}
         </li>
       ))}
     </ul>
   );
 }
 
-export function SocialImpact() {
+export function SocialImpact({ site }: { site: Settings }) {
+  const statistics = site.statistics.split(/\r?\n/).flatMap((line) => {
+    const [value, label] = line.split("|").map((part) => part.trim());
+    return value && label ? [{ value, label, id: impactFigures.find((figure) => figure.label === label)?.id }] : [];
+  });
   return (
     <>
       <section className="story-head impact-page-head">
@@ -308,12 +298,14 @@ export function SocialImpact() {
           </div>
         </div>
       </section>
-      <section className="impact-band section" aria-label="Documented reach">
-        <div className="shell impact-layout">
-          <div><p className="eyebrow section-kicker">Documented reach</p><h2>Impact in numbers.</h2></div>
-          <ImpactNumbers values={[...impactFigures]} linkCases />
-        </div>
-      </section>
+      {!!statistics.length && (
+        <section className="impact-band section" aria-label="Documented reach">
+          <div className="shell impact-layout">
+            <div><p className="eyebrow section-kicker">Documented reach</p><h2>Impact in numbers.</h2></div>
+            <ImpactNumbers values={statistics} />
+          </div>
+        </section>
+      )}
       <section className="shell section" id="impact-projects">
         <SectionHead title="Community initiatives" />
         <div className="case-studies">

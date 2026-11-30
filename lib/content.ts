@@ -1,6 +1,8 @@
 import { cache } from "react";
 import { col, databaseConfigured, findMany, findOne, type Row } from "@/db";
-import { defaults, legacyPrototypeDefaults, type Settings } from "./domain";
+import { defaults, isWorkshop, legacyPrototypeDefaults, previousHomepageDefaults, type Settings } from "./domain";
+import { sampleCourses } from "./sample-courses";
+import { archivedSessions } from "./sessions";
 import {
   profileAchievements,
   profileExperiences,
@@ -20,6 +22,7 @@ export const settings = cache(async (): Promise<Settings> => {
       const trimmed = String(value ?? "").trim();
       if (!trimmed && defaults[key]) continue;
       if (Object.hasOwn(legacyPrototypeDefaults, key) && trimmed === legacyPrototypeDefaults[key]) continue;
+      if (Object.hasOwn(previousHomepageDefaults, key) && trimmed === previousHomepageDefaults[key]) continue;
       result[key] = value;
     }
   } catch (err) {
@@ -42,7 +45,7 @@ export function publishedFilter(stamp = now()) {
   };
 }
 
-export type Catalogue = "courses" | "articles" | "publications";
+export type Catalogue = "courses" | "articles" | "publications" | "sessions";
 
 async function hydrateCourses(rows: Row[]): Promise<Row[]> {
   if (!rows.length || !databaseConfigured()) return rows;
@@ -101,9 +104,18 @@ async function hydrate(type: Catalogue, rows: Row[]): Promise<Row[]> {
 }
 
 export const list = cache(async (type: Catalogue): Promise<Row[]> => {
-  if (!databaseConfigured()) return [];
+  const fallback = type === "sessions" ? archivedSessions : [];
+  if (!databaseConfigured()) return fallback;
   try {
     const filter = publishedFilter(now());
+    if (type === "sessions") {
+      const [published, overrides] = await Promise.all([
+        findMany(type, filter, { sort: { starts_at: -1, id: -1 }, limit: 150 }),
+        findMany(type, { slug: { $in: archivedSessions.map((row) => row.slug) } }, { projection: { slug: 1 } }),
+      ]);
+      const overridden = new Set(overrides.map((row) => row.slug));
+      return [...published, ...fallback.filter((row) => !overridden.has(row.slug))];
+    }
     let rows: Row[];
     if (type === "courses") {
       rows = await findMany(type, filter, { sort: { featured: -1, position: 1, id: -1 }, limit: 150 });
@@ -122,23 +134,38 @@ export const list = cache(async (type: Catalogue): Promise<Row[]> => {
     return await hydrate(type, rows);
   } catch (err) {
     console.warn("[cms] list fallback:", err instanceof Error ? err.message : err);
-    return [];
+    return fallback;
   }
 });
 
 export const item = cache(async (type: Catalogue, slug: string, preview = false): Promise<Row | null> => {
-  if (!databaseConfigured()) return null;
+  const fallback = type === "sessions" ? archivedSessions.find((row) => row.slug === slug) ?? null : null;
+  if (!databaseConfigured()) return fallback;
   try {
     const filter = preview ? { slug } : { slug, ...publishedFilter(now()) };
     const doc = await findOne(type, filter);
-    if (!doc) return null;
+    if (!doc) {
+      if (fallback && !(await findOne(type, { slug }, { projection: { slug: 1 } }))) return fallback;
+      return null;
+    }
     const [hydrated] = await hydrate(type, [doc]);
     return hydrated;
   } catch (err) {
     console.warn("[cms] item fallback:", err instanceof Error ? err.message : err);
-    return null;
+    return fallback;
   }
 });
+
+export const courseCatalogue = cache(async (): Promise<Row[]> => {
+  const courses = (await list("courses")).filter((row) => !isWorkshop(row));
+  return courses.length ? courses : sampleCourses;
+});
+
+export async function courseForPage(slug: string, preview: boolean): Promise<Row | null> {
+  const course = await item("courses", slug, preview);
+  if (course || !sampleCourses.some((row) => row.slug === slug)) return course;
+  return (await courseCatalogue()).find((row) => row.demo && row.slug === slug) ?? null;
+}
 
 type Collection =
   | "organizations"

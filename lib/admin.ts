@@ -86,6 +86,7 @@ export async function saveSettings(data: Record<string, unknown>) {
 
 const tableDefaults: Record<string, () => Record<string, unknown>> = {
   courses: () => ({ created_at: now() }),
+  sessions: () => ({ created_at: now() }),
   articles: () => ({ created_at: now() }),
   publications: () => ({ created_at: now() }),
   course_participants: () => ({ invitation_hash: null, invitation_expires: null, created_at: now() }),
@@ -99,6 +100,9 @@ export async function save(key: string, id: number, data: Record<string, unknown
     throw new InputError("Upload a file using the selected access setting.");
   }
   if (key === "gallery" && !values.image && !values.video) throw new InputError("Add a photo or video.");
+  if (key === "sessions" && typeof values.ends_at === "string" && values.ends_at <= String(values.starts_at)) {
+    throw new InputError("Enter an end time after the session start time.");
+  }
 
   for (const field of mod.fields) {
     if (field.table && values[field.name]) {

@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { notFound, unstable_rethrow } from "next/navigation";
-import { absolute, item, origin, settings, type Catalogue } from "@/lib/content";
+import { absolute, courseForPage, item, origin, settings, type Catalogue } from "@/lib/content";
 import { defaults, href, q, text, type Query } from "@/lib/domain";
 import { admin, publicFormsConfigured } from "@/lib/security";
 import { Footer } from "@/components/editorial";
 import { Metrics } from "@/components/site-metrics";
 import { Header } from "@/components/navigation";
 import { Home } from "@/components/home";
-import { About, Experience, SocialImpact } from "@/components/profile";
+import { About, SocialImpact } from "@/components/profile";
 import { PresentationEffects } from "@/components/presentation-effects";
+import { SessionDetail, SessionsPage } from "@/components/sessions";
 import {
   ArticleDetail,
   CataloguePage,
@@ -25,32 +26,35 @@ export const dynamic = "force-dynamic";
 
 const links = [
   ["Home", ""],
-  ["About", "about"],
-  ["Experience", "experience"],
-  ["Social Impact", "social-impact"],
+  ["Writing", "reflections"],
+  ["Sessions", "sessions"],
   ["Courses", "courses"],
-  ["Insights", "reflections"],
+  ["About", "about"],
+  ["Social Impact", "social-impact"],
   ["Contact", "contact"],
 ] as const;
 
 const descriptions: Record<string, [string, string]> = {
   "": [
     "",
-    "Madiha Rasheed’s work in capability building, leadership, entrepreneurship, and education in Karachi, Pakistan.",
+    "Essays, field notes, and conversations from Madiha Rasheed on education, leadership, and community.",
   ],
   about: [
     "About",
-    "Follow Madiha Rasheed’s journey from education and community work to capability building, research, and strategy.",
+    "Meet Madiha Rasheed and explore the education, research, and community work behind her writing and sessions.",
   ],
-  experience: ["Experience", "Explore Madiha Rasheed’s research, facilitation, career guidance, and professional roles in Karachi."],
   "social-impact": ["Social Impact", "Explore Madiha Rasheed’s community work in civic education, youth development, women’s digital inclusion, and access to learning."],
+  sessions: [
+    "Sessions",
+    "Find upcoming workshops, talks, and interactive discussions, with registration information and recaps of past sessions.",
+  ],
   courses: [
-    "Courses & Workshops",
-    "Explore learning and workshop updates in capability building, career readiness, and digital inclusion from Madiha Rasheed.",
+    "Courses",
+    "Explore guided courses in capability building, career readiness, and digital inclusion from Madiha Rasheed.",
   ],
   reflections: [
-    "Insights & Reflections",
-    "Professional insights, articles, personal reflections, and newsletters on leadership, entrepreneurship, and socioeconomic growth.",
+    "Writing",
+    "Read Madiha Rasheed’s essays, research notes, and reflections on leadership, education, and access to opportunity.",
   ],
   publications: [
     "Publications",
@@ -84,6 +88,7 @@ const descriptions: Record<string, [string, string]> = {
 
 const catalogue: Record<string, Catalogue> = {
   courses: "courses",
+  sessions: "sessions",
   reflections: "articles",
   publications: "publications",
 };
@@ -106,7 +111,9 @@ async function resolve(props: Props) {
     notFound();
   }
   const preview = !!slug && q(query, "preview") === "1" && !!(await admin());
-  const row = slug ? await item(catalogue[page], slug, preview) : null;
+  const row = slug
+    ? await (page === "courses" ? courseForPage(slug, preview) : item(catalogue[page], slug, preview))
+    : null;
   if (slug && !row) notFound();
   return { page, slug, row, query, site, preview };
 }
@@ -117,10 +124,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     const [label, summary] = descriptions[page];
     const name = row ? text(row, "seo_title") || text(row, "title") : label;
     const title =
-      name ? name + " | " + site.site_title : site.site_title + " | Capability Building & Social Impact";
+      name ? name + " | " + site.site_title : site.site_title + " | Writing, Sessions & Learning";
     const description = row ? text(row, "seo_description") || text(row, "summary") || summary : summary;
     const url = absolute("/" + page + (slug ? "/" + slug : ""));
-    const rawImage = href(row?.image) || "/images/social-preview.jpg";
+    const rawImage = href(row?.image) || "/images/journal-cover.webp";
     const image = absolute(rawImage);
     const index = !row?.demo && !preview && !q(query, "invite") && !q(query, "q") &&
       !q(query, "category") && !q(query, "availability") && page !== "newsletter" && process.env.PRIVATE_PREVIEW !== "1";
@@ -137,7 +144,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         description,
         url,
         siteName: site.site_title,
-        images: [{ url: image, alt: row?.image ? text(row, "alt") || text(row, "title") : "Madiha Rasheed · Capability building and social impact", ...(row?.image ? {} : { width: 1200, height: 630 }) }],
+        images: [{ url: image, alt: row?.image ? text(row, "alt") || text(row, "title") : "An open notebook and fountain pen on a lavender desk", ...(row?.image ? {} : { width: 1440, height: 1080 }) }],
       },
       twitter: {
         card: "summary_large_image",
@@ -161,11 +168,14 @@ export default async function Page(props: Props) {
   const order = site.nav_order
     .toLowerCase()
     .split(",")
-    .map((value) => value.trim() === "reflections" ? "insights" : value.trim());
-  const nav = links.map(([label, segment]) => ({ label, href: "/" + segment }));
-  if (order.includes("experience") && order.includes("social impact")) {
-    nav.sort((a, b) => (order.indexOf(a.label.toLowerCase()) + 1 || 100) - (order.indexOf(b.label.toLowerCase()) + 1 || 100));
+    .map((value) => value.trim())
+    .map((value) => (["insights", "reflections", "insights & reflections"].includes(value) ? "writing" : value));
+  if (!order.includes("sessions") && order.includes("writing")) {
+    order.splice(order.indexOf("writing") + 1, 0, "sessions");
   }
+  const nav = links.map(([label, segment]) => ({ label, href: "/" + segment }));
+  const position = (label: string) => order.indexOf(label.toLowerCase()) + 1 || order.length + 1;
+  nav.sort((a, b) => position(a.label) - position(b.label));
 
   let content: React.ReactNode;
   switch (page) {
@@ -175,11 +185,11 @@ export default async function Page(props: Props) {
     case "about":
       content = <About site={site} />;
       break;
-    case "experience":
-      content = <Experience />;
-      break;
     case "social-impact":
-      content = <SocialImpact />;
+      content = <SocialImpact site={site} />;
+      break;
+    case "sessions":
+      content = row ? <SessionDetail row={row} preview={preview} /> : <SessionsPage site={site} />;
       break;
     case "courses":
       content = row ? (

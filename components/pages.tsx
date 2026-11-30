@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Briefcase, CalendarDays, Clock, Mail, MessageCircle, Mic, MonitorPlay } from "lucide-react";
 import { col, databaseConfigured, findMany, type Row } from "@/db";
-import { absolute, collection, list, type Catalogue } from "@/lib/content";
+import { absolute, collection, courseCatalogue, list, type Catalogue } from "@/lib/content";
 import {
   categories,
   courseStates,
   date,
   href,
+  isWorkshop,
   openCourse,
   phone,
   q,
@@ -18,6 +19,7 @@ import {
   type Settings,
 } from "@/lib/domain";
 import { publicFormsConfigured } from "@/lib/security";
+import { sampleCurriculum } from "@/lib/sample-courses";
 import {
   Breadcrumb,
   CategoryLinks,
@@ -38,11 +40,14 @@ import {
 import { Gallery } from "./gallery";
 import { LineArt } from "./line-art";
 import { BioLinks, Timeline } from "./profile";
+import { ReadingShelf } from "./reading-shelf";
 import { AsyncForm, ReadTools, Registration, Reviews, SubscribeFields } from "./interactions";
 import { PrivacyPreference } from "./site-metrics";
 
-export async function CataloguePage({ type, site, query }: { type: Catalogue; site: Settings; query: Query }) {
-  const allItems = await list(type);
+export async function CataloguePage({ type, site, query }: { type: Exclude<Catalogue, "sessions">; site: Settings; query: Query }) {
+  const articles = type === "articles";
+  const courses = type === "courses";
+  const allItems = await (courses ? courseCatalogue() : list(type));
   const filter = q(query, "category");
   const availability = q(query, "availability");
   const keyword = q(query, "q");
@@ -55,8 +60,6 @@ export async function CataloguePage({ type, site, query }: { type: Catalogue; si
         [row.title, row.summary, row.category, row.instructor, row.body].join(" ").toLowerCase().includes(keyword.toLowerCase())),
   );
 
-  const articles = type === "articles";
-  const courses = type === "courses";
   const route = articles ? "/reflections" : "/" + type;
   const featured = articles && !filter && !keyword ? allItems.find((row) => row.featured) ?? allItems[0] : undefined;
   const featuredCourses = courses && !filter && !keyword && !availability ? filtered.filter((row) => row.featured).slice(0, 3) : [];
@@ -68,11 +71,11 @@ export async function CataloguePage({ type, site, query }: { type: Catalogue; si
           .slice(0, 3)
       : [];
 
-  const heading = articles ? "Insights & reflections" : courses ? "Courses & workshops" : "Publications";
+  const heading = articles ? "Writing" : courses ? "Courses" : "Publications";
   const description = articles
-    ? "Professional insights, articles, personal reflections, and newsletters on capability building, entrepreneurship, leadership, and socioeconomic development."
+    ? "Essays, research notes, and personal reflections on leadership, education, and access to opportunity."
     : courses
-      ? "Guided courses and interactive workshops on career readiness, leadership development, entrepreneurship, and capability building."
+      ? "Guided learning in career readiness, leadership development, entrepreneurship, and capability building."
       : "Published reports, research briefs, articles, and authorized resources.";
 
   return (
@@ -90,7 +93,7 @@ export async function CataloguePage({ type, site, query }: { type: Catalogue; si
               category={filter}
               options={categories(allItems)}
               availability={availability}
-              states={courses ? courseStates : []}
+              states={courses && allItems.some((row) => !row.demo) ? courseStates : []}
             />
           ))}
 
@@ -113,7 +116,7 @@ export async function CataloguePage({ type, site, query }: { type: Catalogue; si
         )}
 
         {articles && filtered.some((row) => row.id !== featured?.id) && (
-          <SectionHead title={filter || keyword ? "Search results" : "Latest insights & reflections"} />
+          <SectionHead title={filter || keyword ? "Search results" : "Recent writing"} />
         )}
 
         {filtered.length ? (
@@ -152,14 +155,14 @@ export async function CataloguePage({ type, site, query }: { type: Catalogue; si
             <div>
               <h2>Courses are in preparation.</h2>
               <p className="lead" style={{ marginTop: ".6rem" }}>
-                Public courses will appear here when schedules and curricula are ready. Inquire about a workshop for your institution or student community.
+                Public courses will appear here when schedules and curricula are ready. For live workshops and discussions, explore Sessions.
               </p>
               <div className="actions" style={{ marginTop: "1.25rem" }}>
-                <Link prefetch={false} className="button" href="/contact?category=Course%20or%20workshop%20registration">
-                  Inquire About a Workshop
+                <Link prefetch={false} className="button" href="/sessions">
+                  Explore sessions
                 </Link>
                 <a className="button outline" href="#newsletter">
-                  Notify Me at Launch
+                  Get course updates
                 </a>
               </div>
             </div>
@@ -173,42 +176,16 @@ export async function CataloguePage({ type, site, query }: { type: Catalogue; si
                 <small>Practical guidance inspired by RIASEC &amp; MBTI frameworks, CV/LinkedIn refinement, and interview coaching.</small>
               </div>
               <div className="track-item">
-                <strong>Digital Inclusion &amp; Work Readiness Workshops</strong>
-                <small>Interactive sessions built on real facilitation experience with CIRCLE Women Association and university cohorts.</small>
+                <strong>Digital Inclusion &amp; Work Readiness</strong>
+                <small>Practical learning informed by facilitation with CIRCLE Women Association and university cohorts.</small>
               </div>
             </div>
           </div>
         ) : articles ? (
-          <div className="editorial-notice">
-            <div>
-              <h2>New writing is in preparation.</h2>
-              <p className="lead" style={{ marginTop: ".6rem" }}>
-                Essays and reflections will appear here when they’re published. Explore the community projects that inform the writing.
-              </p>
-              <div className="actions" style={{ marginTop: "1.25rem" }}>
-                <Link prefetch={false} className="button" href="/social-impact">Explore the projects</Link>
-                {href(site.linkedin) && (
-                  <a className="button outline" href={href(site.linkedin)} target="_blank" rel="noreferrer">
-                    Connect on LinkedIn
-                  </a>
-                )}
-              </div>
-            </div>
-            <div className="editorial-tracks">
-              <div className="track-item">
-                <strong>Professional Insights</strong>
-                <small>Reflections on capability building, consulting frameworks, and youth economic empowerment.</small>
-              </div>
-              <div className="track-item">
-                <strong>Articles &amp; Research Takeaways</strong>
-                <small>Lessons from conducting quantitative impact assessments and designing social action initiatives.</small>
-              </div>
-              <div className="track-item">
-                <strong>Personal Reflections &amp; Newsletters</strong>
-                <small>Thoughtful essays in English and Urdu on leadership, purpose, and continuous learning.</small>
-              </div>
-            </div>
-          </div>
+          <>
+            <SectionHead title="From the field" />
+            <ReadingShelf site={site} />
+          </>
         ) : (
           <Empty title="Publications coming soon">
             Research reports, articles, and published resources will appear here once published.
@@ -242,9 +219,9 @@ export async function CourseDetail({
   preview: boolean;
   query: Query;
 }) {
-  const dbReady = databaseConfigured();
-  const [modules, batchesRaw, reviews, distribution] = !dbReady
-    ? [[], [], [], []]
+  const sample = Boolean(row.demo);
+  const [modules, batchesRaw, reviews, distribution] = sample || !databaseConfigured()
+    ? [sample ? sampleCurriculum(text(row, "slug")) : [], [], [], []]
     : await Promise.all([
         findMany<{ title: string; body: string }>(
           "course_modules",
@@ -284,7 +261,8 @@ export async function CourseDetail({
       a.id - b.id,
   );
   const start = batches.find((batch) => batch.availability === "Open");
-  const instructor = row.instructor || site.author_name || "Madiha Rasheed";
+  const workshop = isWorkshop(row);
+  const instructor = sample ? "" : row.instructor || site.author_name || "Madiha Rasheed";
   const faq = text(row, "faq")
     .split(/\r?\n/)
     .map((line) => line.split("|"))
@@ -310,11 +288,12 @@ export async function CourseDetail({
       )}
       <section className="page-heading">
         <div className="shell">
-          <Breadcrumb title={text(row, "title")} parent={{ label: "Courses", path: "/courses" }} />
+          <Breadcrumb title={text(row, "title")} parent={workshop ? { label: "Sessions", path: "/sessions" } : { label: "Courses", path: "/courses" }} />
           <div className="detail-grid">
             <div>
               <p className="eyebrow">
-                {row.category || "Course & Workshop"}
+                {row.category || (workshop ? "Workshop" : "Course")}
+                {sample && <span className="badge">Sample course</span>}
                 {preview && <span className="badge">Editor preview</span>}
               </p>
               <h1>{row.title}</h1>
@@ -362,11 +341,11 @@ export async function CourseDetail({
           </div>
         </div>
       </section>
-      <div className="shell section split">
+      <div className={sample ? "reading section" : "shell section split"}>
         <div className="stack course-main">
           {row.body && (
             <section>
-              <h2>Course overview</h2>
+              <h2>{workshop ? "Workshop overview" : "Course overview"}</h2>
               <Copy source={row.body} />
             </section>
           )}
@@ -415,7 +394,7 @@ export async function CourseDetail({
           {[
             ["Requirements", row.requirements],
             ["Benefits", row.benefits],
-            ["About the instructor", row.instructor_bio || site.intro_body],
+            ["About the instructor", !sample && (row.instructor_bio || site.intro_body)],
             ["Certificate", row.certificate],
           ]
             .filter(([, body]) => body)
@@ -440,15 +419,15 @@ export async function CourseDetail({
               </div>
             </section>
           )}
-          <Reviews
+          {!sample && <Reviews
             course={row}
             items={reviews}
             distribution={distribution}
             allow={!preview}
             invite={/^[0-9a-f]{64}$/.test(invite) ? invite : ""}
-          />
+          />}
         </div>
-        <Registration course={row} batches={batches} ready={!!phone(site.whatsapp)} open={openCourse(row) && !preview} />
+        {!sample && <Registration course={row} batches={batches} ready={!!phone(site.whatsapp)} open={openCourse(row) && !preview} />}
       </div>
     </>
   );
@@ -493,7 +472,7 @@ export async function ArticleDetail({ row, site, preview }: { row: Row; site: Se
       )}
       <section className="article-head">
         <div className="shell">
-          <Breadcrumb title={text(row, "title")} parent={{ label: "Insights & Reflections", path: "/reflections" }} />
+          <Breadcrumb title={text(row, "title")} parent={{ label: "Writing", path: "/reflections" }} />
           <div className="reading">
             <p className="eyebrow">
               {row.category || "Reflection"}
@@ -645,6 +624,8 @@ export async function Connect({
   speaking?: boolean;
 }) {
   const title = speaking ? "Speaking & collaboration" : "Get in touch";
+  const subject = q(query, "subject");
+  const emailLink = "mailto:" + site.email + (subject ? "?subject=" + encodeURIComponent(subject.replace(/[\r\n]/g, " ")) : "");
   const whats = whatsapp(
     site.whatsapp,
     speaking
@@ -665,7 +646,7 @@ export async function Connect({
         description={
           speaking
             ? "Invite Madiha Rasheed to facilitate a workshop, speak on youth leadership and capability building, or collaborate on research and strategy."
-            : "Reach out for capability building collaborations, workshops, research partnerships, speaking invitations, or career mentorship inquiries."
+            : "Get in touch about writing, workshops and sessions, research partnerships, or speaking invitations."
         }
       />
       <section className="shell section contact-grid">
@@ -699,7 +680,7 @@ export async function Connect({
             </>
           )}
           {site.email && (
-            <a className="contact-option" href={"mailto:" + site.email}>
+            <a className="contact-option" href={emailLink}>
               <Mail size={20} />
               <span>
                 <strong>Email</strong>
@@ -739,14 +720,14 @@ export async function Connect({
           {publicFormsConfigured() ? (
             <>
               <h2>{speaking ? "Invite Madiha" : "Send a message"}</h2>
-              <ContactForm type={speaking ? "Speaking invitation" : q(query, "category")} subject={q(query, "subject")} />
+              <ContactForm type={speaking ? "Speaking invitation" : q(query, "category")} subject={subject} />
             </>
           ) : (
             <>
               <h2>Reach out directly</h2>
               <p>Send a note about the people you’re working with and what you’d like to accomplish together.</p>
               <div className="actions downloads">
-                {site.email && <a className="button" href={"mailto:" + site.email}>Send an email</a>}
+                {site.email && <a className="button" href={emailLink}>Send an email</a>}
                 {!site.email && href(site.linkedin) && <a className="button" href={href(site.linkedin)} target="_blank" rel="noreferrer">Connect on LinkedIn</a>}
               </div>
             </>

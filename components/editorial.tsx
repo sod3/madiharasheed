@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowUp, BookOpen, Clock, MonitorPlay, ChevronRight, ChevronDown, Search } from "lucide-react";
+import { BookOpen, Clock, MonitorPlay, ChevronRight, ChevronDown, Search } from "lucide-react";
 import type { Row } from "@/db";
-import { date, href, inquiryTypes, readings, text, whatsapp, type Settings } from "@/lib/domain";
+import { date, href, inquiryTypes, isWorkshop, readings, text, whatsapp, type Settings } from "@/lib/domain";
 import { deliveryConfigured } from "@/lib/newsletter";
 import { publicFormsConfigured } from "@/lib/security";
 import { AsyncForm, SubscribeFields } from "./interactions";
@@ -89,9 +89,9 @@ export function SectionHead({
         {description && <p>{description}</p>}
       </div>
       {link && (
-        <a className="text-link" href={link.href}>
+        <Link className="text-link" href={link.href} prefetch={false}>
           {link.label}
-        </a>
+        </Link>
       )}
     </div>
   );
@@ -173,15 +173,19 @@ export function Schema({ value }: { value: object }) {
 
 export function CourseCard({ row }: { row: Row }) {
   const path = "/courses/" + row.slug;
+  const workshop = isWorkshop(row);
   return (
     <article className="course-card">
-      <a href={path} className="card-image" tabIndex={-1} aria-hidden="true">
+      <Link href={path} className="card-image" tabIndex={-1} aria-hidden="true" prefetch={false}>
         {href(row.image) ? <Photo src={row.image} alt={text(row, "alt")} /> : <div className="cover-art"><LineArt motif="contours" /></div>}
-      </a>
+      </Link>
       <div className="card-body">
-        <p className="eyebrow">{row.category || "Course & Workshop"}</p>
+        <p className="eyebrow">
+          {row.category || (workshop ? "Workshop" : "Course")}
+          {!!row.demo && <span className="badge">Sample course</span>}
+        </p>
         <h3>
-          <a href={path}>{row.title}</a>
+          <Link href={path} prefetch={false}>{row.title}</Link>
         </h3>
         <p>{row.summary}</p>
         {row.instructor && <p className="muted">With {row.instructor}</p>}
@@ -200,7 +204,7 @@ export function CourseCard({ row }: { row: Row }) {
           )}
         </div>
         <div className="card-foot">
-          <span>
+          {!row.demo && <span>
             {row.price && <strong>{row.price} </strong>}
             {row.review_count ? (
               <span className="stars">
@@ -209,30 +213,30 @@ export function CourseCard({ row }: { row: Row }) {
             ) : (
               <small>{row.availability}</small>
             )}
-          </span>
-          <a className="text-link" href={path} aria-label={"View course " + row.title}>
-            View curriculum
-          </a>
+          </span>}
+          <Link className="text-link" href={path} aria-label={"View " + (workshop ? "workshop " : "course ") + row.title} prefetch={false}>
+            {row.demo ? "Preview curriculum" : workshop ? "Workshop details" : "View curriculum"}
+          </Link>
         </div>
       </div>
     </article>
   );
 }
 
-export function JournalCard({ row, compact = false }: { row: Row; compact?: boolean }) {
+export function JournalCard({ row }: { row: Row }) {
   const path = "/reflections/" + row.slug;
   return (
-    <article className={"journal-card" + (compact ? " compact" : "")}>
-      <a href={path} className="card-image" tabIndex={-1} aria-hidden="true">
+    <article className="journal-card">
+      <Link href={path} className="card-image" tabIndex={-1} aria-hidden="true" prefetch={false}>
         {href(row.image) ? <Photo src={row.image} alt={text(row, "alt")} /> : <div className="cover-art"><LineArt motif="pages" /></div>}
-      </a>
+      </Link>
       <div className="journal-copy">
-        <p className="eyebrow">{row.category || "Insights & Reflections"}</p>
+        <p className="eyebrow">{row.category || "Reflection"}</p>
         <div lang={text(row, "language")} dir={row.language === "ur" ? "rtl" : "ltr"}>
           <h3>
-            <a href={path}>{row.title}</a>
+            <Link href={path} prefetch={false}>{row.title}</Link>
           </h3>
-          {!compact && <p>{row.summary}</p>}
+          {row.summary && <p>{row.summary}</p>}
         </div>
         <p className="meta">{[row.author, date(row.published_at || row.created_at), readings(row.body)].filter(Boolean).join(" · ")}</p>
       </div>
@@ -263,7 +267,7 @@ export function Filters({
           type="search"
           name="q"
           aria-label="Search by title"
-          placeholder={path === "/courses" ? "Search courses & workshops" : "Search insights & reflections"}
+          placeholder={path === "/courses" ? "Search courses" : "Search writing"}
           defaultValue={query}
         />
         <button className="button small">Search</button>
@@ -417,24 +421,24 @@ export function Footer({ site }: { site: Settings }) {
         <div className="footer-grid">
           <div>
             <Brand title={site.site_title} />
-            <p>Capability building, leadership, and social impact. Based in Karachi, Pakistan.</p>
+            <p>Writing, conversations, and learning initiatives. Based in Karachi, Pakistan.</p>
             {site.email && <a href={"mailto:" + site.email}>{site.email}</a>}
             <Social site={site} />
           </div>
           <nav aria-label="Explore">
             <strong>Explore</strong>
+            <Link prefetch={false} href="/reflections">Writing</Link>
+            <Link prefetch={false} href="/sessions">Sessions</Link>
+            <Link prefetch={false} href="/courses">Courses</Link>
+            <Link prefetch={false} href="/publications">Publications</Link>
+            {site.show_resources === "1" && <Link prefetch={false} href="/resources">Resources</Link>}
+          </nav>
+          <nav aria-label="About and contact">
+            <strong>About &amp; contact</strong>
             <Link prefetch={false} href="/about">About</Link>
-            <Link prefetch={false} href="/experience">Experience</Link>
             <Link prefetch={false} href="/social-impact">Social impact</Link>
             {site.show_gallery === "1" && <Link prefetch={false} href="/gallery">Certificates</Link>}
             {site.show_speaking === "1" && <Link prefetch={false} href="/speaking">Speaking</Link>}
-          </nav>
-          <nav aria-label="Learn and connect">
-            <strong>Learn &amp; connect</strong>
-            <Link prefetch={false} href="/courses">Courses &amp; workshops</Link>
-            <Link prefetch={false} href="/reflections">Insights</Link>
-            <Link prefetch={false} href="/publications">Publications</Link>
-            {site.show_resources === "1" && <Link prefetch={false} href="/resources">Resources</Link>}
             <Link prefetch={false} href="/newsletter">Newsletter</Link>
             <Link prefetch={false} href="/contact">Contact</Link>
             {whats && <a href={whats} rel="noreferrer" target="_blank">WhatsApp</a>}
@@ -444,7 +448,7 @@ export function Footer({ site }: { site: Settings }) {
           <span>© {new Date().getUTCFullYear()} {site.site_title}</span>
           <Link prefetch={false} href="/privacy">Privacy policy</Link>
           <Link prefetch={false} href="/admin">Editor sign-in</Link>
-          <a href="#top">Back to top <ArrowUp size={14} aria-hidden="true" /></a>
+          <a href="#top">Back to top</a>
         </div>
       </div>
     </footer>

@@ -12,16 +12,17 @@ function publishedEntries(rows: Row[], base: string): MetadataRoute.Sitemap {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [site, courses, articles, publications] = await Promise.all([
-    settings(), list("courses"), list("articles"), list("publications"),
+  const [site, courses, sessions, articles, publications] = await Promise.all([
+    settings(), list("courses"), list("sessions"), list("articles"), list("publications"),
   ]);
-  const pages = ["/", "/about", "/experience", "/social-impact", "/courses", "/reflections", "/publications", "/contact", "/privacy"];
+  const pages = ["/", "/about", "/social-impact", "/sessions", "/courses", "/reflections", "/publications", "/contact", "/privacy"];
   if (site.show_gallery === "1") pages.push("/gallery");
   if (site.show_speaking === "1") pages.push("/speaking");
   if (site.show_resources === "1") pages.push("/resources");
   return [
     ...pages.map((path) => ({ url: absolute(path) })),
     ...publishedEntries(courses, "/courses/"),
+    ...publishedEntries(sessions, "/sessions/"),
     ...publishedEntries(articles, "/reflections/"),
     ...publishedEntries(publications, "/publications/"),
   ];

@@ -1,4 +1,5 @@
 import { courseFormats, courseStates, type Settings } from "./domain";
+import { sessionFormats, sessionKinds, sessionRegistrationStates } from "./sessions";
 type Kind="text"|"long"|"checkbox"|"file"|"url"|"email"|"number"|"date"|"datetime-local"|"select";
 export type Field={name:string;label:string;kind:Kind;required?:boolean;options?:string[];table?:string;help?:string};
 function field(name:string,label:string,kind:Kind="text",required=false,help?:string):Field {return {name,label,kind,required,help};}
@@ -27,12 +28,20 @@ const email=field("email","Email address","email",true);
 const moderation=select("status","Moderation status",["pending","published","rejected"]);
 export type Module={label:string;table:string;fields:Field[];prefix?:string;readOnly?:boolean};
 export const modules:Record<string,Module>={
-  courses:{label:"Courses & workshops",table:"courses",prefix:"/courses/",fields:[title,slug,relation("category_id","Category","course_categories"),summary,body,
+  courses:{label:"Courses",table:"courses",prefix:"/courses/",fields:[title,slug,relation("category_id","Category","course_categories"),summary,body,
     ...images,video,field("instructor","Instructor"),field("instructor_bio","Instructor biography","long"),field("duration","Duration"),
     select("format","Learning format",courseFormats),price,select("availability","Availability",courseStates),
     field("audience","Who it’s for","long",false,"Use one item per line."),field("outcomes","Learning outcomes","long",false,"Use one item per line."),
     field("requirements","Requirements","long"),field("benefits","Benefits","long"),field("certificate","Certificate","long"),
     field("faq","Frequently asked questions","long",false,"Use one question | answer pair per line."),order,featured,...publishing]},
+  sessions:{label:"Sessions & workshops",table:"sessions",prefix:"/sessions/",fields:[
+    title,slug,select("kind","Session type",sessionKinds),select("format","Format",sessionFormats),summary,body,
+    field("starts_at","Start date and time (UTC)","datetime-local",true,"Subtract five hours from Pakistan time."),
+    field("ends_at","End date and time (UTC)","datetime-local",false,"Optional. Registration remains available until the start time if left blank."),
+    field("organizer","Host or partner"),field("venue","Venue"),field("audience","Who it’s for","long"),...images,
+    select("registration","Registration",sessionRegistrationStates),
+    field("registration_url","Registration URL","url",false,"When registration is open, leave blank to accept inquiries through Contact."),
+    field("reference_url","Related page or materials","url"),...publishing]},
   "course-categories":{label:"Course categories",table:"course_categories",fields:[title,order]},
   curriculum:{label:"Curriculum",table:"course_modules",fields:[course,title,body,order]},
   batches:{label:"Batches",table:"course_batches",fields:[course,title,field("starts_on","Start date","date"),field("schedule","Session schedule","long"),price,
@@ -61,7 +70,7 @@ export const modules:Record<string,Module>={
 };
 export const moduleFor=(key:string)=>Object.hasOwn(modules,key) ? modules[key]:undefined;
 export const sections={
-  Learning:["courses","course-categories","curriculum","batches","participants","reviews"],
+  Learning:["sessions","courses","course-categories","curriculum","batches","participants","reviews"],
   Publishing:["articles","article-categories","comments","publications","gallery","resources"],
   Profile:["organizations","experience","achievements","qualifications","milestones","media","testimonials"],
   Community:["subscribers","inquiries"],
@@ -71,12 +80,13 @@ export const settingGroups=[
   {title:"Brand and homepage",fields:[
     setting("site_title","Site title","text",true),setting("author_name","Author’s public name"),setting("hero_label","Hero label"),
     setting("hero_line_1","Headline, line one"),setting("hero_line_2","Headline, line two"),setting("hero_line_3","Headline, line three"),
-    setting("hero_description","Hero introduction","long"),setting("hero_image","Author portrait","file"),setting("hero_alt","Portrait description"),
+    setting("hero_description","Hero introduction","long"),setting("hero_video","Homepage video","file",false,"Use a short MP4 or WebM. Playback is muted."),
     setting("intro_title","Biography headline"),setting("intro_body","Short biography","long"),setting("intro_quote","Verified personal quote","long"),
-    setting("statistics","Verified career statistics","long",false,"Add one value | label pair per line."),
+    setting("statistics","Verified social impact figures","long",false,"Add one value | label pair per line."),
   ]},
   {title:"Author profile and speaking",fields:[
-    setting("about_image","About portrait","file"),setting("about_image_alt","Portrait description"),setting("background","Personal background","long"),
+    setting("about_image","About portrait","file"),setting("about_image_alt","Portrait description"),
+    setting("hero_image","Fallback About portrait","file"),setting("hero_alt","Fallback portrait description"),setting("background","Personal background","long"),
     setting("philosophy","Philosophy","long"),setting("beyond","Beyond the profession","long"),setting("professional_bio","Downloadable biography","file"),
     setting("media_kit","Media kit","file"),setting("speaking_intro","Speaking introduction","long"),setting("speaking_topics","Speaking topics","long"),setting("speaking_types","Engagement types","long"),
   ]},

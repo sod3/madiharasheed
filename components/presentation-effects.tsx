@@ -7,7 +7,6 @@ export function PresentationEffects({ route }: { route: string }) {
     const pageHeader = document.querySelector<HTMLElement>("[data-site-header]");
     const progress = pageHeader?.querySelector<HTMLElement>(".site-progress");
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     const animations = new Set<number>();
     let scrollFrame = 0;
 
@@ -53,25 +52,6 @@ export function PresentationEffects({ route }: { route: string }) {
     }, { threshold: 0.13 });
     document.querySelectorAll("[data-reveal]").forEach((node) => observer.observe(node));
 
-    const interactive = Array.from(document.querySelectorAll<HTMLElement>("[data-magnetic]"));
-    function followPointer(event: PointerEvent) {
-      if (!motion.matches || !finePointer.matches || event.pointerType !== "mouse") return;
-      const element = event.currentTarget as HTMLElement;
-      const bounds = element.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - .5;
-      const y = (event.clientY - bounds.top) / bounds.height - .5;
-      element.style.setProperty("--shift-x", x * 12 + "px");
-      element.style.setProperty("--shift-y", y * 12 + "px");
-    }
-    function resetPointer(event: PointerEvent) {
-      const element = event.currentTarget as HTMLElement;
-      element.style.removeProperty("--shift-x");
-      element.style.removeProperty("--shift-y");
-    }
-    for (const element of interactive) {
-      element.addEventListener("pointermove", followPointer);
-      element.addEventListener("pointerleave", resetPointer);
-    }
     window.addEventListener("scroll", scheduleScroll, { passive: true });
     window.addEventListener("resize", scheduleScroll, { passive: true });
     scheduleScroll();
@@ -81,10 +61,6 @@ export function PresentationEffects({ route }: { route: string }) {
       animations.forEach((frame) => cancelAnimationFrame(frame));
       window.removeEventListener("scroll", scheduleScroll);
       window.removeEventListener("resize", scheduleScroll);
-      for (const element of interactive) {
-        element.removeEventListener("pointermove", followPointer);
-        element.removeEventListener("pointerleave", resetPointer);
-      }
     };
   }, [route]);
   return null;

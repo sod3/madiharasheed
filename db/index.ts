@@ -53,6 +53,8 @@ export async function ensureIndexes(db: Db): Promise<void> {
     db.collection("article_categories").createIndex({ title: 1 }, { unique: true }),
     db.collection("courses").createIndex({ slug: 1 }, { unique: true }),
     db.collection("courses").createIndex({ id: 1 }, { unique: true }),
+    db.collection("sessions").createIndex({ slug: 1 }, { unique: true }),
+    db.collection("sessions").createIndex({ id: 1 }, { unique: true }),
     db.collection("course_modules").createIndex({ course_id: 1, position: 1 }),
     db.collection("course_batches").createIndex({ course_id: 1, starts_on: 1 }),
     db.collection("course_participants").createIndex({ course_id: 1, email: 1 }, { unique: true }),

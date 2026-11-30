@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
+import { NavigationScroll } from "@/components/navigation-scroll";
 import "./globals.css";
 import "./public-site.css";
 
 export const metadata: Metadata = {
-  title: "Madiha Rasheed | Capability Building & Social Impact",
+  title: "Madiha Rasheed | Writing, Sessions & Learning",
   description:
-    "Explore Madiha Rasheed’s work in capability building, entrepreneurship, leadership, and education in Karachi, Pakistan.",
+    "Essays, reflections, sessions, and learning initiatives from Madiha Rasheed in Karachi, Pakistan.",
   referrer: "strict-origin-when-cross-origin",
   icons: { icon: "/favicon.svg" },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <head>
         <link rel="preload" href="/fonts/cormorant.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
@@ -26,6 +27,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           Skip to content
         </a>
         {children}
+        <NavigationScroll />
       </body>
     </html>
   );

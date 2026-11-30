@@ -17,8 +17,11 @@ export const courseStates = [
   "Coming soon",
 ];
 
+export const sessionInquiryType = "Session or workshop registration";
+
 export const inquiryTypes = [
   "Course or workshop registration",
+  sessionInquiryType,
   "Speaking invitation",
   "Capability building collaboration",
   "Research & strategy consultation",
@@ -41,15 +44,27 @@ export const legacyPrototypeDefaults: Record<string, string> = {
     "Receive thoughtful reflections, valuable insights, learning resources, and updates on upcoming courses directly in your inbox.",
 };
 
-export const defaults = {
-  site_title: "Madiha Rasheed",
-  author_name: "Madiha Rasheed",
+export const previousHomepageDefaults: Record<string, string> = {
   hero_label: "Capability building & growth strategy",
   hero_line_1: "Building capabilities.",
   hero_line_2: "Inspiring growth.",
   hero_line_3: "Creating meaningful impact.",
   hero_description:
     "I work across leadership, entrepreneurship, and education to help people and communities build the skills to shape their own futures.",
+  nav_order: "Home,About,Experience,Social Impact,Courses,Insights,Contact",
+  newsletter_description: "Get new essays, research reflections, and workshop announcements by email.",
+};
+
+export const defaults = {
+  site_title: "Madiha Rasheed",
+  author_name: "Madiha Rasheed",
+  hero_label: "The Writing Room",
+  hero_line_1: "On learning,",
+  hero_line_2: "growth, and",
+  hero_line_3: "possibility.",
+  hero_description:
+    "Essays, field notes, and conversations shaped by my work in education, leadership, and community.",
+  hero_video: "/videos/hero-writing.mp4",
   hero_image: "",
   hero_alt: "Madiha Rasheed",
   intro_title: "How do people build the skills to grow?",
@@ -83,8 +98,8 @@ export const defaults = {
   other_social: "",
   newsletter_title: "Field notes on growth.",
   newsletter_description:
-    "Get new essays, research reflections, and workshop announcements by email.",
-  nav_order: "Home,About,Experience,Social Impact,Courses,Insights,Contact",
+    "New essays, research reflections, and invitations to upcoming sessions, delivered by email.",
+  nav_order: "Home,Writing,Sessions,Courses,About,Social Impact,Contact",
   show_gallery: "1",
   show_speaking: "1",
   show_resources: "1",
@@ -130,6 +145,7 @@ export function text(row: Row, key: string) {
 }
 
 export const openCourse = (row: Row) => !row.demo && courseStates.slice(0, 3).includes(text(row, "availability"));
+export const isWorkshop = (row: Row) => row.format === "In-person workshop";
 
 export function categories(rows: Row[]) {
   return [...new Set(rows.map((row) => text(row, "category")).filter(Boolean))].sort();
