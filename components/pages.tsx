@@ -38,9 +38,9 @@ import {
   SectionHead,
 } from "./editorial";
 import { Gallery } from "./gallery";
+import { FieldNotes } from "./field-notes";
 import { LineArt } from "./line-art";
 import { BioLinks, Timeline } from "./profile";
-import { ReadingShelf } from "./reading-shelf";
 import { AsyncForm, ReadTools, Registration, Reviews, SubscribeFields } from "./interactions";
 import { PrivacyPreference } from "./site-metrics";
 
@@ -62,16 +62,17 @@ export async function CataloguePage({ type, site, query }: { type: Exclude<Catal
 
   const route = articles ? "/reflections" : "/" + type;
   const featured = articles && !filter && !keyword ? allItems.find((row) => row.featured) ?? allItems[0] : undefined;
-  const featuredCourses = courses && !filter && !keyword && !availability ? filtered.filter((row) => row.featured).slice(0, 3) : [];
+  const featuredCourses = courses && !filter && !keyword && !availability ? filtered.filter((row) => row.featured).slice(0, 2) : [];
+  const remaining = filtered.filter((row) => row.id !== featured?.id && !featuredCourses.some((course) => course.id === row.id));
   const popular =
     articles && !filter && !keyword
       ? allItems
-          .filter((row) => Number(row.views) > 0)
+          .filter((row) => Number(row.views) > 0 && row.id !== featured?.id)
           .sort((a, b) => Number(b.views) - Number(a.views))
           .slice(0, 3)
       : [];
 
-  const heading = articles ? "Writing" : courses ? "Courses" : "Publications";
+  const heading = articles ? "Writings" : courses ? "Courses" : "Publications";
   const description = articles
     ? "Essays, research notes, and personal reflections on leadership, education, and access to opportunity."
     : courses
@@ -80,7 +81,12 @@ export async function CataloguePage({ type, site, query }: { type: Exclude<Catal
 
   return (
     <>
-      <Heading title={heading} description={description} motif={articles ? "pages" : courses ? "contours" : undefined} />
+      <Heading
+        title={heading}
+        description={description}
+        className={articles ? "writings-heading" : courses ? "courses-heading" : undefined}
+        image={courses ? "/images/writing-workshop.webp" : undefined}
+      />
       <section className="shell section archive">
         {!!allItems.length && <h2 className="sr">{articles ? "Articles" : courses ? "Course catalogue" : "Published work"}</h2>}
         {!!allItems.length &&
@@ -105,88 +111,64 @@ export async function CataloguePage({ type, site, query }: { type: Exclude<Catal
 
         {featured && (
           <div className="journal-feature">
-            <JournalCard row={featured} />
+            <JournalCard row={featured} featured />
           </div>
         )}
         {!!featuredCourses.length && (
           <section className="featured-courses">
             <SectionHead title="Featured courses" />
-            <div className="cards">{featuredCourses.map((row) => <CourseCard row={row} key={row.id} />)}</div>
+            <div className="course-catalogue">{featuredCourses.map((row) => <CourseCard row={row} key={row.id} />)}</div>
           </section>
         )}
 
-        {articles && filtered.some((row) => row.id !== featured?.id) && (
+        {articles && remaining.length > 0 && (
           <SectionHead title={filter || keyword ? "Search results" : "Recent writing"} />
         )}
 
-        {filtered.length ? (
-          <div className="cards">
-            {filtered
-              .filter((row) => row.id !== featured?.id && !featuredCourses.some((course) => course.id === row.id))
-              .map((row) =>
-                articles ? (
-                  <JournalCard key={row.id} row={row} />
-                ) : courses ? (
-                  <CourseCard key={row.id} row={row} />
-                ) : (
-                  <article className="publication-card" key={row.id}>
-                    <a className="cover" href={"/publications/" + row.slug}>
-                      <Photo src={row.image} alt={text(row, "alt")} />
-                    </a>
-                    <p className="eyebrow">{row.category || "Publication"}</p>
-                    <h3>
-                      <a href={"/publications/" + row.slug}>{row.title}</a>
-                    </h3>
-                    <p className="meta">{[row.publisher, date(row.issue_date)].filter(Boolean).join(" · ")}</p>
-                    <p>{row.summary}</p>
-                    <a className="text-link" href={"/publications/" + row.slug}>
-                      View publication
-                    </a>
-                  </article>
-                ),
-              )}
+        {remaining.length ? (
+          <div className={courses ? "course-catalogue" : "cards"}>
+            {remaining.map((row) =>
+              articles ? (
+                <JournalCard key={row.id} row={row} />
+              ) : courses ? (
+                <CourseCard key={row.id} row={row} />
+              ) : (
+                <article className="publication-card" key={row.id}>
+                  <a className="cover" href={"/publications/" + row.slug} aria-label={text(row, "title")}>
+                    <Photo src={row.image} alt={text(row, "alt")} />
+                  </a>
+                  <p className="eyebrow">{row.category || "Publication"}</p>
+                  <h3>
+                    <a href={"/publications/" + row.slug}>{row.title}</a>
+                  </h3>
+                  <p className="meta">{[row.publisher, date(row.issue_date)].filter(Boolean).join(" · ")}</p>
+                  <p>{row.summary}</p>
+                  <a className="text-link" href={"/publications/" + row.slug}>
+                    View publication
+                  </a>
+                </article>
+              ),
+            )}
           </div>
-        ) : allItems.length ? (
+        ) : filtered.length ? null : allItems.length ? (
           <Empty title={`No ${courses ? "courses" : "results"} match your filters`}>
             Try another keyword or clear the active filters.
           </Empty>
         ) : courses ? (
-          <div className="editorial-notice">
+          <div className="course-notice">
             <div>
-              <h2>Courses are in preparation.</h2>
-              <p className="lead" style={{ marginTop: ".6rem" }}>
-                Public courses will appear here when schedules and curricula are ready. For live workshops and discussions, explore Sessions.
-              </p>
-              <div className="actions" style={{ marginTop: "1.25rem" }}>
-                <Link prefetch={false} className="button" href="/sessions">
-                  Explore sessions
-                </Link>
-                <a className="button outline" href="#newsletter">
-                  Get course updates
-                </a>
-              </div>
+              <h2>Enrollment is currently closed.</h2>
+              <p className="lead">Course details and schedules will appear here when enrollment opens.</p>
             </div>
-            <div className="editorial-tracks">
-              <div className="track-item">
-                <strong>Capability Building &amp; Growth Foundations</strong>
-                <small>Structured skill mapping, personal strategy, and goal execution for students and early-career professionals.</small>
-              </div>
-              <div className="track-item">
-                <strong>Career Readiness &amp; Scholarship Preparation</strong>
-                <small>Practical guidance inspired by RIASEC &amp; MBTI frameworks, CV/LinkedIn refinement, and interview coaching.</small>
-              </div>
-              <div className="track-item">
-                <strong>Digital Inclusion &amp; Work Readiness</strong>
-                <small>Practical learning informed by facilitation with CIRCLE Women Association and university cohorts.</small>
-              </div>
+            <div className="actions">
+              <Link prefetch={false} className="button" href="/sessions">Explore sessions</Link>
+              <Link prefetch={false} className="button outline" href={"/contact?" + new URLSearchParams({
+                category: "Course or workshop registration",
+                subject: "Future courses",
+              })}>Ask about courses</Link>
             </div>
           </div>
-        ) : articles ? (
-          <>
-            <SectionHead title="From the field" />
-            <ReadingShelf site={site} />
-          </>
-        ) : (
+        ) : articles ? <FieldNotes /> : (
           <Empty title="Publications coming soon">
             Research reports, articles, and published resources will appear here once published.
           </Empty>
@@ -286,7 +268,7 @@ export async function CourseDetail({
           }}
         />
       )}
-      <section className="page-heading">
+      <section className="page-heading course-detail-heading">
         <div className="shell">
           <Breadcrumb title={text(row, "title")} parent={workshop ? { label: "Sessions", path: "/sessions" } : { label: "Courses", path: "/courses" }} />
           <div className="detail-grid">
@@ -341,7 +323,7 @@ export async function CourseDetail({
           </div>
         </div>
       </section>
-      <div className={sample ? "reading section" : "shell section split"}>
+      <div className={sample ? "reading section" : "shell section split course-detail-body"}>
         <div className="stack course-main">
           {row.body && (
             <section>
@@ -436,6 +418,7 @@ export async function CourseDetail({
 export async function ArticleDetail({ row, site, preview }: { row: Row; site: Settings; preview: boolean }) {
   const author = row.author || site.author_name || "Madiha Rasheed";
   const url = absolute("/reflections/" + row.slug);
+  const commenting = !!row.comments_enabled && !preview && publicFormsConfigured();
   const [articles, comments] = await Promise.all([
     list("articles"),
     row.comments_enabled && !preview && databaseConfigured()
@@ -452,6 +435,7 @@ export async function ArticleDetail({ row, site, preview }: { row: Row; site: Se
     .slice(0, 3);
   const lang = row.language === "ur" ? "ur" : "en";
   const direction = lang === "ur" ? "rtl" : "ltr";
+  const image = href(row.image);
 
   return (
     <>
@@ -470,72 +454,72 @@ export async function ArticleDetail({ row, site, preview }: { row: Row; site: Se
           }}
         />
       )}
-      <section className="article-head">
-        <div className="shell">
-          <Breadcrumb title={text(row, "title")} parent={{ label: "Writing", path: "/reflections" }} />
-          <div className="reading">
-            <p className="eyebrow">
-              {row.category || "Reflection"}
-              {preview && <span className="badge">Editor preview</span>}
-            </p>
-            <div lang={lang} dir={direction}>
-              <h1>{row.title}</h1>
-              <p className="lead">{row.summary}</p>
-            </div>
-            <p className="meta">{[author, date(row.published_at || row.created_at), readings(row.body)].filter(Boolean).join(" · ")}</p>
-          </div>
-        </div>
-      </section>
-      {row.image && (
-        <div className="shell article-image">
-          <Photo src={row.image} alt={text(row, "alt")} hero />
-        </div>
-      )}
-      <article className="reading section">
-        <div id="reading-body" lang={lang} dir={direction}>
-          <ReadingContents source={row.body} />
-          <Copy source={row.body} article />
-        </div>
-        {!preview && <ReadTools url={url} title={text(row, "title")} />}
-        {author && (
-          <div className="byline">
-            <strong>{author}</strong>
-            {author === site.author_name && (
-              <Link prefetch={false} className="text-link" href="/about">
-                About the author
-              </Link>
-            )}
-          </div>
-        )}
-        {!!row.comments_enabled && !preview && (
-          <section className="inner-section">
-            <h2>Join the conversation</h2>
-            {comments.map((comment) => (
-              <article className="panel comment" key={comment.id}>
-                <strong>{comment.name}</strong> <time className="meta">{date(comment.created_at)}</time>
-                <p>{comment.body}</p>
-              </article>
-            ))}
-            <AsyncForm endpoint="/api/comment" label="Submit comment">
-              <input type="hidden" name="article" value={text(row, "slug")} />
-              <div className="pair">
-                <label>
-                  Name
-                  <input name="name" required maxLength={120} />
-                </label>
-                <label>
-                  Email
-                  <input type="email" name="email" required />
-                </label>
+      <article className="editorial-article">
+        <header className="article-head">
+          <div className="shell">
+            <Breadcrumb title={text(row, "title")} parent={{ label: "Writings", path: "/reflections" }} />
+            <div className="reading">
+              <p className="eyebrow">
+                {row.category || "Reflection"}
+                {preview && <span className="badge">Editor preview</span>}
+              </p>
+              <div lang={lang} dir={direction}>
+                <h1>{row.title}</h1>
+                {row.summary && <p className="lead">{row.summary}</p>}
               </div>
-              <label>
-                Comment
-                <textarea name="body" rows={4} required maxLength={2500} />
-              </label>
-              <p className="muted">Comments are moderated before publication. Your email stays private.</p>
-            </AsyncForm>
-          </section>
-        )}
+              <p className="meta">{[author, date(row.published_at || row.created_at), readings(row.body)].filter(Boolean).join(" · ")}</p>
+            </div>
+          </div>
+        </header>
+        <figure className={"shell article-image" + (image && row.id > 0 ? "" : " editorial-photo")}>
+          <Photo src={image || "/images/journal-cover.webp"} alt={image ? text(row, "alt") : ""} hero />
+        </figure>
+        <div className="reading section article-copy">
+          <div id="reading-body" lang={lang} dir={direction}>
+            <ReadingContents source={row.body} />
+            <Copy source={row.body} article />
+          </div>
+          {!preview && <ReadTools url={url} title={text(row, "title")} />}
+          {author && (
+            <div className="byline">
+              <strong>{author}</strong>
+              {author === (site.author_name || site.site_title) && (
+                <Link prefetch={false} className="text-link" href="/about">About the author</Link>
+              )}
+            </div>
+          )}
+          {(commenting || comments.length > 0) && (
+            <section className="inner-section">
+              <h2>Join the conversation</h2>
+              {comments.map((comment) => (
+                <article className="panel comment" key={comment.id}>
+                  <strong>{comment.name}</strong> <time className="meta">{date(comment.created_at)}</time>
+                  <p>{comment.body}</p>
+                </article>
+              ))}
+              {commenting && (
+                <AsyncForm endpoint="/api/comment" label="Submit comment">
+                  <input type="hidden" name="article" value={text(row, "slug")} />
+                  <div className="pair">
+                    <label>
+                      Name
+                      <input name="name" required maxLength={120} />
+                    </label>
+                    <label>
+                      Email
+                      <input type="email" name="email" required />
+                    </label>
+                  </div>
+                  <label>
+                    Comment
+                    <textarea name="body" rows={4} required maxLength={2500} />
+                  </label>
+                  <p className="muted">Comments are moderated before publication. Your email stays private.</p>
+                </AsyncForm>
+              )}
+            </section>
+          )}
+        </div>
       </article>
       {!!related.length && (
         <section className="section shell related">
@@ -624,6 +608,7 @@ export async function Connect({
   speaking?: boolean;
 }) {
   const title = speaking ? "Speaking & collaboration" : "Get in touch";
+  const formReady = publicFormsConfigured();
   const subject = q(query, "subject");
   const emailLink = "mailto:" + site.email + (subject ? "?subject=" + encodeURIComponent(subject.replace(/[\r\n]/g, " ")) : "");
   const whats = whatsapp(
@@ -642,11 +627,11 @@ export async function Connect({
     <>
       <Heading
         title={title}
-        motif={speaking ? "pages" : "orbits"}
+        className={speaking ? "speaking-heading" : "contact-heading"}
         description={
           speaking
             ? "Invite Madiha Rasheed to facilitate a workshop, speak on youth leadership and capability building, or collaborate on research and strategy."
-            : "Get in touch about writing, workshops and sessions, research partnerships, or speaking invitations."
+            : "For writing, workshops, research partnerships, and speaking invitations."
         }
       />
       <section className="shell section contact-grid">
@@ -672,14 +657,13 @@ export async function Connect({
             </>
           ) : (
             <>
-              <p className="eyebrow">Direct Channels</p>
-              <h2>Start a conversation</h2>
+              <h2>Contact details</h2>
               <p className="muted" style={{ marginBottom: "1rem" }}>
                 Based in Karachi, Pakistan · Available for remote and in-person collaborations.
               </p>
             </>
           )}
-          {site.email && (
+          {(formReady || speaking) && site.email && (
             <a className="contact-option" href={emailLink}>
               <Mail size={20} />
               <span>
@@ -717,7 +701,7 @@ export async function Connect({
           )}
         </div>
         <div className="panel contact-panel">
-          {publicFormsConfigured() ? (
+          {formReady ? (
             <>
               <h2>{speaking ? "Invite Madiha" : "Send a message"}</h2>
               <ContactForm type={speaking ? "Speaking invitation" : q(query, "category")} subject={subject} />
@@ -793,19 +777,22 @@ export async function Resources({ query }: { query: Query }) {
         )}
         <CategoryLinks path="/resources" active={category} values={categories(rows)} />
         {visible.length ? (
-          <div className="cards">
-            {visible.map((row) => (
-              <article className="panel resource" key={row.id}>
-                {row.image && <Photo src={row.image} alt={text(row, "alt")} />}
-                <p className="eyebrow">{row.category || "Resource"}</p>
-                <h3>{row.title}</h3>
-                <p>{row.summary}</p>
-                <a className="button outline" href={"/api/download/" + row.slug}>
-                  {row.gated ? "Access resource" : "Download"}
-                </a>
-              </article>
-            ))}
-          </div>
+          <section aria-labelledby="available-resources">
+            <h2 className="sr" id="available-resources">Available resources</h2>
+            <div className="cards">
+              {visible.map((row) => (
+                <article className="panel resource" key={row.id}>
+                  {row.image && <Photo src={row.image} alt={text(row, "alt")} />}
+                  <p className="eyebrow">{row.category || "Resource"}</p>
+                  <h3>{row.title}</h3>
+                  <p>{row.summary}</p>
+                  <a className="button outline" href={"/api/download/" + row.slug}>
+                    {row.gated ? "Access resource" : "Download"}
+                  </a>
+                </article>
+              ))}
+            </div>
+          </section>
         ) : (
           <Empty title="Resources are in preparation">
             Guides, worksheets, and strategy templates will appear here once published.
@@ -827,7 +814,7 @@ export function NewsletterPage({ site, query }: { site: Settings; query: Query }
           title="Newsletter"
           description={
             mode
-              ? "This link is incomplete. Submit the form below for a fresh link."
+              ? "This link is incomplete. Request a fresh link through the newsletter sign-up."
               : "Insights, reflections, workshop updates, and curated learning resources in your inbox."
           }
         />

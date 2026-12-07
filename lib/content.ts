@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { col, databaseConfigured, findMany, findOne, type Row } from "@/db";
-import { defaults, isWorkshop, legacyPrototypeDefaults, previousHomepageDefaults, type Settings } from "./domain";
+import { defaults, isWorkshop, legacyPrototypeDefaults, previousHomepageDefaults, previousNavigationOrder, type Settings } from "./domain";
 import { sampleCourses } from "./sample-courses";
 import { archivedSessions } from "./sessions";
 import {
@@ -23,6 +23,7 @@ export const settings = cache(async (): Promise<Settings> => {
       if (!trimmed && defaults[key]) continue;
       if (Object.hasOwn(legacyPrototypeDefaults, key) && trimmed === legacyPrototypeDefaults[key]) continue;
       if (Object.hasOwn(previousHomepageDefaults, key) && trimmed === previousHomepageDefaults[key]) continue;
+      if (key === "nav_order" && trimmed === previousNavigationOrder) continue;
       result[key] = value;
     }
   } catch (err) {
@@ -46,6 +47,24 @@ export function publishedFilter(stamp = now()) {
 }
 
 export type Catalogue = "courses" | "articles" | "publications" | "sessions";
+
+const reflectionSlug = "on-learning-and-growth";
+
+const profileReflection = cache(async (): Promise<Row | null> => {
+  const site = await settings();
+  if (!site.intro_title.trim() || !site.philosophy.trim()) return null;
+  return {
+    id: -1,
+    slug: reflectionSlug,
+    title: site.intro_title,
+    author: site.author_name || site.site_title,
+    category: "Personal reflection",
+    summary: "On mentorship, evidence-based research, and making skill development accessible.",
+    body: site.philosophy,
+    image: "/images/notes.webp",
+    alt: "A fountain pen beside handwritten notes in dappled light",
+  };
+});
 
 async function hydrateCourses(rows: Row[]): Promise<Row[]> {
   if (!rows.length || !databaseConfigured()) return rows;
@@ -104,7 +123,8 @@ async function hydrate(type: Catalogue, rows: Row[]): Promise<Row[]> {
 }
 
 export const list = cache(async (type: Catalogue): Promise<Row[]> => {
-  const fallback = type === "sessions" ? archivedSessions : [];
+  const reflection = type === "articles" ? await profileReflection() : null;
+  const fallback = type === "sessions" ? archivedSessions : reflection ? [reflection] : [];
   if (!databaseConfigured()) return fallback;
   try {
     const filter = publishedFilter(now());
@@ -131,7 +151,10 @@ export const list = cache(async (type: Catalogue): Promise<Row[]> => {
         ])
         .toArray();
     }
-    return await hydrate(type, rows);
+    const hydrated = await hydrate(type, rows);
+    if (!reflection || rows.some((row) => row.slug === reflectionSlug)) return hydrated;
+    const override = await findOne(type, { slug: reflectionSlug }, { projection: { slug: 1 } });
+    return override ? hydrated : [...hydrated, reflection];
   } catch (err) {
     console.warn("[cms] list fallback:", err instanceof Error ? err.message : err);
     return fallback;
@@ -139,7 +162,9 @@ export const list = cache(async (type: Catalogue): Promise<Row[]> => {
 });
 
 export const item = cache(async (type: Catalogue, slug: string, preview = false): Promise<Row | null> => {
-  const fallback = type === "sessions" ? archivedSessions.find((row) => row.slug === slug) ?? null : null;
+  const fallback = type === "sessions"
+    ? archivedSessions.find((row) => row.slug === slug) ?? null
+    : type === "articles" && slug === reflectionSlug ? await profileReflection() : null;
   if (!databaseConfigured()) return fallback;
   try {
     const filter = preview ? { slug } : { slug, ...publishedFilter(now()) };
@@ -157,14 +182,14 @@ export const item = cache(async (type: Catalogue, slug: string, preview = false)
 });
 
 export const courseCatalogue = cache(async (): Promise<Row[]> => {
-  const courses = (await list("courses")).filter((row) => !isWorkshop(row));
-  return courses.length ? courses : sampleCourses;
+  return (await list("courses")).filter((row) => !isWorkshop(row));
 });
 
 export async function courseForPage(slug: string, preview: boolean): Promise<Row | null> {
   const course = await item("courses", slug, preview);
-  if (course || !sampleCourses.some((row) => row.slug === slug)) return course;
-  return (await courseCatalogue()).find((row) => row.demo && row.slug === slug) ?? null;
+  if (course) return course;
+  const sample = sampleCourses.find((row) => row.slug === slug);
+  return sample && !(await courseCatalogue()).length ? sample : null;
 }
 
 type Collection =

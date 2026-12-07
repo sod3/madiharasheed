@@ -27,6 +27,7 @@ Sign in at `/admin` with the configured editor credentials. Use Website settings
 - Existing courses with the **In-person workshop** format are listed on Sessions and keep their course URLs and registration flows.
 - Use the editor’s invitation link to request a review from a verified participant. Reviews and article comments appear after approval.
 - Publish approved writing in English or Urdu. Separate paragraphs with blank lines and start section headings with `## `. Longer articles with multiple headings get a table of contents. Use the visibility control or a future UTC publication time to schedule publication.
+- The introductory article in Writings uses the public biography headline and philosophy from Website settings.
 - Manage contact messages in Inquiries and opt-in subscriptions in Subscribers.
 
 ## Configure production

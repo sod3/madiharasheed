@@ -7,6 +7,8 @@ export function PresentationEffects({ route }: { route: string }) {
     const pageHeader = document.querySelector<HTMLElement>("[data-site-header]");
     const progress = pageHeader?.querySelector<HTMLElement>(".site-progress");
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const wide = window.matchMedia("(min-width: 62rem)");
+    const art = document.querySelector<HTMLElement>("[data-hero-art]");
     const animations = new Set<number>();
     let scrollFrame = 0;
 
@@ -16,6 +18,9 @@ export function PresentationEffects({ route }: { route: string }) {
       const percent = extent > 0 ? Math.max(0, Math.min(1, window.scrollY / extent)) : 0;
       progress?.style.setProperty("--page-progress", String(percent));
       pageHeader?.toggleAttribute("data-scrolled", window.scrollY > 12);
+      if (art && motion.matches && wide.matches && window.scrollY <= window.innerHeight) {
+        art.style.setProperty("--cover-shift", Math.min(window.scrollY * 0.065, 19) + "px");
+      }
     }
 
     function scheduleScroll() {

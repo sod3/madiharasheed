@@ -101,6 +101,9 @@ export function Gallery({ items }: { items: Row[] }) {
         <div
           className="credential-stage"
           ref={stage}
+          role={zoom > 1 ? "region" : undefined}
+          aria-label={zoom > 1 ? "Magnified image" : undefined}
+          tabIndex={zoom > 1 ? 0 : undefined}
           data-zoomed={zoom > 1}
           style={{ "--zoom": zoom } as React.CSSProperties}
           onDoubleClick={() => { if (!current.video) setZoom(zoom > 1 ? 1 : 2); }}
@@ -146,10 +149,12 @@ export function Gallery({ items }: { items: Row[] }) {
           </div>}
         </div>
         <div className="credential-caption">
-          <div className="credential-context">
-            {(current.issuer || current.date_label) && <p><strong>{[current.issuer, current.date_label].filter(Boolean).join(" · ")}</strong></p>}
-            {current.body && <p>{current.body}</p>}
-          </div>
+          {(current.issuer || current.date_label || current.body) && (
+            <div className="credential-context" tabIndex={0} role="region" aria-label="Media details">
+              {(current.issuer || current.date_label) && <p><strong>{[current.issuer, current.date_label].filter(Boolean).join(" · ")}</strong></p>}
+              {current.body && <p>{current.body}</p>}
+            </div>
+          )}
           {items.length > 1 && (
             <div className="credential-controls">
               <button className="icon" type="button" aria-label="Previous certificate" onClick={() => step(-1)}><ChevronLeft size={21} aria-hidden="true" /></button>

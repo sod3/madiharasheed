@@ -26,11 +26,10 @@ export const dynamic = "force-dynamic";
 
 const links = [
   ["Home", ""],
-  ["Writing", "reflections"],
+  ["About", "about"],
+  ["Writings", "reflections"],
   ["Sessions", "sessions"],
   ["Courses", "courses"],
-  ["About", "about"],
-  ["Social Impact", "social-impact"],
   ["Contact", "contact"],
 ] as const;
 
@@ -53,7 +52,7 @@ const descriptions: Record<string, [string, string]> = {
     "Explore guided courses in capability building, career readiness, and digital inclusion from Madiha Rasheed.",
   ],
   reflections: [
-    "Writing",
+    "Writings",
     "Read Madiha Rasheed’s essays, research notes, and reflections on leadership, education, and access to opportunity.",
   ],
   publications: [
@@ -127,7 +126,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       name ? name + " | " + site.site_title : site.site_title + " | Writing, Sessions & Learning";
     const description = row ? text(row, "seo_description") || text(row, "summary") || summary : summary;
     const url = absolute("/" + page + (slug ? "/" + slug : ""));
-    const rawImage = href(row?.image) || "/images/journal-cover.webp";
+    const rawImage = href(row?.image) || "/images/writing-room-social.jpg";
     const image = absolute(rawImage);
     const index = !row?.demo && !preview && !q(query, "invite") && !q(query, "q") &&
       !q(query, "category") && !q(query, "availability") && page !== "newsletter" && process.env.PRIVATE_PREVIEW !== "1";
@@ -144,7 +143,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         description,
         url,
         siteName: site.site_title,
-        images: [{ url: image, alt: row?.image ? text(row, "alt") || text(row, "title") : "An open notebook and fountain pen on a lavender desk", ...(row?.image ? {} : { width: 1440, height: 1080 }) }],
+        images: [{ url: image, alt: row?.image ? text(row, "alt") || text(row, "title") : "An open journal with pages turning in violet light", ...(row?.image ? {} : { width: 1200, height: 630 }) }],
       },
       twitter: {
         card: "summary_large_image",
@@ -169,9 +168,9 @@ export default async function Page(props: Props) {
     .toLowerCase()
     .split(",")
     .map((value) => value.trim())
-    .map((value) => (["insights", "reflections", "insights & reflections"].includes(value) ? "writing" : value));
-  if (!order.includes("sessions") && order.includes("writing")) {
-    order.splice(order.indexOf("writing") + 1, 0, "sessions");
+    .map((value) => (["writing", "insights", "reflections", "insights & reflections"].includes(value) ? "writings" : value));
+  if (!order.includes("sessions") && order.includes("writings")) {
+    order.splice(order.indexOf("writings") + 1, 0, "sessions");
   }
   const nav = links.map(([label, segment]) => ({ label, href: "/" + segment }));
   const position = (label: string) => order.indexOf(label.toLowerCase()) + 1 || order.length + 1;

@@ -42,8 +42,8 @@ export function Header({ title, links, current }: {
     if (dialog.current?.open) dialog.current.close();
   }, [current]);
 
-  function closeForNavigation() {
-    refocus.current = false;
+  function closeForNavigation(href: string) {
+    refocus.current = current === href && window.location.pathname === href;
     dialog.current?.close();
   }
 
@@ -52,11 +52,13 @@ export function Header({ title, links, current }: {
       <div className="shell header-row">
         <Brand title={title} />
         <nav className="desktop-nav" aria-label="Main navigation">
-          {links.filter((link) => link.href !== "/contact").map((link) => (
-            <Link key={link.href} href={link.href} aria-current={link.href === current ? "page" : undefined} prefetch={false}>{link.label}</Link>
-          ))}
+          <div className="desktop-nav-links">
+            {links.filter((link) => link.href !== "/contact").map((link) => (
+              <Link key={link.href} href={link.href} aria-current={link.href === current ? "page" : undefined} prefetch={false}>{link.label}</Link>
+            ))}
+          </div>
+          <Link href="/contact" className="button small outline header-contact" aria-current={contact} prefetch={false}>Contact</Link>
         </nav>
-        <Link href="/contact" className="button small outline header-contact" aria-current={contact} prefetch={false}>Get in touch</Link>
         <button
           ref={trigger}
           type="button"
@@ -93,7 +95,7 @@ export function Header({ title, links, current }: {
           </div>
           <nav aria-label="Mobile navigation">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} aria-current={link.href === current ? "page" : undefined} onClick={closeForNavigation} prefetch={false}>{link.label}</Link>
+              <Link key={link.href} href={link.href} aria-current={link.href === current ? "page" : undefined} onClick={() => closeForNavigation(link.href)} prefetch={false}>{link.label}</Link>
             ))}
           </nav>
         </div>

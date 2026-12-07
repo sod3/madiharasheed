@@ -147,8 +147,8 @@ export async function About({ site }: { site: Settings }) {
           <Breadcrumb title="About" />
           <div className="story-grid">
             <div>
-              <p className="eyebrow section-kicker">The author · Karachi, Pakistan</p>
-              <h1>Meet {name}.</h1>
+              <p className="eyebrow section-kicker">Writer &amp; facilitator</p>
+              <h1>Meet <em>{name}.</em></h1>
               <Copy source={site.intro_body} />
               <div className="actions">
                 <Link className="button" href="/reflections" prefetch={false}>Read my writing</Link>

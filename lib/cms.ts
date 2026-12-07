@@ -80,13 +80,14 @@ export const settingGroups=[
   {title:"Brand and homepage",fields:[
     setting("site_title","Site title","text",true),setting("author_name","Author’s public name"),setting("hero_label","Hero label"),
     setting("hero_line_1","Headline, line one"),setting("hero_line_2","Headline, line two"),setting("hero_line_3","Headline, line three"),
-    setting("hero_description","Hero introduction","long"),setting("hero_video","Homepage video","file",false,"Use a short MP4 or WebM. Playback is muted."),
+    setting("hero_description","Hero introduction","long"),setting("hero_video","Homepage video","file",false,"Upload a short MP4 or WebM to replace the homepage cover. Playback is muted."),
+    setting("hero_image","Homepage cover and fallback portrait","file"),setting("hero_alt","Homepage cover description"),
     setting("intro_title","Biography headline"),setting("intro_body","Short biography","long"),setting("intro_quote","Verified personal quote","long"),
     setting("statistics","Verified social impact figures","long",false,"Add one value | label pair per line."),
   ]},
   {title:"Author profile and speaking",fields:[
     setting("about_image","About portrait","file"),setting("about_image_alt","Portrait description"),
-    setting("hero_image","Fallback About portrait","file"),setting("hero_alt","Fallback portrait description"),setting("background","Personal background","long"),
+    setting("background","Personal background","long"),
     setting("philosophy","Philosophy","long"),setting("beyond","Beyond the profession","long"),setting("professional_bio","Downloadable biography","file"),
     setting("media_kit","Media kit","file"),setting("speaking_intro","Speaking introduction","long"),setting("speaking_topics","Speaking topics","long"),setting("speaking_types","Engagement types","long"),
   ]},
@@ -96,7 +97,7 @@ export const settingGroups=[
   ]},
   {title:"Newsletter and navigation",fields:[
     setting("newsletter_title","Newsletter headline"),setting("newsletter_description","Newsletter introduction","long"),
-    setting("nav_order","Navigation order","text",false,"List page names separated by commas."),
+    setting("nav_order","Navigation order","text",false,"Arrange Home, About, Writings, Sessions, Courses, and Contact. Separate page names with commas."),
     setting("show_gallery","Show gallery","checkbox"),setting("show_speaking","Show speaking and collaboration","checkbox"),
     setting("show_resources","Show free resources","checkbox"),setting("show_testimonials","Show verified testimonials","checkbox"),
   ]},

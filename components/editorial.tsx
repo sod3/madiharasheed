@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, Clock, MonitorPlay, ChevronRight, ChevronDown, Search } from "lucide-react";
+import { BookOpen, Clock, Mail, MonitorPlay, ChevronRight, ChevronDown, Search } from "lucide-react";
 import type { Row } from "@/db";
 import { date, href, inquiryTypes, isWorkshop, readings, text, whatsapp, type Settings } from "@/lib/domain";
 import { deliveryConfigured } from "@/lib/newsletter";
@@ -8,13 +8,21 @@ import { AsyncForm, SubscribeFields } from "./interactions";
 import { LineArt } from "./line-art";
 import { Brand } from "./navigation";
 
-export function Photo({ src, alt = "", hero = false }: { src?: unknown; alt?: string; hero?: boolean }) {
+export function Photo({ src, alt = "", hero = false, srcSet, sizes }: {
+  src?: unknown;
+  alt?: string;
+  hero?: boolean;
+  srcSet?: string;
+  sizes?: string;
+}) {
   const url = href(src);
   return url ? (
     // CMS images may use arbitrary approved hosts. Fixed-ratio layouts reserve space for the source.
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={url}
+      srcSet={srcSet}
+      sizes={sizes}
       alt={alt}
       width={hero ? 1120 : 960}
       height={hero ? 1400 : 640}
@@ -50,14 +58,18 @@ export function Heading({
   description,
   children,
   motif,
+  image,
+  className = "",
 }: {
   title: string;
   description: string;
   children?: React.ReactNode;
   motif?: Parameters<typeof LineArt>[0]["motif"];
+  image?: string;
+  className?: string;
 }) {
   return (
-    <section className="page-heading">
+    <section className={"page-heading " + className}>
       <div className="shell">
         <Breadcrumb title={title} />
         <div className="page-heading-layout">
@@ -66,7 +78,9 @@ export function Heading({
             <p className="lead">{description}</p>
             {children}
           </div>
-          {motif && <div className="page-heading-art"><LineArt motif={motif} /></div>}
+          {image ? (
+            <figure className="section-cover editorial-photo"><Photo src={image} hero /></figure>
+          ) : motif && <div className="page-heading-art"><LineArt motif={motif} /></div>}
         </div>
       </div>
     </section>
@@ -78,7 +92,7 @@ export function SectionHead({
   description,
   link,
 }: {
-  title: string;
+  title: React.ReactNode;
   description?: string;
   link?: { label: string; href: string };
 }) {
@@ -174,6 +188,7 @@ export function Schema({ value }: { value: object }) {
 export function CourseCard({ row }: { row: Row }) {
   const path = "/courses/" + row.slug;
   const workshop = isWorkshop(row);
+  const action = row.demo ? "Preview curriculum" : workshop ? "Workshop details" : "View curriculum";
   return (
     <article className="course-card">
       <Link href={path} className="card-image" tabIndex={-1} aria-hidden="true" prefetch={false}>
@@ -214,8 +229,8 @@ export function CourseCard({ row }: { row: Row }) {
               <small>{row.availability}</small>
             )}
           </span>}
-          <Link className="text-link" href={path} aria-label={"View " + (workshop ? "workshop " : "course ") + row.title} prefetch={false}>
-            {row.demo ? "Preview curriculum" : workshop ? "Workshop details" : "View curriculum"}
+          <Link className="text-link" href={path} aria-label={action + " for " + row.title} prefetch={false}>
+            {action}
           </Link>
         </div>
       </div>
@@ -223,13 +238,16 @@ export function CourseCard({ row }: { row: Row }) {
   );
 }
 
-export function JournalCard({ row }: { row: Row }) {
+export function JournalCard({ row, compact = false, featured = false }: { row: Row; compact?: boolean; featured?: boolean }) {
   const path = "/reflections/" + row.slug;
+  const image = href(row.image);
   return (
-    <article className="journal-card">
-      <Link href={path} className="card-image" tabIndex={-1} aria-hidden="true" prefetch={false}>
-        {href(row.image) ? <Photo src={row.image} alt={text(row, "alt")} /> : <div className="cover-art"><LineArt motif="pages" /></div>}
-      </Link>
+    <article className={compact ? "journal-card journal-card-compact" : "journal-card"}>
+      {!compact && (
+        <Link href={path} className={"card-image" + (image && row.id > 0 ? "" : " editorial-photo")} tabIndex={-1} aria-hidden="true" prefetch={false}>
+          <Photo src={image || "/images/journal-cover-720.webp"} />
+        </Link>
+      )}
       <div className="journal-copy">
         <p className="eyebrow">{row.category || "Reflection"}</p>
         <div lang={text(row, "language")} dir={row.language === "ur" ? "rtl" : "ltr"}>
@@ -239,6 +257,7 @@ export function JournalCard({ row }: { row: Row }) {
           {row.summary && <p>{row.summary}</p>}
         </div>
         <p className="meta">{[row.author, date(row.published_at || row.created_at), readings(row.body)].filter(Boolean).join(" · ")}</p>
+        {featured && <Link className="text-link" href={path} prefetch={false} aria-label={"Read the reflection " + text(row, "title")}>Read the reflection</Link>}
       </div>
     </article>
   );
@@ -328,17 +347,20 @@ export function CategoryLinks({ path, active, values }: { path: string; active: 
 export function Newsletter({ site }: { site: Settings }) {
   const available = publicFormsConfigured() && deliveryConfigured();
   return (
-    <section className="newsletter" id="newsletter">
+    <section className="newsletter" id="newsletter" aria-labelledby="newsletter-title">
       <div className="shell newsletter-grid">
-        <div>
+        <div className="newsletter-copy">
+          <span className="newsletter-icon" aria-hidden="true"><Mail size={23} strokeWidth={1.5} /></span>
           <p className="eyebrow section-kicker">Newsletter</p>
-          <h2>{site.newsletter_title}</h2>
+          <h2 id="newsletter-title">{site.newsletter_title}</h2>
           <p>{site.newsletter_description}</p>
         </div>
         {available ? (
-          <AsyncForm endpoint="/api/subscribe" label="Subscribe">
-            <SubscribeFields />
-          </AsyncForm>
+          <div className="newsletter-form">
+            <AsyncForm endpoint="/api/subscribe" label="Subscribe">
+              <SubscribeFields />
+            </AsyncForm>
+          </div>
         ) : (
           <div className="newsletter-fallback">
             <p>Newsletter sign-ups are currently unavailable.</p>
@@ -416,7 +438,7 @@ export function Social({ site }: { site: Settings }) {
 export function Footer({ site }: { site: Settings }) {
   const whats = whatsapp(site.whatsapp, "Assalamualaikum Madiha, I would like to connect regarding a collaboration.");
   return (
-    <footer className="footer">
+    <footer className="footer tone-purple">
       <div className="shell">
         <div className="footer-grid">
           <div>
@@ -427,7 +449,7 @@ export function Footer({ site }: { site: Settings }) {
           </div>
           <nav aria-label="Explore">
             <strong>Explore</strong>
-            <Link prefetch={false} href="/reflections">Writing</Link>
+            <Link prefetch={false} href="/reflections">Writings</Link>
             <Link prefetch={false} href="/sessions">Sessions</Link>
             <Link prefetch={false} href="/courses">Courses</Link>
             <Link prefetch={false} href="/publications">Publications</Link>

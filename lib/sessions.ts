@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Row } from "@/db";
 import { sessionInquiryType, text } from "./domain";
 import { impactCases } from "./impact-data";
@@ -5,6 +6,7 @@ import { impactCases } from "./impact-data";
 export const sessionKinds = ["Workshop", "Interactive discussion", "Talk", "Learning session"];
 export const sessionFormats = ["Online", "In person", "Hybrid"];
 export const sessionRegistrationStates = ["Coming soon", "Open", "Closed"];
+export const sessionTime = cache(() => Date.now());
 
 const archiveSources = [
   { projectId: "career-guidance", slug: "career-guidance-sessions", kind: "Learning session", title: "Career guidance and scholarship preparation" },

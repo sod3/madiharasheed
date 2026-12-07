@@ -55,6 +55,8 @@ export const previousHomepageDefaults: Record<string, string> = {
   newsletter_description: "Get new essays, research reflections, and workshop announcements by email.",
 };
 
+export const previousNavigationOrder = "Home,Writing,Sessions,Courses,About,Social Impact,Contact";
+
 export const defaults = {
   site_title: "Madiha Rasheed",
   author_name: "Madiha Rasheed",
@@ -99,7 +101,7 @@ export const defaults = {
   newsletter_title: "Field notes on growth.",
   newsletter_description:
     "New essays, research reflections, and invitations to upcoming sessions, delivered by email.",
-  nav_order: "Home,Writing,Sessions,Courses,About,Social Impact,Contact",
+  nav_order: "Home,About,Writings,Sessions,Courses,Contact",
   show_gallery: "1",
   show_speaking: "1",
   show_resources: "1",
