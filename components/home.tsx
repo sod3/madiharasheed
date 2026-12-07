@@ -58,7 +58,11 @@ export async function Home({ site }: { site: Settings }) {
           </div>
           <div className="home-cover-frame" data-hero-art="">
             {video ? (
-              <HeroVideo src={video} poster={originalVideo ? "/images/hero-writing-poster.webp" : heroImage || cover} />
+              <HeroVideo
+                src={originalVideo ? "/videos/hero-writing-desktop-v2.mp4" : video}
+                mobileSrc={originalVideo ? "/videos/hero-writing-mobile-v2.mp4" : undefined}
+                poster={originalVideo ? "/images/hero-writing-poster.webp" : heroImage || cover}
+              />
             ) : heroImage || portrait ? (
               <figure className="home-cover-media"><Photo src={heroImage || portrait} alt={heroImage ? site.hero_alt : site.about_image_alt || name} hero /></figure>
             ) : (
