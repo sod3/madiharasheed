@@ -97,6 +97,7 @@ h1 em, h2 em { color: var(--violet); font-weight: inherit; }
   transform-origin: left;
   background: var(--purple);
   pointer-events: none;
+  will-change: transform;
 }
 .site-main:focus { outline: none; }
 .mobile-nav, .credential-dialog {
@@ -110,7 +111,7 @@ h1 em, h2 em { color: var(--violet); font-weight: inherit; }
   max-inline-size: none;
   max-block-size: none;
 }
-html:has(.mobile-nav[open], .credential-dialog[open]) { overflow: hidden; }
+html.modal-open { overflow: hidden; }
 .mobile-nav { background: var(--wash); color: var(--deep); overscroll-behavior: contain; }
 .mobile-nav::backdrop { background: var(--wash); }
 .mobile-nav-panel { padding-block: 1rem max(2rem, env(safe-area-inset-bottom)); }
@@ -215,6 +216,17 @@ html:has(.mobile-nav[open], .credential-dialog[open]) { overflow: hidden; }
 .home-hero-video .hero-actions { justify-content: center; }
 .home-hero-video .hero-actions .button.outline { border-color: #f6eaffb3; background-color: #2e106569; }
 .home-hero-video .home-cover-frame { position: absolute; inset: 0; background: var(--deep); }
+.home-hero-video .home-cover-media img.hero-poster {
+  object-position: center 53%;
+  transform: none;
+}
+.home-hero-video .home-cover-media video {
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.home-hero-video .home-cover-media video[data-ready="true"] {
+  opacity: 1;
+}
 .home-hero-video .home-cover-media::after {
   content: "";
   position: absolute;
@@ -676,7 +688,10 @@ html:has(.mobile-nav[open], .credential-dialog[open]) { overflow: hidden; }
 .archive .results { margin: .25rem 0 1.4rem; }
 .featured-courses { margin-bottom: 2.5rem; }
 .progress { z-index: 41; top: var(--header); height: 3px; }
-body:has(.progress) .site-progress { visibility: hidden; }
+.home-journal, .home-sessions, .home-courses, .home-impact, .home-philosophy, .newsletter, .home-contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .mobile-nav[open] .mobile-nav-panel, .credential-dialog[open] .credential-media {
@@ -729,7 +744,7 @@ body:has(.progress) .site-progress { visibility: hidden; }
   .home-hero-video .home-cover { min-block-size: clamp(33rem, 76svh, 39rem); }
   .home-hero-video .home-hero-copy { padding-block: 3.15rem 5rem; }
   .home-hero-video .home-cover-frame { max-height: none; aspect-ratio: auto; }
-  .home-hero-video .home-cover-media video { object-position: 58% center; }
+  .home-hero-video .home-cover-media video, .home-hero-video .home-cover-media img.hero-poster { object-position: 58% center; }
 }
 @media (max-width: 44rem) {
   .home-journal-layout, .home-sessions-layout, .home-impact-layout, .home-courses, .story-grid, .impact-layout, .newsletter-grid,
@@ -785,7 +800,7 @@ body:has(.progress) .site-progress { visibility: hidden; }
     padding: .55rem var(--gutter) max(.55rem, env(safe-area-inset-bottom));
   }
   .mobile-register .button { width: 100%; }
-  body:has(.mobile-register) { padding-bottom: 4.4rem; }
+  body.has-mobile-register { padding-bottom: 4.4rem; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid > div { grid-column: 1/-1; }
 }

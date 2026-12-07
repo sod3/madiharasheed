@@ -1,5 +1,5 @@
 import { col, findMany, findOne, nextId } from "@/db";
-import { absolute, now, publishedFilter } from "./content";
+import { absolute, now, publishedFilter, revalidateCms } from "./content";
 import { href, phone } from "./domain";
 import { moduleFor, settingGroups, type Field } from "./cms";
 import { email, hash, input, InputError, integer, token } from "./security";
@@ -82,6 +82,7 @@ export async function saveSettings(data: Record<string, unknown>) {
       },
     })),
   );
+  revalidateCms(["settings", "catalogue:articles", "cms"]);
 }
 
 const tableDefaults: Record<string, () => Record<string, unknown>> = {
@@ -120,6 +121,7 @@ export async function save(key: string, id: number, data: Record<string, unknown
     const newId = await nextId(mod.table);
     const defaultsForRow = tableDefaults[mod.table]?.() ?? {};
     await targetCol.insertOne({ id: newId, ...defaultsForRow, ...values });
+    revalidateCms(["cms", `catalogue:${mod.table}`, `collection:${mod.table}`]);
     return newId;
   }
 
@@ -137,6 +139,7 @@ export async function save(key: string, id: number, data: Record<string, unknown
 
   const result = await targetCol.updateOne({ id }, { $set: values });
   if (!result.matchedCount) throw new InputError("The record was unavailable or has a locked enrollment.", 409);
+  revalidateCms(["cms", `catalogue:${mod.table}`, `collection:${mod.table}`, "reviews", "comments"]);
   return id;
 }
 
@@ -177,6 +180,7 @@ export async function remove(key: string, id: number) {
       reviewIds.length ? (await col("review_votes")).deleteMany({ review_id: { $in: reviewIds } }) : Promise.resolve(),
     ]);
   }
+  revalidateCms(["cms", `catalogue:${mod.table}`, `collection:${mod.table}`, "reviews", "comments"]);
 }
 
 export async function duplicate(id: number) {
@@ -233,6 +237,7 @@ export async function duplicate(id: number) {
     await batchesCol.insertMany(docs);
   }
 
+  revalidateCms(["cms", "catalogue:courses"]);
   return newCourseId;
 }
 

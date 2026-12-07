@@ -151,8 +151,8 @@ export async function About({ site }: { site: Settings }) {
               <h1>Meet <em>{name}.</em></h1>
               <Copy source={site.intro_body} />
               <div className="actions">
-                <Link className="button" href="/reflections" prefetch={false}>Read my writing</Link>
-                <Link className="text-link" href="/social-impact" prefetch={false}>Explore community projects</Link>
+                <Link className="button" href="/reflections">Read my writing</Link>
+                <Link className="text-link" href="/social-impact">Explore community projects</Link>
               </div>
             </div>
             <StoryVisual portrait={href(site.about_image) || href(site.hero_image)} alt={site.about_image_alt || site.hero_alt || name} priority />
@@ -329,7 +329,7 @@ export function SocialImpact({ site }: { site: Settings }) {
       <section className="wash section">
         <div className="shell section-head">
           <h2>Work with me on a community initiative.</h2>
-          <Link prefetch={false} className="button" href="/contact">Let’s connect</Link>
+          <Link className="button" href="/contact">Let’s connect</Link>
         </div>
       </section>
     </>

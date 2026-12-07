@@ -39,6 +39,13 @@ export function Header({ title, links, current }: {
   }, []);
 
   useEffect(() => {
+    document.documentElement.classList.toggle("modal-open", open);
+    return () => {
+      document.documentElement.classList.remove("modal-open");
+    };
+  }, [open]);
+
+  useEffect(() => {
     if (dialog.current?.open) dialog.current.close();
   }, [current]);
 
@@ -95,7 +102,7 @@ export function Header({ title, links, current }: {
           </div>
           <nav aria-label="Mobile navigation">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} aria-current={link.href === current ? "page" : undefined} onClick={() => closeForNavigation(link.href)} prefetch={false}>{link.label}</Link>
+              <Link key={link.href} href={link.href} aria-current={link.href === current ? "page" : undefined} onClick={() => closeForNavigation(link.href)}>{link.label}</Link>
             ))}
           </nav>
         </div>

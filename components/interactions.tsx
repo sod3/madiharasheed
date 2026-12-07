@@ -115,6 +115,13 @@ export function Registration({
   const link = "/api/register?course=" + course.slug + (batch ? "&batch=" + batch.id : "");
   const ask = "/contact?category=Course%20or%20workshop%20registration&subject=" + encodeURIComponent(text(course, "title"));
 
+  useEffect(() => {
+    document.body.classList.toggle("has-mobile-register", canRegister);
+    return () => {
+      document.body.classList.remove("has-mobile-register");
+    };
+  }, [canRegister]);
+
   return (
     <>
       <aside id="registration" className="registration">

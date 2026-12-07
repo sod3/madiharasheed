@@ -1,3 +1,4 @@
+import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import { cache } from "react";
 import { col, databaseConfigured, findMany, findOne, type Row } from "@/db";
 import { defaults, isWorkshop, legacyPrototypeDefaults, previousHomepageDefaults, previousNavigationOrder, type Settings } from "./domain";
@@ -12,7 +13,7 @@ import {
   profileQualifications,
 } from "./profile-data";
 
-export const settings = cache(async (): Promise<Settings> => {
+async function loadSettings(): Promise<Settings> {
   const result = { ...defaults };
   if (!databaseConfigured()) return result;
   try {
@@ -30,7 +31,14 @@ export const settings = cache(async (): Promise<Settings> => {
     console.warn("[cms] settings fallback:", err instanceof Error ? err.message : err);
   }
   return result;
+}
+
+const getCachedSettings = unstable_cache(loadSettings, ["cms-settings"], {
+  revalidate: 3600,
+  tags: ["settings", "cms"],
 });
+
+export const settings = cache(async (): Promise<Settings> => getCachedSettings());
 
 export const now = () => new Date().toISOString();
 
@@ -122,7 +130,7 @@ async function hydrate(type: Catalogue, rows: Row[]): Promise<Row[]> {
   return rows;
 }
 
-export const list = cache(async (type: Catalogue): Promise<Row[]> => {
+async function loadList(type: Catalogue): Promise<Row[]> {
   const reflection = type === "articles" ? await profileReflection() : null;
   const fallback = type === "sessions" ? archivedSessions : reflection ? [reflection] : [];
   if (!databaseConfigured()) return fallback;
@@ -159,9 +167,18 @@ export const list = cache(async (type: Catalogue): Promise<Row[]> => {
     console.warn("[cms] list fallback:", err instanceof Error ? err.message : err);
     return fallback;
   }
-});
+}
 
-export const item = cache(async (type: Catalogue, slug: string, preview = false): Promise<Row | null> => {
+const listCacheFor = {
+  sessions: unstable_cache(() => loadList("sessions"), ["cms-list-sessions"], { revalidate: 300, tags: ["catalogue:sessions", "cms"] }),
+  courses: unstable_cache(() => loadList("courses"), ["cms-list-courses"], { revalidate: 300, tags: ["catalogue:courses", "reviews", "cms"] }),
+  articles: unstable_cache(() => loadList("articles"), ["cms-list-articles"], { revalidate: 300, tags: ["catalogue:articles", "settings", "cms"] }),
+  publications: unstable_cache(() => loadList("publications"), ["cms-list-publications"], { revalidate: 600, tags: ["catalogue:publications", "cms"] }),
+};
+
+export const list = cache(async (type: Catalogue): Promise<Row[]> => listCacheFor[type]());
+
+async function loadItem(type: Catalogue, slug: string, preview = false): Promise<Row | null> {
   const fallback = type === "sessions"
     ? archivedSessions.find((row) => row.slug === slug) ?? null
     : type === "articles" && slug === reflectionSlug ? await profileReflection() : null;
@@ -179,6 +196,18 @@ export const item = cache(async (type: Catalogue, slug: string, preview = false)
     console.warn("[cms] item fallback:", err instanceof Error ? err.message : err);
     return fallback;
   }
+}
+
+export const item = cache(async (type: Catalogue, slug: string, preview = false): Promise<Row | null> => {
+  if (preview) return loadItem(type, slug, true);
+  return unstable_cache(
+    () => loadItem(type, slug, false),
+    ["cms-item", type, slug],
+    {
+      revalidate: type === "publications" ? 600 : 300,
+      tags: [`catalogue:${type}`, `item:${type}:${slug}`, ...(type === "courses" ? ["reviews"] : []), "cms"],
+    },
+  )();
 });
 
 export const courseCatalogue = cache(async (): Promise<Row[]> => {
@@ -191,6 +220,76 @@ export async function courseForPage(slug: string, preview: boolean): Promise<Row
   const sample = sampleCourses.find((row) => row.slug === slug);
   return sample && !(await courseCatalogue()).length ? sample : null;
 }
+
+async function loadCourseDetailData(courseId: number) {
+  if (!databaseConfigured()) {
+    return {
+      modules: [] as { title: string; body: string }[],
+      batches: [] as Row[],
+      reviews: [] as Row[],
+      distribution: [] as { id: number; rating: number; count: number }[],
+    };
+  }
+  const [modules, batches, reviews, distribution] = await Promise.all([
+    findMany<{ title: string; body: string }>(
+      "course_modules",
+      { course_id: courseId },
+      { sort: { position: 1, id: 1 }, projection: { _id: 0, title: 1, body: 1 } },
+    ),
+    findMany("course_batches", { course_id: courseId }, { sort: { starts_on: 1, id: 1 } }),
+    (async () => {
+      const reviewsCol = await col("reviews");
+      return reviewsCol
+        .aggregate<Row>([
+          { $match: { course_id: courseId, status: "published" } },
+          { $lookup: { from: "review_votes", localField: "id", foreignField: "review_id", as: "_votes" } },
+          { $addFields: { helpful: { $size: "$_votes" } } },
+          { $sort: { created_at: -1, id: -1 } },
+          { $limit: 9 },
+          { $project: { _id: 0, id: 1, name: 1, rating: 1, title: 1, body: 1, reply: 1, created_at: 1, helpful: 1 } },
+        ])
+        .toArray();
+    })(),
+    (async () => {
+      const reviewsCol = await col("reviews");
+      const dist = await reviewsCol
+        .aggregate<{ _id: number; count: number }>([
+          { $match: { course_id: courseId, status: "published" } },
+          { $group: { _id: "$rating", count: { $sum: 1 } } },
+        ])
+        .toArray();
+      return dist.map((d) => ({ id: d._id, rating: d._id, count: d.count }));
+    })(),
+  ]);
+  return { modules, batches, reviews, distribution };
+}
+
+export const courseDetailData = cache(async (courseId: number, preview = false) => {
+  if (preview) return loadCourseDetailData(courseId);
+  return unstable_cache(
+    () => loadCourseDetailData(courseId),
+    ["cms-course-detail", String(courseId)],
+    { revalidate: 300, tags: [`course-detail:${courseId}`, "catalogue:courses", "reviews", "cms"] },
+  )();
+});
+
+async function loadArticleComments(articleId: number): Promise<Row[]> {
+  if (!databaseConfigured()) return [];
+  return findMany(
+    "comments",
+    { article_id: articleId, status: "published" },
+    { sort: { id: -1 }, limit: 50, projection: { _id: 0, id: 1, name: 1, body: 1, created_at: 1 } },
+  );
+}
+
+export const articleComments = cache(async (articleId: number, preview = false): Promise<Row[]> => {
+  if (preview) return loadArticleComments(articleId);
+  return unstable_cache(
+    () => loadArticleComments(articleId),
+    ["cms-article-comments", String(articleId)],
+    { revalidate: 300, tags: [`article-comments:${articleId}`, "comments", "cms"] },
+  )();
+});
 
 type Collection =
   | "organizations"
@@ -212,7 +311,7 @@ const profileFallbacks: Partial<Record<Collection, Row[]>> = {
   gallery_items: profileGalleryCertificates,
 };
 
-export const collection = cache(async (type: Collection): Promise<Row[]> => {
+async function loadCollection(type: Collection): Promise<Row[]> {
   if (!databaseConfigured()) {
     return profileFallbacks[type] ?? [];
   }
@@ -243,7 +342,26 @@ export const collection = cache(async (type: Collection): Promise<Row[]> => {
     console.warn("[cms] collection fallback:", err instanceof Error ? err.message : err);
     return profileFallbacks[type] ?? [];
   }
-});
+}
+
+export const collection = cache(async (type: Collection): Promise<Row[]> =>
+  unstable_cache(
+    () => loadCollection(type),
+    ["cms-collection", type],
+    { revalidate: 3600, tags: [`collection:${type}`, "cms"] },
+  )(),
+);
+
+export function revalidateCms(tags: string[] = ["cms"]) {
+  try {
+    for (const tag of new Set(tags)) {
+      revalidateTag(tag, { expire: 0 });
+    }
+    revalidatePath("/", "layout");
+  } catch {
+    // Ignore outside Next.js server request contexts.
+  }
+}
 
 export function origin() {
   const raw =

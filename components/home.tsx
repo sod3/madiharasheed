@@ -59,9 +59,14 @@ export async function Home({ site }: { site: Settings }) {
           <div className="home-cover-frame" data-hero-art="">
             {video ? (
               <HeroVideo
-                src={originalVideo ? "/videos/hero-writing-desktop-v2.mp4" : video}
-                mobileSrc={originalVideo ? "/videos/hero-writing-mobile-v2.mp4" : undefined}
+                src={originalVideo ? "/videos/hero-writing-desktop-v3.mp4" : video}
+                tabletSrc={originalVideo ? "/videos/hero-writing-tablet-v3.mp4" : undefined}
+                mobileSrc={originalVideo ? "/videos/hero-writing-mobile-v3.mp4" : undefined}
+                webmSrc={originalVideo ? "/videos/hero-writing-desktop-v3.webm" : undefined}
+                tabletWebmSrc={originalVideo ? "/videos/hero-writing-tablet-v3.webm" : undefined}
+                mobileWebmSrc={originalVideo ? "/videos/hero-writing-mobile-v3.webm" : undefined}
                 poster={originalVideo ? "/images/hero-writing-poster.webp" : heroImage || cover}
+                posterSrcSet={originalVideo ? "/images/hero-writing-poster-640.webp 640w, /images/hero-writing-poster.webp 960w" : undefined}
               />
             ) : heroImage || portrait ? (
               <figure className="home-cover-media"><Photo src={heroImage || portrait} alt={heroImage ? site.hero_alt : site.about_image_alt || name} hero /></figure>

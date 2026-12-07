@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, unstable_rethrow } from "next/navigation";
-import { absolute, courseForPage, item, origin, settings, type Catalogue } from "@/lib/content";
+import { absolute, courseCatalogue, courseForPage, item, list, origin, settings, type Catalogue } from "@/lib/content";
 import { defaults, href, q, text, type Query } from "@/lib/domain";
 import { admin, publicFormsConfigured } from "@/lib/security";
 import { Footer } from "@/components/editorial";
@@ -22,8 +22,6 @@ import {
   Resources,
 } from "@/components/pages";
 
-export const dynamic = "force-dynamic";
-
 const links = [
   ["Home", ""],
   ["About", "about"],
@@ -33,7 +31,7 @@ const links = [
   ["Contact", "contact"],
 ] as const;
 
-const descriptions: Record<string, [string, string]> = {
+export const descriptions: Record<string, [string, string]> = {
   "": [
     "",
     "Essays, field notes, and conversations from Madiha Rasheed on education, leadership, and community.",
@@ -42,7 +40,10 @@ const descriptions: Record<string, [string, string]> = {
     "About",
     "Meet Madiha Rasheed and explore the education, research, and community work behind her writing and sessions.",
   ],
-  "social-impact": ["Social Impact", "Explore Madiha Rasheed’s community work in civic education, youth development, women’s digital inclusion, and access to learning."],
+  "social-impact": [
+    "Social Impact",
+    "Explore Madiha Rasheed’s community work in civic education, youth development, women’s digital inclusion, and access to learning.",
+  ],
   sessions: [
     "Sessions",
     "Find upcoming workshops, talks, and interactive discussions, with registration information and recaps of past sessions.",
@@ -85,17 +86,14 @@ const descriptions: Record<string, [string, string]> = {
   ],
 };
 
-const catalogue: Record<string, Catalogue> = {
+export const catalogue: Record<string, Catalogue> = {
   courses: "courses",
   sessions: "sessions",
   reflections: "articles",
   publications: "publications",
 };
 
-type Props = { params: Promise<{ path?: string[] }>; searchParams: Promise<Query> };
-
-async function resolve(props: Props) {
-  const [{ path = [] }, query] = await Promise.all([props.params, props.searchParams]);
+export async function resolveRoute(path: string[], query: Query = {}, allowAdminPreview = false) {
   const page = path[0] ?? "";
   const slug = path[1];
   if (path.length > 2 || !Object.hasOwn(descriptions, page) || (path.length === 2 && !Object.hasOwn(catalogue, page))) {
@@ -109,7 +107,7 @@ async function resolve(props: Props) {
   ) {
     notFound();
   }
-  const preview = !!slug && q(query, "preview") === "1" && !!(await admin());
+  const preview = allowAdminPreview && !!slug && q(query, "preview") === "1" && !!(await admin());
   const row = slug
     ? await (page === "courses" ? courseForPage(slug, preview) : item(catalogue[page], slug, preview))
     : null;
@@ -117,9 +115,9 @@ async function resolve(props: Props) {
   return { page, slug, row, query, site, preview };
 }
 
-export async function generateMetadata(props: Props): Promise<Metadata> {
+export async function buildPageMetadata(path: string[], query: Query = {}, allowAdminPreview = false): Promise<Metadata> {
   try {
-    const { page, slug, row, site, preview, query } = await resolve(props);
+    const { page, slug, row, site, preview } = await resolveRoute(path, query, allowAdminPreview);
     const [label, summary] = descriptions[page];
     const name = row ? text(row, "seo_title") || text(row, "title") : label;
     const title =
@@ -128,8 +126,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     const url = absolute("/" + page + (slug ? "/" + slug : ""));
     const rawImage = href(row?.image) || "/images/writing-room-social.jpg";
     const image = absolute(rawImage);
-    const index = !row?.demo && !preview && !q(query, "invite") && !q(query, "q") &&
-      !q(query, "category") && !q(query, "availability") && page !== "newsletter" && process.env.PRIVATE_PREVIEW !== "1";
+    const index =
+      !row?.demo &&
+      !preview &&
+      !q(query, "invite") &&
+      !q(query, "q") &&
+      !q(query, "category") &&
+      !q(query, "availability") &&
+      page !== "newsletter" &&
+      process.env.PRIVATE_PREVIEW !== "1";
 
     return {
       title,
@@ -143,7 +148,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
         description,
         url,
         siteName: site.site_title,
-        images: [{ url: image, alt: row?.image ? text(row, "alt") || text(row, "title") : "An open journal with pages turning in violet light", ...(row?.image ? {} : { width: 1200, height: 630 }) }],
+        images: [
+          {
+            url: image,
+            alt: row?.image
+              ? text(row, "alt") || text(row, "title")
+              : "An open journal with pages turning in violet light",
+            ...(row?.image ? {} : { width: 1200, height: 630 }),
+          },
+        ],
       },
       twitter: {
         card: "summary_large_image",
@@ -158,10 +171,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   }
 }
 
-export default async function Page(props: Props) {
-  const { page, slug, row, query, site, preview } = await resolve(props);
-  const path = "/" + page;
-  const route = path + (slug ? "/" + slug : "");
+export async function renderSitePage(path: string[], query: Query = {}, allowAdminPreview = false) {
+  const { page, slug, row, site, preview } = await resolveRoute(path, query, allowAdminPreview);
+  const basePath = "/" + page;
+  const route = basePath + (slug ? "/" + slug : "");
   const analytics = process.env.GA_ID || "";
   const recordVisits = publicFormsConfigured();
   const order = site.nav_order
@@ -233,11 +246,22 @@ export default async function Page(props: Props) {
 
   return (
     <>
-      <Header title={site.site_title} links={nav} current={path} />
-      <main id="main" className="site-main" tabIndex={-1} key={route}>{content}</main>
+      <Header title={site.site_title} links={nav} current={basePath} />
+      <main id="main" className="site-main" tabIndex={-1} key={route}>
+        {content}
+      </main>
       <Footer site={site} />
       <PresentationEffects route={route} />
       {(analytics || recordVisits) && <Metrics id={analytics} path={route} record={recordVisits} />}
     </>
   );
+}
+
+export async function getStaticSlugs(type: Catalogue): Promise<string[]> {
+  try {
+    const rows = type === "courses" ? await courseCatalogue() : await list(type);
+    return rows.map((r) => String(r.slug ?? "")).filter(Boolean);
+  } catch {
+    return [];
+  }
 }

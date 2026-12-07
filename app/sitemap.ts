@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import type { Row } from "@/db";
 import { absolute, list, settings } from "@/lib/content";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 function publishedEntries(rows: Row[], base: string): MetadataRoute.Sitemap {
   return rows.filter((row) => !row.demo && row.slug).map((row) => {

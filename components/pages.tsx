@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Briefcase, CalendarDays, Clock, Mail, MessageCircle, Mic, MonitorPlay } from "lucide-react";
-import { col, databaseConfigured, findMany, type Row } from "@/db";
-import { absolute, collection, courseCatalogue, list, type Catalogue } from "@/lib/content";
+import type { Row } from "@/db";
+import { absolute, articleComments, collection, courseCatalogue, courseDetailData, list, type Catalogue } from "@/lib/content";
 import {
   categories,
   courseStates,
@@ -134,18 +134,18 @@ export async function CataloguePage({ type, site, query }: { type: Exclude<Catal
                 <CourseCard key={row.id} row={row} />
               ) : (
                 <article className="publication-card" key={row.id}>
-                  <a className="cover" href={"/publications/" + row.slug} aria-label={text(row, "title")}>
+                  <Link className="cover" href={"/publications/" + row.slug} aria-label={text(row, "title")}>
                     <Photo src={row.image} alt={text(row, "alt")} />
-                  </a>
+                  </Link>
                   <p className="eyebrow">{row.category || "Publication"}</p>
                   <h3>
-                    <a href={"/publications/" + row.slug}>{row.title}</a>
+                    <Link href={"/publications/" + row.slug}>{row.title}</Link>
                   </h3>
                   <p className="meta">{[row.publisher, date(row.issue_date)].filter(Boolean).join(" · ")}</p>
                   <p>{row.summary}</p>
-                  <a className="text-link" href={"/publications/" + row.slug}>
+                  <Link className="text-link" href={"/publications/" + row.slug}>
                     View publication
-                  </a>
+                  </Link>
                 </article>
               ),
             )}
@@ -161,8 +161,8 @@ export async function CataloguePage({ type, site, query }: { type: Exclude<Catal
               <p className="lead">Course details and schedules will appear here when enrollment opens.</p>
             </div>
             <div className="actions">
-              <Link prefetch={false} className="button" href="/sessions">Explore sessions</Link>
-              <Link prefetch={false} className="button outline" href={"/contact?" + new URLSearchParams({
+              <Link className="button" href="/sessions">Explore sessions</Link>
+              <Link className="button outline" href={"/contact?" + new URLSearchParams({
                 category: "Course or workshop registration",
                 subject: "Future courses",
               })}>Ask about courses</Link>
@@ -202,39 +202,14 @@ export async function CourseDetail({
   query: Query;
 }) {
   const sample = Boolean(row.demo);
-  const [modules, batchesRaw, reviews, distribution] = sample || !databaseConfigured()
-    ? [sample ? sampleCurriculum(text(row, "slug")) : [], [], [], []]
-    : await Promise.all([
-        findMany<{ title: string; body: string }>(
-          "course_modules",
-          { course_id: row.id },
-          { sort: { position: 1, id: 1 }, projection: { _id: 0, title: 1, body: 1 } },
-        ),
-        findMany("course_batches", { course_id: row.id }, { sort: { starts_on: 1, id: 1 } }),
-        (async () => {
-          const reviewsCol = await col("reviews");
-          return reviewsCol
-            .aggregate<Row>([
-              { $match: { course_id: row.id, status: "published" } },
-              { $lookup: { from: "review_votes", localField: "id", foreignField: "review_id", as: "_votes" } },
-              { $addFields: { helpful: { $size: "$_votes" } } },
-              { $sort: { created_at: -1, id: -1 } },
-              { $limit: 9 },
-              { $project: { _id: 0, id: 1, name: 1, rating: 1, title: 1, body: 1, reply: 1, created_at: 1, helpful: 1 } },
-            ])
-            .toArray();
-        })(),
-        (async () => {
-          const reviewsCol = await col("reviews");
-          const dist = await reviewsCol
-            .aggregate<{ _id: number; count: number }>([
-              { $match: { course_id: row.id, status: "published" } },
-              { $group: { _id: "$rating", count: { $sum: 1 } } },
-            ])
-            .toArray();
-          return dist.map((d) => ({ id: d._id, rating: d._id, count: d.count }));
-        })(),
-      ]);
+  const { modules, batches: batchesRaw, reviews, distribution } = sample
+    ? {
+        modules: sampleCurriculum(text(row, "slug")),
+        batches: [] as Row[],
+        reviews: [] as Row[],
+        distribution: [] as { id: number; rating: number; count: number }[],
+      }
+    : await courseDetailData(row.id, preview);
 
   const batches = [...batchesRaw].sort(
     (a, b) =>
@@ -421,13 +396,7 @@ export async function ArticleDetail({ row, site, preview }: { row: Row; site: Se
   const commenting = !!row.comments_enabled && !preview && publicFormsConfigured();
   const [articles, comments] = await Promise.all([
     list("articles"),
-    row.comments_enabled && !preview && databaseConfigured()
-      ? findMany(
-          "comments",
-          { article_id: row.id, status: "published" },
-          { sort: { id: -1 }, limit: 50, projection: { _id: 0, id: 1, name: 1, body: 1, created_at: 1 } },
-        )
-      : Promise.resolve([]),
+    row.comments_enabled && !preview ? articleComments(row.id, preview) : Promise.resolve([]),
   ]);
   const related = articles
     .filter((article) => article.id !== row.id)
@@ -484,7 +453,7 @@ export async function ArticleDetail({ row, site, preview }: { row: Row; site: Se
             <div className="byline">
               <strong>{author}</strong>
               {author === (site.author_name || site.site_title) && (
-                <Link prefetch={false} className="text-link" href="/about">About the author</Link>
+                <Link className="text-link" href="/about">About the author</Link>
               )}
             </div>
           )}
@@ -691,7 +660,7 @@ export async function Connect({
             </a>
           )}
           {!speaking && site.show_speaking === "1" && (
-            <Link prefetch={false} className="contact-option" href="/speaking">
+            <Link className="contact-option" href="/speaking">
               <Mic size={20} />
               <span>
                 <strong>Speaking &amp; collaboration</strong>
@@ -881,7 +850,7 @@ export function Privacy() {
           <h2>Questions</h2>
           <p>
             Use the{" "}
-            <Link prefetch={false} className="text-link" href="/contact">
+            <Link className="text-link" href="/contact">
               contact page
             </Link>{" "}
             to ask about your information.

@@ -8,7 +8,7 @@ export default function NotFound() {
     <main id="main" className="fallback-page" tabIndex={-1}>
       <div className="fallback-brand"><div className="shell"><Brand title={defaults.site_title} /></div></div>
       <Heading title="Page not found." description="This page may have moved or is no longer published." motif="orbits">
-        <div className="actions downloads"><Link prefetch={false} className="button" href="/">Return home</Link><Link prefetch={false} className="button outline" href="/contact">Get in touch</Link></div>
+        <div className="actions downloads"><Link className="button" href="/">Return home</Link><Link className="button outline" href="/contact">Get in touch</Link></div>
       </Heading>
     </main>
   );

@@ -32,12 +32,12 @@ function SessionCard({ row, past = false }: { row: Row; past?: boolean }) {
         {(row.starts_at || row.date_label) && <p className="session-date"><CalendarDays size={17} aria-hidden="true" /><SessionDate row={row} /></p>}
       </div>
       <div className="session-card-copy">
-        <h3><Link href={path} prefetch={false}>{row.title}</Link></h3>
+        <h3><Link href={path}>{row.title}</Link></h3>
         {row.summary && <p className="session-summary">{row.summary}</p>}
         {image && <figure className="session-card-photo"><Photo src={image} alt={text(row, "alt")} /></figure>}
       </div>
       <div className="actions session-card-actions">
-        <Link href={path} className="text-link" prefetch={false} aria-label={action + " for " + row.title}>
+        <Link href={path} className="text-link" aria-label={action + " for " + row.title}>
           {action}
         </Link>
         {!past && row.registration === "Open" && <RegisterLink row={row} className="button small outline" />}
@@ -69,7 +69,7 @@ export async function SessionsPage({ site }: { site: Settings }) {
               <h3>New dates will be announced here.</h3>
               <p>Get in touch about future dates or to arrange a workshop for your group.</p>
             </div>
-            <Link className="button outline" href={sessionInquiry("Upcoming sessions")} prefetch={false}>Ask about a session</Link>
+            <Link className="button outline" href={sessionInquiry("Upcoming sessions")}>Ask about a session</Link>
           </div>
         )}
       </section>
@@ -141,7 +141,7 @@ export function SessionDetail({ row, preview }: { row: Row; preview: boolean }) 
                 ) : (
                   <>
                     <p>{row.registration === "Closed" ? "Registration is closed for this session." : "Registration has not opened yet."}</p>
-                    <Link className="text-link" href={sessionInquiry(text(row, "title"))} prefetch={false}>Ask about this session</Link>
+                    <Link className="text-link" href={sessionInquiry(text(row, "title"))}>Ask about this session</Link>
                   </>
                 )}
               </section>
@@ -158,7 +158,7 @@ export function SessionDetail({ row, preview }: { row: Row; preview: boolean }) 
         )}
         <div className="actions session-detail-links">
           {reference && <a className="text-link" href={reference}>{row.id < 0 ? "Read about the project" : "Related materials"}</a>}
-          <Link className="text-link" href="/sessions" prefetch={false}>All sessions</Link>
+          <Link className="text-link" href="/sessions">All sessions</Link>
         </div>
       </div>
     </>

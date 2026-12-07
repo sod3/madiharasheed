@@ -8,6 +8,29 @@ import { AsyncForm, SubscribeFields } from "./interactions";
 import { LineArt } from "./line-art";
 import { Brand } from "./navigation";
 
+const responsiveVariants: Record<string, { srcSet: string; sizes: string }> = {
+  "/images/notes.webp": {
+    srcSet: "/images/notes-480.webp 480w, /images/notes-800.webp 800w, /images/notes-1080.webp 1080w, /images/notes.webp 1280w",
+    sizes: "(max-width: 44rem) 92vw, 48vw",
+  },
+  "/images/writing-desk.webp": {
+    srcSet: "/images/writing-desk-480.webp 480w, /images/writing-desk-800.webp 800w, /images/writing-desk-960.webp 960w, /images/writing-desk.webp 1120w",
+    sizes: "(max-width: 44rem) 92vw, 42vw",
+  },
+  "/images/writing-workshop.webp": {
+    srcSet: "/images/writing-workshop-480.webp 480w, /images/writing-workshop-720.webp 720w, /images/writing-workshop-960.webp 960w, /images/writing-workshop.webp 1280w",
+    sizes: "(max-width: 44rem) 100vw, 45vw",
+  },
+  "/images/journal-cover.webp": {
+    srcSet: "/images/journal-cover-480.webp 480w, /images/journal-cover-720.webp 720w, /images/journal-cover-1080.webp 1080w, /images/journal-cover.webp 1440w",
+    sizes: "(max-width: 44rem) 100vw, 65rem",
+  },
+  "/images/writing-room-hero.webp": {
+    srcSet: "/images/writing-room-hero-640.webp 640w, /images/writing-room-hero-1080.webp 1080w, /images/writing-room-hero.webp 1402w",
+    sizes: "(max-width: 46rem) 100vw, 54vw",
+  },
+};
+
 export function Photo({ src, alt = "", hero = false, srcSet, sizes }: {
   src?: unknown;
   alt?: string;
@@ -16,19 +39,20 @@ export function Photo({ src, alt = "", hero = false, srcSet, sizes }: {
   sizes?: string;
 }) {
   const url = href(src);
+  const variant = url ? responsiveVariants[url] : undefined;
   return url ? (
     // CMS images may use arbitrary approved hosts. Fixed-ratio layouts reserve space for the source.
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={url}
-      srcSet={srcSet}
-      sizes={sizes}
+      srcSet={srcSet ?? variant?.srcSet}
+      sizes={sizes ?? variant?.sizes}
       alt={alt}
       width={hero ? 1120 : 960}
       height={hero ? 1400 : 640}
       loading={hero ? "eager" : "lazy"}
       fetchPriority={hero ? "high" : "auto"}
-      decoding="async"
+      decoding={hero ? "sync" : "async"}
     />
   ) : (
     <div className="placeholder" aria-hidden="true">
@@ -40,11 +64,11 @@ export function Photo({ src, alt = "", hero = false, srcSet, sizes }: {
 export function Breadcrumb({ title, parent }: { title: string; parent?: { label: string; path: string } }) {
   return (
     <nav className="breadcrumb" aria-label="Breadcrumb">
-      <Link prefetch={false} href="/">Home</Link>
+      <Link href="/">Home</Link>
       <ChevronRight size={14} aria-hidden="true" />
       {parent && (
         <>
-          <Link prefetch={false} href={parent.path}>{parent.label}</Link>
+          <Link href={parent.path}>{parent.label}</Link>
           <ChevronRight size={14} aria-hidden="true" />
         </>
       )}
@@ -191,7 +215,7 @@ export function CourseCard({ row }: { row: Row }) {
   const action = row.demo ? "Preview curriculum" : workshop ? "Workshop details" : "View curriculum";
   return (
     <article className="course-card">
-      <Link href={path} className="card-image" tabIndex={-1} aria-hidden="true" prefetch={false}>
+      <Link href={path} className="card-image" tabIndex={-1} aria-hidden="true">
         {href(row.image) ? <Photo src={row.image} alt={text(row, "alt")} /> : <div className="cover-art"><LineArt motif="contours" /></div>}
       </Link>
       <div className="card-body">
@@ -200,7 +224,7 @@ export function CourseCard({ row }: { row: Row }) {
           {!!row.demo && <span className="badge">Sample course</span>}
         </p>
         <h3>
-          <Link href={path} prefetch={false}>{row.title}</Link>
+          <Link href={path}>{row.title}</Link>
         </h3>
         <p>{row.summary}</p>
         {row.instructor && <p className="muted">With {row.instructor}</p>}
@@ -229,7 +253,7 @@ export function CourseCard({ row }: { row: Row }) {
               <small>{row.availability}</small>
             )}
           </span>}
-          <Link className="text-link" href={path} aria-label={action + " for " + row.title} prefetch={false}>
+          <Link className="text-link" href={path} aria-label={action + " for " + row.title}>
             {action}
           </Link>
         </div>

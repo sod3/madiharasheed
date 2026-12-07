@@ -29,7 +29,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { min-width: 18rem; scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 1.25rem); }
-body { margin: 0; color: var(--ink); background: var(--paper); font: 400 1rem/1.68 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 400 1rem/1.68 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeSpeed; }
 main { min-height: 45vh; }
 img, video { display: block; width: 100%; height: auto; }
 svg { flex-shrink: 0; vertical-align: middle; }

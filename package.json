@@ -66,6 +66,12 @@
     "wrangler": "4.92.0"
   },
   "type": "module",
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 113",
+    "safari >= 16.4"
+  ],
   "overrides": {
     "miniflare": {
       "sharp": "0.35.4"

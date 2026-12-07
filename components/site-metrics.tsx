@@ -4,35 +4,54 @@ import { useEffect, useSyncExternalStore } from "react";
 
 export function Metrics({ id, path, record }: { id: string; path: string; record: boolean }) {
   useEffect(() => {
-    if (record) {
-      fetch("/api/events", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ path }),
-        keepalive: true,
-      }).catch(() => undefined);
-    }
-    const params = new URLSearchParams(location.search);
-    if (!/^G-[A-Z0-9]+$/.test(id) || ["invite", "preview", "t"].some((key) => params.has(key))) return;
-    try {
-      if (localStorage.getItem("writing-room-analytics") !== "yes") return;
-    } catch {
-      return;
-    }
-    const global = window as Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
-    global.dataLayer ??= [];
-    global.gtag = function (...args: unknown[]) {
-      global.dataLayer?.push(args);
+    let cancelled = false;
+    let script: HTMLScriptElement | undefined;
+    let idleHandle = 0;
+    let timerHandle = 0;
+
+    const run = () => {
+      if (cancelled) return;
+      if (record) {
+        fetch("/api/events", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ path }),
+          keepalive: true,
+        }).catch(() => undefined);
+      }
+      const params = new URLSearchParams(location.search);
+      if (!/^G-[A-Z0-9]+$/.test(id) || ["invite", "preview", "t"].some((key) => params.has(key))) return;
+      try {
+        if (localStorage.getItem("writing-room-analytics") !== "yes") return;
+      } catch {
+        return;
+      }
+      const global = window as Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
+      global.dataLayer ??= [];
+      global.gtag = function (...args: unknown[]) {
+        global.dataLayer?.push(args);
+      };
+      global.gtag("js", new Date());
+      global.gtag("config", id, { page_location: location.origin + location.pathname, allow_google_signals: false });
+      script = document.createElement("script");
+      script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+      script.async = true;
+      script.referrerPolicy = "no-referrer";
+      document.head.appendChild(script);
     };
-    global.gtag("js", new Date());
-    global.gtag("config", id, { page_location: location.origin + location.pathname, allow_google_signals: false });
-    const script = document.createElement("script");
-    script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
-    script.async = true;
-    script.referrerPolicy = "no-referrer";
-    document.head.appendChild(script);
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (win.requestIdleCallback) idleHandle = win.requestIdleCallback(run, { timeout: 2000 });
+    else timerHandle = window.setTimeout(run, 1000);
+
     return () => {
-      script.remove();
+      cancelled = true;
+      if (idleHandle && win.cancelIdleCallback) win.cancelIdleCallback(idleHandle);
+      if (timerHandle) window.clearTimeout(timerHandle);
+      script?.remove();
     };
   }, [id, path, record]);
   return null;

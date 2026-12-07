@@ -35,6 +35,8 @@ async function getClient(): Promise<MongoClient> {
   if (!g.__mongoClientPromise) {
     const client = new MongoClient(uri, {
       maxPoolSize: 10,
+      minPoolSize: 1,
+      connectTimeoutMS: 5000,
       serverSelectionTimeoutMS: 8000,
     });
     g.__mongoClientPromise = client.connect().catch((err) => {
@@ -82,7 +84,10 @@ export async function getDb(): Promise<Db> {
       console.error("[db] index setup failed:", err instanceof Error ? err.message : err);
     });
   }
-  await g.__mongoIndexesPromise;
+  // Avoid blocking cold-start reads on 22 index round-trips; indexes are ensured via db:push and warmed in background.
+  if (process.env.ENSURE_INDEXES_SYNC === "1") {
+    await g.__mongoIndexesPromise;
+  }
   return db;
 }
 

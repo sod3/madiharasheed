@@ -21,6 +21,13 @@ export function Gallery({ items }: { items: Row[] }) {
   const current = items[index];
 
   useEffect(() => {
+    document.documentElement.classList.toggle("modal-open", open);
+    return () => {
+      document.documentElement.classList.remove("modal-open");
+    };
+  }, [open]);
+
+  useEffect(() => {
     const viewport = stage.current;
     if (!viewport) return;
     viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;

@@ -3,114 +3,188 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-const mobileWidth = "48rem";
-const mobileViewport = "(max-width: " + mobileWidth + ")";
-const allowMotion = "(prefers-reduced-motion: no-preference)";
+const mobileQuery = "(max-width: 48rem)";
+const tabletQuery = "(max-width: 64rem)";
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
-export function HeroVideo({ src, mobileSrc, poster }: { src: string; mobileSrc?: string; poster?: string }) {
+type HeroVideoProps = {
+  src: string;
+  tabletSrc?: string;
+  mobileSrc?: string;
+  webmSrc?: string;
+  tabletWebmSrc?: string;
+  mobileWebmSrc?: string;
+  poster?: string;
+  posterSrcSet?: string;
+};
+
+type NetworkInfo = { saveData?: boolean };
+
+function selectSource(video: HTMLVideoElement, props: HeroVideoProps): string {
+  const supportsWebm = Boolean(
+    video.canPlayType('video/webm; codecs="vp9"') || video.canPlayType("video/webm"),
+  );
+  if (window.matchMedia(mobileQuery).matches) {
+    if (supportsWebm && props.mobileWebmSrc) return props.mobileWebmSrc;
+    if (props.mobileSrc) return props.mobileSrc;
+  }
+  if (window.matchMedia(tabletQuery).matches) {
+    if (supportsWebm && props.tabletWebmSrc) return props.tabletWebmSrc;
+    if (props.tabletSrc) return props.tabletSrc;
+  }
+  if (supportsWebm && props.webmSrc) return props.webmSrc;
+  return props.src;
+}
+
+export function HeroVideo(props: HeroVideoProps) {
+  const { src, tabletSrc, mobileSrc, webmSrc, tabletWebmSrc, mobileWebmSrc, poster, posterSrcSet } = props;
   const ref = useRef<HTMLVideoElement>(null);
-  const playback = useRef<{ play: () => Promise<void>; pause: () => void }>(null);
+  const loadedSource = useRef<string>("");
+  const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
 
-    const source = mobileSrc && window.matchMedia(mobileViewport).matches ? mobileSrc : src;
-    const controller = new AbortController();
-    let download: Promise<void> | undefined;
-    let objectUrl: string | undefined;
-    let shouldPlay = false;
+    let cancelled = false;
+    let idleHandle = 0;
+    let timerHandle = 0;
 
-    // The built-in clip stays on its poster until the selected file can loop locally.
-    const buffer = async () => {
-      const response = await fetch(source, { signal: controller.signal, cache: "force-cache" });
-      if (!response.ok) throw new Error("The hero video could not be loaded.");
-      const clip = await response.blob();
-      if (controller.signal.aborted) return;
-      objectUrl = URL.createObjectURL(clip);
-      video.src = objectUrl;
-    };
-
-    const play = async () => {
-      shouldPlay = true;
+    const attachAndPlay = async () => {
+      if (cancelled) return;
+      if (!loadedSource.current) {
+        const chosen = selectSource(video, {
+          src,
+          tabletSrc,
+          mobileSrc,
+          webmSrc,
+          tabletWebmSrc,
+          mobileWebmSrc,
+        });
+        loadedSource.current = chosen;
+        video.preload = "auto";
+        video.src = chosen;
+      }
       try {
-        if (mobileSrc && !objectUrl) {
-          download ??= buffer();
-          await download;
-        }
-        if (shouldPlay && !controller.signal.aborted) await video.play();
+        await video.play();
       } catch {
-        if (!objectUrl) download = undefined;
+        // Ignore autoplay rejections when browser policy requires interaction.
       }
     };
 
-    const pause = () => {
-      shouldPlay = false;
-      video.pause();
-    };
+    const motion = window.matchMedia(reducedMotionQuery);
+    const connection = (navigator as Navigator & { connection?: NetworkInfo }).connection;
+    const shouldAutoPlay = () => !motion.matches && !connection?.saveData && !userPaused.current;
 
-    playback.current = { play, pause };
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotion = () => {
-      if (motion.matches) pause();
-      else void play();
-    };
-
-    syncMotion();
-    motion.addEventListener("change", syncMotion);
-    return () => {
-      controller.abort();
-      motion.removeEventListener("change", syncMotion);
-      playback.current = null;
-      if (objectUrl) {
-        if (video.getAttribute("src") === objectUrl) {
-          video.removeAttribute("src");
-          video.load();
+    const scheduleAttach = () => {
+      if (cancelled || !shouldAutoPlay()) return;
+      const run = () => {
+        if (!cancelled && shouldAutoPlay()) void attachAndPlay();
+      };
+      const win = window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        cancelIdleCallback?: (id: number) => void;
+      };
+      // Wait for first paint and critical resource requests before streaming video bytes.
+      const onLoad = () => {
+        if (timerHandle) {
+          window.clearTimeout(timerHandle);
+          timerHandle = 0;
         }
-        URL.revokeObjectURL(objectUrl);
+        window.removeEventListener("load", onLoad);
+        if (win.requestIdleCallback) idleHandle = win.requestIdleCallback(run, { timeout: 250 });
+        else timerHandle = window.setTimeout(run, 60);
+      };
+      if (document.readyState === "complete") {
+        onLoad();
+      } else {
+        window.addEventListener("load", onLoad, { once: true });
+        timerHandle = window.setTimeout(onLoad, 2200);
       }
     };
-  }, [src, mobileSrc]);
+
+    const syncMotion = () => {
+      if (motion.matches) {
+        video.pause();
+      } else if (!userPaused.current) {
+        scheduleAttach();
+      }
+    };
+
+    scheduleAttach();
+    motion.addEventListener("change", syncMotion);
+
+    return () => {
+      cancelled = true;
+      motion.removeEventListener("change", syncMotion);
+      const win = window as Window & { cancelIdleCallback?: (id: number) => void };
+      if (idleHandle && win.cancelIdleCallback) win.cancelIdleCallback(idleHandle);
+      if (timerHandle) window.clearTimeout(timerHandle);
+    };
+  }, [src, tabletSrc, mobileSrc, webmSrc, tabletWebmSrc, mobileWebmSrc]);
 
   function togglePlayback() {
     const video = ref.current;
     if (!video) return;
-    if (video.paused) void playback.current?.play();
-    else playback.current?.pause();
+    if (video.paused) {
+      userPaused.current = false;
+      if (!loadedSource.current) {
+        const chosen = selectSource(video, props);
+        loadedSource.current = chosen;
+        video.preload = "auto";
+        video.src = chosen;
+      }
+      void video.play().catch(() => undefined);
+    } else {
+      userPaused.current = true;
+      video.pause();
+    }
   }
 
   return (
-    <>
-      {mobileSrc && (
-        <>
-          {poster && <link rel="preload" as="image" href={poster} fetchPriority="high" />}
-          <link rel="preload" as="fetch" href={mobileSrc} media={allowMotion + " and " + mobileViewport} crossOrigin="anonymous" fetchPriority="low" />
-          <link rel="preload" as="fetch" href={src} media={allowMotion + " and (width > " + mobileWidth + ")"} crossOrigin="anonymous" fetchPriority="low" />
-        </>
-      )}
-      <figure className="home-cover-media">
-        <video
-          ref={ref}
-          src={mobileSrc ? undefined : src}
-          poster={poster}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-hidden="true"
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
+    <figure className="home-cover-media">
+      {poster && (
+        // Native <img> poster paints immediately on SSR without waiting for video decoding or JS hydration.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          className="hero-poster"
+          src={poster}
+          srcSet={posterSrcSet}
+          sizes={posterSrcSet ? "100vw" : undefined}
+          alt=""
+          width={960}
+          height={540}
+          loading="eager"
+          fetchPriority="high"
+          decoding="sync"
         />
-        <button
-          type="button"
-          className="icon hero-video-control"
-          aria-label={playing ? "Pause hero video" : "Play hero video"}
-          onClick={togglePlayback}
-        >
-          {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
-        </button>
-      </figure>
-    </>
+      )}
+      <video
+        ref={ref}
+        poster={poster}
+        muted
+        loop
+        playsInline
+        preload="none"
+        data-ready={ready ? "true" : undefined}
+        aria-hidden="true"
+        onCanPlay={() => setReady(true)}
+        onPlaying={() => {
+          setReady(true);
+          setPlaying(true);
+        }}
+        onPause={() => setPlaying(false)}
+      />
+      <button
+        type="button"
+        className="icon hero-video-control"
+        aria-label={playing ? "Pause hero video" : "Play hero video"}
+        onClick={togglePlayback}
+      >
+        {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
+      </button>
+    </figure>
   );
 }

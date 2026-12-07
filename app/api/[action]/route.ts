@@ -1,5 +1,5 @@
 import { col, findOne, nextId, type Row } from "@/db";
-import { item, now, publishedFilter } from "@/lib/content";
+import { item, now, publishedFilter, revalidateCms } from "@/lib/content";
 import { inquiryTypes } from "@/lib/domain";
 import { subscribe, subscriberAction, webhook } from "@/lib/newsletter";
 import { email, error, hash, input, InputError, integer, json, limit, publicFormsConfigured, read, track, visitor } from "@/lib/security";
@@ -128,6 +128,9 @@ export async function POST(request: Request, { params }: Route) {
         { $setOnInsert: { id: await nextId("review_votes"), review_id: id, visitor: v } },
         { upsert: true },
       );
+      if (result.upsertedCount) {
+        revalidateCms(["reviews", `course-detail:${review.course_id}`, "catalogue:courses"]);
+      }
       return Response.json({
         message: result.upsertedCount ? "Thanks for your feedback." : "Your vote was already recorded.",
         added: !!result.upsertedCount,
