@@ -65,7 +65,7 @@ export const modules:Record<string,Module>={
   milestones:{label:"Career timeline",table:"milestones",fields:[title,dateLabel,body,order,visible]},
   media:{label:"Media and speaking",table:"media_mentions",fields:[title,category,dateLabel,body,link,order,visible]},
   testimonials:{label:"Testimonials",table:"testimonials",fields:[name,field("role","Designation"),field("relationship","Course or relationship"),{...body,label:"Testimonial",required:true},...images,field("rating","Rating (optional, 1–5)","number"),order,visible]},
-  subscribers:{label:"Subscribers",table:"newsletter_subscribers",fields:[],readOnly:true},
+  subscribers:{label:"Newsletter Subscribers",table:"newsletter_subscribers",fields:[],readOnly:true},
   inquiries:{label:"Inquiries",table:"contact_inquiries",fields:[select("status","Status",["new","read","replied"])],readOnly:true},
 };
 export const moduleFor=(key:string)=>Object.hasOwn(modules,key) ? modules[key]:undefined;

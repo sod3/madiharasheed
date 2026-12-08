@@ -42,6 +42,7 @@ import { FieldNotes } from "./field-notes";
 import { LineArt } from "./line-art";
 import { BioLinks, Timeline } from "./profile";
 import { AsyncForm, ReadTools, Registration, Reviews, SubscribeFields } from "./interactions";
+import { NewsletterUnsubscribeForm } from "./newsletter-form";
 import { PrivacyPreference } from "./site-metrics";
 
 export async function CataloguePage({ type, site, query }: { type: Exclude<Catalogue, "sessions">; site: Settings; query: Query }) {
@@ -783,11 +784,23 @@ export function NewsletterPage({ site, query }: { site: Settings; query: Query }
           title="Newsletter"
           description={
             mode
-              ? "This link is incomplete. Request a fresh link through the newsletter sign-up."
+              ? "This link is incomplete. Subscribe below or manage your existing subscription."
               : "Insights, reflections, workshop updates, and curated learning resources in your inbox."
           }
         />
         <Newsletter site={site} />
+        <section id="manage" className="shell section nl-manage-section" aria-labelledby="manage-subscription-title">
+          <div className="nl-manage-card">
+            <div>
+              <p className="eyebrow">Subscription preferences</p>
+              <h2 id="manage-subscription-title">Need to unsubscribe?</h2>
+              <p className="muted">
+                Enter your email address below to opt out of future dispatches at any time. You can always re-subscribe later.
+              </p>
+            </div>
+            <NewsletterUnsubscribeForm />
+          </div>
+        </section>
       </>
     );
   }
@@ -808,15 +821,22 @@ export function NewsletterPage({ site, query }: { site: Settings; query: Query }
         }
       />
       <section className="shell section">
-        <AsyncForm
-          endpoint="/api/newsletter"
-          label={mode === "unsubscribe" ? "Unsubscribe" : "Confirm email"}
-          reset={false}
-          download={mode !== "unsubscribe" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ? "/api/download/" + slug : ""}
-        >
-          <input type="hidden" name="mode" value={mode} />
-          <input type="hidden" name="token" value={token} />
-        </AsyncForm>
+        <div className="panel nl-action-panel">
+          <AsyncForm
+            endpoint="/api/newsletter"
+            label={mode === "unsubscribe" ? "Confirm unsubscribe" : "Confirm email"}
+            reset={false}
+            download={mode !== "unsubscribe" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ? "/api/download/" + slug : ""}
+          >
+            <input type="hidden" name="mode" value={mode} />
+            <input type="hidden" name="token" value={token} />
+          </AsyncForm>
+          <p className="muted" style={{ marginTop: "1rem" }}>
+            <Link className="text-link" href="/reflections" prefetch={false}>
+              Browse writings
+            </Link>
+          </p>
+        </div>
       </section>
     </>
   );

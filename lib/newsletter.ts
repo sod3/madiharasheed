@@ -1,14 +1,26 @@
 import { col, findOne, isDuplicateError, nextId, type Row } from "@/db";
 import { absolute, now, origin } from "./content";
-import { InputError, matches, sign, token } from "./security";
+import { hash, InputError, matches, sign, token } from "./security";
 
 type Mode = "confirm" | "unsubscribe" | "access";
 const threeDays = 3 * 86400_000;
 const week = 7 * 86400_000;
 const cookie = "writing_room_reader";
 const secureCookie = () => (origin().startsWith("https://") ? "; Secure" : "");
+const clearReaderCookie = () => cookie + "=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax" + secureCookie();
 
 export const deliveryConfigured = () => !!process.env.RESEND_API_KEY && !!process.env.NEWSLETTER_FROM;
+
+async function signNewsletterToken(payload: string) {
+  if ((process.env.RATE_SECRET?.length ?? 0) >= 32) return sign(payload);
+  return hash("newsletter|" + payload);
+}
+
+async function issueReaderCookie(row: Row) {
+  const payload = row.id + "." + Math.floor((Date.now() + week) / 1000);
+  const proof = payload + "." + (await signNewsletterToken("reader|" + payload + "|" + row.token_salt));
+  return cookie + "=" + proof + "; Path=/; Max-Age=604800; HttpOnly; SameSite=Lax" + secureCookie();
+}
 
 async function resend(path: string, data: Record<string, unknown>, method = "POST", idempotency = "") {
   if (!process.env.RESEND_API_KEY) return false;
@@ -30,24 +42,113 @@ async function resend(path: string, data: Record<string, unknown>, method = "POS
 }
 
 async function signed(row: Row, mode: Mode) {
-  return row.id + "." + (await sign(mode + "|" + row.id + "|" + row.token_salt));
+  return row.id + "." + (await signNewsletterToken(mode + "|" + row.id + "|" + row.token_salt));
+}
+
+async function relativeLink(row: Row, mode: Mode, resource = "") {
+  const params = new URLSearchParams({ action: mode, t: await signed(row, mode) });
+  if (resource) params.set("resource", resource);
+  return "/newsletter?" + params.toString();
 }
 
 async function link(row: Row, mode: Mode, resource = "") {
-  const params = new URLSearchParams({ action: mode, t: await signed(row, mode) });
-  if (resource) params.set("resource", resource);
-  return absolute("/newsletter?" + params.toString());
+  return absolute(await relativeLink(row, mode, resource));
 }
 
 async function send(row: Row, subject: string, message: string, requestId: string) {
   return deliveryConfigured() && resend("/emails", { from: process.env.NEWSLETTER_FROM, to: [row.email], subject, text: message }, "POST", requestId);
 }
 
-export async function subscribe(name: string, email: string, resource: string) {
-  if (!deliveryConfigured()) throw new InputError("Newsletter sign-ups are temporarily unavailable.", 503);
-  const source = resource ? "resource:" + resource : "newsletter";
+export type SubscribeResult = {
+  message: string;
+  status: "confirmed" | "pending";
+  httpStatus: number;
+  cookie?: string;
+  unsubscribeUrl?: string;
+};
+
+export async function subscribe(name: string, email: string, resource: string, sourcePage = "newsletter"): Promise<SubscribeResult> {
+  const hasDelivery = deliveryConfigured();
+  const source = resource ? "resource:" + resource : sourcePage || "newsletter";
   const subsCol = await col<Row>("newsletter_subscribers");
   let row = await findOne("newsletter_subscribers", { email });
+
+  if (!hasDelivery) {
+    const stamp = now();
+    if (row) {
+      if (row.status === "confirmed") {
+        if (!resource) {
+          throw new InputError("You’re already subscribed with this email address.", 409);
+        }
+        return {
+          message: "Your subscription is already active. Your resource is ready to download.",
+          status: "confirmed",
+          httpStatus: 200,
+          cookie: await issueReaderCookie(row),
+        };
+      }
+      const nextSalt = token();
+      const updated = await subsCol.findOneAndUpdate(
+        { id: row.id },
+        {
+          $set: {
+            status: "confirmed",
+            ...(name ? { name } : {}),
+            consent_source: source,
+            consent_at: stamp,
+            confirmed_at: stamp,
+            unsubscribed_at: null,
+            token_salt: nextSalt,
+            sync_status: "none",
+          },
+        },
+        { returnDocument: "after", projection: { _id: 0 } },
+      );
+      if (!updated) throw new InputError("Your subscription could not be updated. Please try again.", 503);
+      const updatedRow = updated as Row;
+      return {
+        message:
+          row.status === "unsubscribed"
+            ? "Welcome back! Your newsletter subscription has been reactivated."
+            : "You’re subscribed! Thank you for joining.",
+        status: "confirmed",
+        httpStatus: 200,
+        cookie: resource ? await issueReaderCookie(updatedRow) : undefined,
+        unsubscribeUrl: await relativeLink(updatedRow, "unsubscribe"),
+      };
+    }
+
+    const doc: Row = {
+      id: await nextId("newsletter_subscribers"),
+      name,
+      email,
+      status: "confirmed",
+      consent_source: source,
+      consent_at: stamp,
+      token_salt: token(),
+      confirmed_at: stamp,
+      unsubscribed_at: null,
+      sent_at: null,
+      sync_status: "none",
+      created_at: stamp,
+    };
+    try {
+      await subsCol.insertOne(doc);
+    } catch (err) {
+      if (isDuplicateError(err)) {
+        throw new InputError("You’re already subscribed with this email address.", 409);
+      }
+      throw err;
+    }
+    return {
+      message: "You’re subscribed! Thank you for joining.",
+      status: "confirmed",
+      httpStatus: 201,
+      cookie: resource ? await issueReaderCookie(doc) : undefined,
+      unsubscribeUrl: await relativeLink(doc, "unsubscribe"),
+    };
+  }
+
   if (!row) {
     const stamp = now();
     const doc: Row = {
@@ -73,14 +174,28 @@ export async function subscribe(name: string, email: string, resource: string) {
     }
   }
   if (!row) throw new InputError("The request could not be stored. Try again.", 503);
-  if (row.status === "confirmed" && !resource) return "If this address is eligible, you’ll receive a confirmation email.";
+  if (row.status === "confirmed" && !resource) {
+    throw new InputError("You’re already subscribed with this email address.", 409);
+  }
   if (row.status === "unsubscribed" || (row.status === "pending" && Date.now() - Date.parse(String(row.consent_at)) > threeDays)) {
     const renewed = await subsCol.findOneAndUpdate(
       { id: row.id, token_salt: row.token_salt },
-      { $set: { status: "pending", name, consent_at: now(), consent_source: source, token_salt: token(), sent_at: null, sync_status: "none" } },
+      {
+        $set: {
+          status: "pending",
+          ...(name ? { name } : {}),
+          consent_at: now(),
+          consent_source: source,
+          token_salt: token(),
+          sent_at: null,
+          sync_status: "none",
+        },
+      },
       { returnDocument: "after", projection: { _id: 0 } },
     );
-    if (!renewed) return "Check your inbox for the link to continue.";
+    if (!renewed) {
+      return { message: "Check your inbox for the confirmation link to continue.", status: "pending", httpStatus: 202 };
+    }
     row = renewed as Row;
   }
   const stamp = now();
@@ -94,7 +209,9 @@ export async function subscribe(name: string, email: string, resource: string) {
     { $set: { sent_at: stamp } },
     { returnDocument: "after", projection: { _id: 0 } },
   );
-  if (!reserved) return "Check your inbox for the link to continue.";
+  if (!reserved) {
+    return { message: "A confirmation link was recently sent. Please check your inbox.", status: "pending", httpStatus: 202 };
+  }
   const mode = row.status === "confirmed" ? "access" : "confirm";
   const sent = await send(
     row,
@@ -106,7 +223,42 @@ export async function subscribe(name: string, email: string, resource: string) {
     await subsCol.updateOne({ id: row.id, sent_at: stamp }, { $set: { sent_at: null } });
     throw new InputError("Your request was saved. The confirmation email could not be sent. Try again shortly.", 503);
   }
-  return "Check your inbox for the link to continue.";
+  return { message: "Check your inbox for the confirmation link to continue.", status: "pending", httpStatus: 202 };
+}
+
+export async function unsubscribeByEmail(emailAddress: string) {
+  const subsCol = await col<Row>("newsletter_subscribers");
+  const row = await findOne("newsletter_subscribers", { email: emailAddress });
+  if (!row) {
+    throw new InputError("No subscription was found for that email address.", 404);
+  }
+  if (row.status === "unsubscribed") {
+    return {
+      message: "This email address is already unsubscribed.",
+      cookie: clearReaderCookie(),
+    };
+  }
+  if (deliveryConfigured()) {
+    const sent = await send(
+      row,
+      "Unsubscribe from Madiha Rasheed's newsletter",
+      "Use this link to confirm your unsubscribe request:\n\n" + (await link(row, "unsubscribe")) + "\n\nIf you did not request this, you can ignore this email.",
+      "unsubscribe-req/" + row.id + "/" + now(),
+    );
+    if (!sent) throw new InputError("We could not send the unsubscribe email right now. Try again shortly.", 503);
+    return {
+      message: "Check your inbox for a link to confirm your unsubscribe request.",
+      cookie: "",
+    };
+  }
+  await subsCol.updateOne(
+    { id: row.id, token_salt: row.token_salt },
+    { $set: { status: "unsubscribed", unsubscribed_at: now() } },
+  );
+  return {
+    message: "You’ve been unsubscribed and will no longer receive newsletter emails.",
+    cookie: clearReaderCookie(),
+  };
 }
 
 export async function sync(id: number) {
@@ -119,8 +271,8 @@ export async function sync(id: number) {
     const sent =
       row.status !== "confirmed"
         ? await resend(path, { unsubscribed: true }, "PATCH")
-        : (await resend("/contacts", { email: row.email, first_name: row.name, unsubscribed: false, segments: [{ id: process.env.RESEND_SEGMENT_ID }] })) ||
-          ((await resend(path, { unsubscribed: false, first_name: row.name }, "PATCH")) &&
+        : (await resend("/contacts", { email: row.email, ...(row.name ? { first_name: row.name } : {}), unsubscribed: false, segments: [{ id: process.env.RESEND_SEGMENT_ID }] })) ||
+          ((await resend(path, { unsubscribed: false, ...(row.name ? { first_name: row.name } : {}) }, "PATCH")) &&
             (await resend(path + "/segments/" + process.env.RESEND_SEGMENT_ID, {})));
     const saved = await subsCol.updateOne(
       { id, status: row.status, token_salt: row.token_salt },
@@ -176,11 +328,9 @@ export async function subscriberAction(mode: Mode, code: string) {
   }
   const current = await findOne("newsletter_subscribers", { id, status: "confirmed", token_salt: row.token_salt });
   if (!current) throw new InputError("This link has been replaced. Request a fresh link.");
-  const payload = id + "." + Math.floor((Date.now() + week) / 1000);
-  const proof = payload + "." + (await sign("reader|" + payload + "|" + row.token_salt));
   return {
     message: mode === "access" ? "Your resource is ready." : "Your subscription is confirmed.",
-    cookie: cookie + "=" + proof + "; Path=/; Max-Age=604800; HttpOnly; SameSite=Lax" + secureCookie(),
+    cookie: await issueReaderCookie(row),
     confirmed: !!confirmed,
   };
 }
@@ -196,7 +346,7 @@ export async function hasSubscription(request: Request) {
   const parts = /^(\d{1,12})\.(\d+)\.([a-f0-9]{64})$/.exec(value);
   if (!parts || Number(parts[2]) < Date.now() / 1000) return false;
   const row = await findOne<{ token_salt: string }>("newsletter_subscribers", { id: Number(parts[1]), status: "confirmed" });
-  return !!row && matches(parts[3], await sign("reader|" + parts[1] + "." + parts[2] + "|" + row.token_salt));
+  return !!row && matches(parts[3], await signNewsletterToken("reader|" + parts[1] + "." + parts[2] + "|" + row.token_salt));
 }
 
 export async function webhook(request: Request) {

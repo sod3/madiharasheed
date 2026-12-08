@@ -53,6 +53,18 @@ td .badge { text-transform:capitalize; }
 .invite-url { flex:1 1 16rem; }
 .admin-action,.pager { margin-top:.75rem; }
 .danger { background:var(--error); border-color:var(--error); }
+.metric-active { border-color:var(--violet); background:var(--lavender); }
+.subscriber-toolbar { align-items:flex-end; }
+.subscriber-filters { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; }
+.subscriber-filters .search { width:min(100%,17rem); }
+.subscriber-status-select { width:auto !important; min-height:2.55rem !important; padding:.38rem .75rem !important; font-size:.88rem !important; }
+.subscriber-subline { margin-top:.18rem; font-size:.79rem; color:var(--muted); }
+.row-actions { display:inline-flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:.35rem .85rem; }
+.row-actions button.text-link { display:inline-flex; align-items:center; gap:.28rem; }
+.delete-confirm { display:inline-flex; align-items:center; gap:.4rem; }
+.status-badge-confirmed { background:#ede9fe; border-color:#c4b5fd; color:#4c1d95; }
+.status-badge-pending { background:#fef3c7; border-color:#fde68a; color:#92400e; }
+.status-badge-unsubscribed { background:#f3f4f6; border-color:#d1d5db; color:#4b5563; }
 @media (max-width:63rem) { .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:47rem) {
   .admin-layout,.edit-fields,.admin-cards { grid-template-columns:minmax(0,1fr); }

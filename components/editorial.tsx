@@ -1,12 +1,11 @@
 import Link from "next/link";
-import { BookOpen, Clock, Mail, MonitorPlay, ChevronRight, ChevronDown, Search } from "lucide-react";
+import { BookOpen, Check, Clock, Feather, MonitorPlay, ChevronRight, ChevronDown, Search } from "lucide-react";
 import type { Row } from "@/db";
 import { date, href, inquiryTypes, isWorkshop, readings, text, whatsapp, type Settings } from "@/lib/domain";
-import { deliveryConfigured } from "@/lib/newsletter";
-import { publicFormsConfigured } from "@/lib/security";
-import { AsyncForm, SubscribeFields } from "./interactions";
+import { AsyncForm } from "./interactions";
 import { LineArt } from "./line-art";
 import { Brand } from "./navigation";
+import { NewsletterSubscribeForm } from "./newsletter-form";
 
 const responsiveVariants: Record<string, { srcSet: string; sizes: string }> = {
   "/images/notes.webp": {
@@ -368,29 +367,64 @@ export function CategoryLinks({ path, active, values }: { path: string; active: 
   ) : null;
 }
 
-export function Newsletter({ site }: { site: Settings }) {
-  const available = publicFormsConfigured() && deliveryConfigured();
+function NewsletterHeading({ title }: { title: string }) {
+  const words = title.trim().split(/\s+/);
+  if (words.length < 2) return <>{title}</>;
+  const last = words.pop();
   return (
-    <section className="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+    <>
+      {words.join(" ")} <em>{last}</em>
+    </>
+  );
+}
+
+export function Newsletter({ site }: { site: Settings }) {
+  const author = site.author_name || site.site_title || "Madiha Rasheed";
+  return (
+    <section className="newsletter tone-purple" id="newsletter" aria-labelledby="newsletter-title">
       <div className="shell newsletter-grid">
         <div className="newsletter-copy">
-          <span className="newsletter-icon" aria-hidden="true"><Mail size={23} strokeWidth={1.5} /></span>
-          <p className="eyebrow section-kicker">Newsletter</p>
-          <h2 id="newsletter-title">{site.newsletter_title}</h2>
-          <p>{site.newsletter_description}</p>
+          <p className="eyebrow section-kicker">The Writing Room · Newsletter</p>
+          <h2 id="newsletter-title">
+            <NewsletterHeading title={site.newsletter_title} />
+          </h2>
+          <figure className="newsletter-quote">
+            <blockquote>
+              “Thoughtful essays, field notes, and invitations to learn—written slowly for readers building a life of purpose.”
+            </blockquote>
+            <figcaption>
+              <strong>{author}</strong>
+              <span>Writer, Researcher &amp; Facilitator · Karachi</span>
+            </figcaption>
+          </figure>
+          <p className="newsletter-description">{site.newsletter_description}</p>
+          <ul className="newsletter-benefits" aria-label="What subscribers receive">
+            <li>
+              <Check size={16} strokeWidth={2.2} aria-hidden="true" />
+              <span>Long-form essays &amp; personal reflections</span>
+            </li>
+            <li>
+              <Check size={16} strokeWidth={2.2} aria-hidden="true" />
+              <span>Early invitations to workshops &amp; sessions</span>
+            </li>
+            <li>
+              <Check size={16} strokeWidth={2.2} aria-hidden="true" />
+              <span>Curated learning toolkits &amp; research notes</span>
+            </li>
+          </ul>
         </div>
-        {available ? (
-          <div className="newsletter-form">
-            <AsyncForm endpoint="/api/subscribe" label="Subscribe">
-              <SubscribeFields />
-            </AsyncForm>
+
+        <div className="nl-card">
+          <div className="nl-card-head">
+            <span className="nl-card-badge">
+              <Feather size={14} strokeWidth={1.8} aria-hidden="true" />
+              <span>Reader Dispatch</span>
+            </span>
+            <h3>Subscribe to the letter</h3>
+            <p>Receive new writings and session announcements directly in your inbox.</p>
           </div>
-        ) : (
-          <div className="newsletter-fallback">
-            <p>Newsletter sign-ups are currently unavailable.</p>
-            {href(site.linkedin) && <a className="text-link" href={href(site.linkedin)} target="_blank" rel="noreferrer">Follow Madiha on LinkedIn</a>}
-          </div>
-        )}
+          <NewsletterSubscribeForm />
+        </div>
       </div>
     </section>
   );

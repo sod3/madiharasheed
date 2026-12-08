@@ -1,7 +1,7 @@
-import { col, findOne, nextId, type Row } from "@/db";
+import { col, databaseConfigured, findOne, nextId, type Row } from "@/db";
 import { item, now, publishedFilter, revalidateCms } from "@/lib/content";
 import { inquiryTypes } from "@/lib/domain";
-import { subscribe, subscriberAction, webhook } from "@/lib/newsletter";
+import { subscribe, subscriberAction, unsubscribeByEmail, webhook } from "@/lib/newsletter";
 import { email, error, hash, input, InputError, integer, json, limit, publicFormsConfigured, read, track, visitor } from "@/lib/security";
 import type { Sort } from "mongodb";
 
@@ -50,7 +50,12 @@ export async function POST(request: Request, { params }: Route) {
       return new Response(null, { status: 204 });
     }
     if (input(data, "website")) throw new InputError("The form could not be submitted.");
-    if (!publicFormsConfigured()) throw new InputError("This form is temporarily unavailable. Please try again later.", 503);
+    const isNewsletterAction = action === "subscribe" || action === "newsletter";
+    if (isNewsletterAction) {
+      if (!databaseConfigured()) throw new InputError("Newsletter storage is not configured yet.", 503);
+    } else if (!publicFormsConfigured()) {
+      throw new InputError("This form is temporarily unavailable. Please try again later.", 503);
+    }
     await limit(request, action, action === "useful" ? 30 : 8);
     if (action === "contact") {
       const type = input(data, "category", 100, true, "an inquiry type");
@@ -68,15 +73,49 @@ export async function POST(request: Request, { params }: Route) {
       return json("Your message has been received. Thank you for getting in touch.", 201);
     }
     if (action === "subscribe") {
-      if (data.consent !== "yes") throw new InputError("Please confirm that you agree to receive newsletter emails.");
+      const consent = data.consent;
+      if (consent !== "yes" && consent !== true && consent !== "true" && consent !== "on") {
+        throw new InputError("Please confirm that you agree to receive newsletter emails.");
+      }
       const resource = input(data, "resource", 100);
       if (resource && !(await findOne("resources", { slug: resource, visible: 1, gated: 1 }))) {
         throw new InputError("That resource is unavailable.", 404);
       }
-      return json(await subscribe(input(data, "name", 80, true, "your first name"), email(input(data, "email", 254, true, "your email")), resource), 202);
+      const cleanEmail = email(input(data, "email", 254, true, "your email address"));
+      const subscriberName = input(data, "name", 80, false, "your name");
+      const sourcePage = input(data, "source", 60, false, "source");
+      const result = await subscribe(subscriberName, cleanEmail, resource, sourcePage);
+      if (result.status === "confirmed") await track(request, "newsletter_confirmed", "/").catch(() => undefined);
+      return Response.json(
+        {
+          message: result.message,
+          status: result.status,
+          ...(result.unsubscribeUrl ? { unsubscribeUrl: result.unsubscribeUrl } : {}),
+        },
+        {
+          status: result.httpStatus,
+          headers: {
+            ...(result.cookie ? { "Set-Cookie": result.cookie } : {}),
+            "Cache-Control": "no-store",
+          },
+        },
+      );
     }
     if (action === "newsletter") {
-      const mode = input(data, "mode", 15, true);
+      const mode = input(data, "mode", 20, true);
+      if (mode === "unsubscribe_email") {
+        const cleanEmail = email(input(data, "email", 254, true, "your email address"));
+        const result = await unsubscribeByEmail(cleanEmail);
+        return Response.json(
+          { message: result.message },
+          {
+            headers: {
+              ...(result.cookie ? { "Set-Cookie": result.cookie } : {}),
+              "Cache-Control": "no-store",
+            },
+          },
+        );
+      }
       if (mode !== "confirm" && mode !== "access" && mode !== "unsubscribe") throw new InputError("This subscription action is invalid.");
       const result = await subscriberAction(mode, input(data, "token", 110, true));
       if (result.confirmed) await track(request, "newsletter_confirmed", "/").catch(() => undefined);

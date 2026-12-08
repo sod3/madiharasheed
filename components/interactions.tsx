@@ -79,8 +79,8 @@ export function SubscribeFields({ resource = "" }: { resource?: string }) {
       {resource && <input name="resource" type="hidden" value={resource} />}
       <div className="pair">
         <label>
-          First name
-          <input name="name" placeholder="Your first name" autoComplete="given-name" maxLength={80} required />
+          First name <span className="muted">(optional)</span>
+          <input name="name" placeholder="Your first name" autoComplete="given-name" maxLength={80} />
         </label>
         <label>
           Email address

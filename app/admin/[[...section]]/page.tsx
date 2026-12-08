@@ -1,8 +1,9 @@
 import type {Metadata} from "next";
 import Link from "next/link";
 import {notFound} from "next/navigation";
-import {Activity,BookOpen,ClipboardList,FileText,Mail,MessageCircle,Search,Settings,Star,Users} from "lucide-react";
-import {findMany,findOne,type Row} from "@/db";
+import type {Document,Filter} from "mongodb";
+import {Activity,BookOpen,ClipboardList,Download,FileText,Mail,MessageCircle,Search,Settings,Star,UserCheck,Users,UserX} from "lucide-react";
+import {col,databaseConfigured,findMany,findOne,type Row} from "@/db";
 import {settings,now} from "@/lib/content";
 import {date,q,type Query} from "@/lib/domain";
 import {admin,adminConfigured,adminEmailRequired,integer} from "@/lib/security";
@@ -10,6 +11,7 @@ import {choices,dashboard} from "@/lib/admin";
 import {modules,moduleFor,sections,settingGroups,type Module} from "@/lib/cms";
 import {deliveryConfigured} from "@/lib/newsletter";
 import {AdminAction,AdminLogin,AdminSignOut,Editor} from "@/components/editor";
+import {SubscribersTable} from "@/components/subscribers-admin";
 import "./admin.css";
 
 export const dynamic="force-dynamic";
@@ -41,7 +43,7 @@ export default async function Admin({params,searchParams}:{params:Promise<{secti
     <main className="admin-main" id="main">
       {!key?<Overview/>:key==="settings"?<><div className="editor-title"><div><h1>Website settings</h1><p>Edit the author profile, homepage, contact details, and navigation.</p></div></div>
         <div className="settings-groups">{settingGroups.map((group,index)=><details className="admin-panel" key={group.title} open={index===0}><summary>{group.title}</summary>
-          <Editor module="settings" fields={group.fields} record={site}/></details>)}</div></>:mod?<ModulePage module={mod} moduleKey={key} query={query}/>:null}
+          <Editor module="settings" fields={group.fields} record={site}/></details>)}</div></>:key==="subscribers"?<SubscribersPage query={query}/>:mod?<ModulePage module={mod} moduleKey={key} query={query}/>:null}
     </main>
   </div>;
 }
@@ -49,7 +51,7 @@ async function Overview(){
   const counts=await dashboard();
   const metrics=[
     ["visitors","Visitors today",Activity,""],["course_views","Course page views",BookOpen,"courses"],["whatsapp","WhatsApp registration clicks",MessageCircle,"courses"],
-    ["enrollments","Confirmed enrollments",Users,"participants"],["subscribers","Confirmed subscribers",Mail,"subscribers"],["articles","Published reflections",FileText,"articles"],
+    ["enrollments","Confirmed enrollments",Users,"participants"],["subscribers","Newsletter subscribers",Mail,"subscribers"],["articles","Published reflections",FileText,"articles"],
     ["reviews","Pending reviews",Star,"reviews"],["inquiries","New inquiries",ClipboardList,"inquiries"],
   ] as const;
   return <><header className="editor-title"><div><h1>Overview</h1><p>Manage your writing, courses, and community.</p></div><Link href="/" className="button outline">View website</Link></header>
@@ -58,8 +60,141 @@ async function Overview(){
       return section?<Link href={"/admin/"+section} className="metric" key={key}>{content}</Link>:<div className="metric" key={key}>{content}</div>;
     })}</div>
     <div className="admin-cards"><section className="admin-panel"><h2>Profile and branding</h2><p>Add your verified biography, portrait, professional credentials, and contact details.</p><Link className="text-link" href="/admin/settings">Open website settings</Link></section>
-      <section className="admin-panel"><h2>Newsletter delivery</h2><p>{deliveryConfigured()?"Confirmation and welcome email are configured.":"Subscriber requests are stored. A verified Resend sender is required to deliver confirmation and welcome email."}</p>
-        <p className="muted">{counts?.pending??0} pending confirmations</p><Link className="text-link" href="/admin/subscribers">Manage subscribers</Link></section></div></>;
+      <section className="admin-panel"><h2>Newsletter subscribers</h2><p>{deliveryConfigured()?"Confirmation and welcome emails are active via Resend.":"All newsletter sign-ups are saved directly to your database."}</p>
+        <p className="muted">{counts?.subscribers??0} active · {counts?.pending??0} pending · {counts?.unsubscribed??0} unsubscribed</p><Link className="text-link" href="/admin/subscribers">Manage newsletter subscribers</Link></section></div></>;
+}
+async function SubscribersPage({query}:{query:Query}){
+  if(!databaseConfigured()){
+    return <><header className="editor-title"><div><Link href="/admin" className="text-link">Overview</Link><h1>Newsletter Subscribers</h1><p>Database storage is not configured yet. Set MONGODB_URI to view and manage subscribers.</p></div></header></>;
+  }
+  const id=integer(q(query,"edit"));
+  const search=q(query,"q");
+  const statusFilterRaw=q(query,"status");
+  const statusFilter=["confirmed","pending","unsubscribed"].includes(statusFilterRaw)?statusFilterRaw:"";
+  const page=Math.min(integer(q(query,"page"))||1,400);
+  const filter:Filter<Document>={};
+  if(statusFilter)filter.status=statusFilter;
+  if(search){
+    const escaped=search.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    filter.$or=[{email:{$regex:escaped,$options:"i"}},{name:{$regex:escaped,$options:"i"}}];
+  }
+  const subsCol=await col<Document>("newsletter_subscribers");
+  const [totalCount,confirmedCount,pendingCount,unsubscribedCount,filteredCount,rows,record]=await Promise.all([
+    subsCol.countDocuments(),
+    subsCol.countDocuments({status:"confirmed"}),
+    subsCol.countDocuments({status:"pending"}),
+    subsCol.countDocuments({status:"unsubscribed"}),
+    subsCol.countDocuments(filter),
+    findMany("newsletter_subscribers",filter,{
+      sort:{id:-1},
+      skip:(page-1)*25,
+      limit:26,
+      projection:{_id:0,id:1,name:1,email:1,status:1,consent_source:1,consent_at:1,confirmed_at:1,unsubscribed_at:1,created_at:1,sync_status:1},
+    }),
+    id?findOne("newsletter_subscribers",{id}):null,
+  ]);
+  if(id&&!record)notFound();
+  const exportParams=new URLSearchParams();
+  if(statusFilter)exportParams.set("status",statusFilter);
+  if(search)exportParams.set("q",search);
+  const exportHref="/api/admin/export"+(exportParams.toString()?"?"+exportParams.toString():"");
+  const hasFilters=Boolean(search||statusFilter);
+  const visibleRows=rows.slice(0,25);
+  const rangeStart=filteredCount?(page-1)*25+1:0;
+  const rangeEnd=filteredCount?rangeStart+visibleRows.length-1:0;
+  const stats=[
+    {label:"Total subscribers",count:totalCount,value:"",Icon:Users},
+    {label:"Active subscribed",count:confirmedCount,value:"confirmed",Icon:UserCheck},
+    {label:"Pending confirmation",count:pendingCount,value:"pending",Icon:Mail},
+    {label:"Unsubscribed",count:unsubscribedCount,value:"unsubscribed",Icon:UserX},
+  ];
+  const filterHref=(nextStatus:string)=>{
+    const p=new URLSearchParams();
+    if(search)p.set("q",search);
+    if(nextStatus)p.set("status",nextStatus);
+    return "/admin/subscribers"+(p.toString()?"?"+p.toString():"");
+  };
+  const pageHref=(nextPage:number)=>{
+    const p=new URLSearchParams();
+    if(search)p.set("q",search);
+    if(statusFilter)p.set("status",statusFilter);
+    p.set("page",String(nextPage));
+    return "/admin/subscribers?"+p.toString();
+  };
+  return <>
+    <header className="editor-title">
+      <div>
+        <Link href="/admin" className="text-link">Overview</Link>
+        <h1>Newsletter Subscribers</h1>
+        <p>View, search, filter, manage, and export your newsletter readership.</p>
+      </div>
+      <div className="actions">
+        {hasFilters&&<a className="button outline" href="/api/admin/export" download="newsletter-subscribers.csv"><Download size={16}/> Export all CSV</a>}
+        <a className="button" href={exportHref} download="newsletter-subscribers.csv"><Download size={16}/> {hasFilters?"Export filtered CSV":"Export CSV"}</a>
+      </div>
+    </header>
+
+    <div className="metric-grid subscriber-stats">
+      {stats.map(({label,count,value,Icon})=>{
+        const active=statusFilter===value;
+        return <Link key={label} href={filterHref(value)} className={"metric"+(active?" metric-active":"")}>
+          <Icon size={20} strokeWidth={1.6}/>
+          <strong>{count}</strong>
+          <span>{label}</span>
+        </Link>;
+      })}
+    </div>
+
+    {record&&<section className="admin-panel current-editor" style={{marginTop:"1rem"}}>
+      <div className="editor-bar">
+        <div><h2>{String(record.email||record.name||"Subscriber")}</h2></div>
+        <a href={filterHref(statusFilter)} className="text-link">Close details</a>
+      </div>
+      <div className="record-note">
+        <dl>
+          {["email","name","status","consent_source","consent_at","confirmed_at","unsubscribed_at","sync_status"].map(field=>(
+            <div key={field}><dt>{field.replaceAll("_"," ")}</dt><dd>{record[field]?String(record[field]):"—"}</dd></div>
+          ))}
+        </dl>
+        {record.status!=="pending"&&deliveryConfigured()&&<AdminAction id={id} action="sync" label="Sync with email provider"/>}
+      </div>
+    </section>}
+
+    <section className="admin-panel" style={{marginTop:"1rem"}}>
+      <div className="editor-bar subscriber-toolbar">
+        <div>
+          <h2>Subscribers list</h2>
+          <p className="muted" style={{marginTop:".2rem"}}>
+            {filteredCount?`Showing ${rangeStart}–${rangeEnd} of ${filteredCount} ${filteredCount===1?"subscriber":"subscribers"}`:"0 matching subscribers"}
+          </p>
+        </div>
+        <form method="get" action="/admin/subscribers" className="subscriber-filters">
+          <div className="search">
+            <Search size={17}/>
+            <input type="search" name="q" aria-label="Search subscribers by email or name" placeholder="Search by email or name…" defaultValue={search}/>
+          </div>
+          <select name="status" aria-label="Filter by subscription status" defaultValue={statusFilter} className="subscriber-status-select">
+            <option value="">All statuses</option>
+            <option value="confirmed">Subscribed</option>
+            <option value="pending">Pending</option>
+            <option value="unsubscribed">Unsubscribed</option>
+          </select>
+          <button className="button small">Apply</button>
+          {hasFilters&&<Link href="/admin/subscribers" className="text-link">Reset</Link>}
+        </form>
+      </div>
+
+      {visibleRows.length?<SubscribersTable rows={visibleRows}/>:(
+        <p className="muted">{hasFilters?"No subscribers match your search or status filter.":"No newsletter subscribers yet."}</p>
+      )}
+
+      {(page>1||rows.length>25)&&<div className="actions pager">
+        {page>1&&<Link className="button outline small" href={pageHref(page-1)}>Previous</Link>}
+        <span className="muted">Page {page}</span>
+        {rows.length>25&&<Link className="button outline small" href={pageHref(page+1)}>Next</Link>}
+      </div>}
+    </section>
+  </>;
 }
 async function ModulePage({module,moduleKey,query}:{module:Module;moduleKey:string;query:Query}){
   const id=integer(q(query,"edit")),make=q(query,"new")==="1"&&!module.readOnly;

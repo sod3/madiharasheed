@@ -145,7 +145,7 @@ export async function save(key: string, id: number, data: Record<string, unknown
 
 export async function remove(key: string, id: number) {
   const mod = moduleFor(key);
-  if (!mod || !id || ["reviews", "comments", "subscribers"].includes(key)) {
+  if (!mod || !id || ["reviews", "comments"].includes(key)) {
     throw new InputError("This record cannot be deleted.");
   }
   const targetCol = await col(mod.table);
@@ -258,6 +258,18 @@ export async function invite(id: number) {
   return absolute("/courses/" + course.slug + "?invite=" + code + "#write-review");
 }
 
+export async function updateSubscriberStatus(id: number, nextStatus: "confirmed" | "unsubscribed") {
+  if (!id) throw new InputError("Choose a valid subscriber.");
+  const subsCol = await col("newsletter_subscribers");
+  const stamp = now();
+  const update =
+    nextStatus === "confirmed"
+      ? { status: "confirmed", confirmed_at: stamp, unsubscribed_at: null }
+      : { status: "unsubscribed", unsubscribed_at: stamp };
+  const result = await subsCol.updateOne({ id }, { $set: update });
+  if (!result.matchedCount) throw new InputError("Subscriber not found.", 404);
+}
+
 export async function dashboard(): Promise<Record<string, number>> {
   const today = new Date().toISOString().slice(0, 10);
   const stamp = now();
@@ -270,13 +282,15 @@ export async function dashboard(): Promise<Record<string, number>> {
     col("contact_inquiries"),
   ]);
 
-  const [visitorsList, courseViews, whatsapp, enrollments, subscribers, pending, articles, reviews, inquiries] = await Promise.all([
+  const [visitorsList, courseViews, whatsapp, enrollments, subscribers, pending, unsubscribed, totalSubscribers, articles, reviews, inquiries] = await Promise.all([
     eventsCol.distinct("visitor", { event: "page_view", bucket: today }),
     eventsCol.countDocuments({ event: "page_view", path: { $regex: "^/courses/" } }),
     eventsCol.countDocuments({ event: "whatsapp_click" }),
     participantsCol.countDocuments(),
     subscribersCol.countDocuments({ status: "confirmed" }),
     subscribersCol.countDocuments({ status: "pending" }),
+    subscribersCol.countDocuments({ status: "unsubscribed" }),
+    subscribersCol.countDocuments(),
     articlesCol.countDocuments(publishedFilter(stamp)),
     reviewsCol.countDocuments({ status: "pending" }),
     inquiriesCol.countDocuments({ status: "new" }),
@@ -289,6 +303,8 @@ export async function dashboard(): Promise<Record<string, number>> {
     enrollments,
     subscribers,
     pending,
+    unsubscribed,
+    total_subscribers: totalSubscribers,
     articles,
     reviews,
     inquiries,

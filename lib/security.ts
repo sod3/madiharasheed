@@ -128,7 +128,22 @@ export function input(data: Record<string, unknown>, key: string, max = 400, req
 
 export function email(value: string) {
   const clean = value.trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(clean) || clean.length > 254) throw new InputError("Enter a valid email address.");
+  const [local, domain, ...extra] = clean.split("@");
+  if (
+    !local ||
+    !domain ||
+    extra.length > 0 ||
+    clean.length > 254 ||
+    local.length > 64 ||
+    local.startsWith(".") ||
+    local.endsWith(".") ||
+    local.includes("..") ||
+    domain.includes("..") ||
+    !/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+$/i.test(local) ||
+    !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9]{2,59})$/i.test(domain)
+  ) {
+    throw new InputError("Please enter a valid email address.");
+  }
   return clean;
 }
 
@@ -164,7 +179,9 @@ export function visitor(request: Request, scope: string) {
     request.headers.get("x-real-ip") ||
     request.headers.get("cf-connecting-ip") ||
     "local";
-  return sign(scope + "|" + ip + "|" + (request.headers.get("user-agent") ?? "").slice(0, 180));
+  const payload = scope + "|" + ip + "|" + (request.headers.get("user-agent") ?? "").slice(0, 180);
+  if ((process.env.RATE_SECRET?.length ?? 0) >= 32) return sign(payload);
+  return hash("visitor|" + payload);
 }
 export async function limit(request: Request, action: string, max = 8) {
   const nowSec = Math.floor(Date.now() / 1000);
