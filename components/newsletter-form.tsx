@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { AlertCircle, ArrowRight, CheckCircle2, Info, Loader2, Mail, ShieldCheck } from "lucide-react";
+import { AlertCircle, ArrowRight, CheckCircle2, Info, Loader2, Mail } from "lucide-react";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+\.[^\s@]{2,}$/;
 
@@ -20,6 +20,7 @@ type Feedback = {
   message: string;
   email?: string;
   unsubscribeToken?: string;
+  pending?: boolean;
 };
 
 function extractToken(unsubscribeUrl?: string): string {
@@ -37,9 +38,6 @@ export function NewsletterSubscribeForm({ source = "newsletter" }: { source?: st
   const errorId = useId();
   const consentId = useId();
 
-  const [emailValue, setEmailValue] = useState("");
-  const [consent, setConsent] = useState(false);
-  const [honeypot, setHoneypot] = useState("");
   const [busy, setBusy] = useState(false);
   const [unsubBusy, setUnsubBusy] = useState(false);
   const [emailError, setEmailError] = useState("");
@@ -49,14 +47,15 @@ export function NewsletterSubscribeForm({ source = "newsletter" }: { source?: st
     event.preventDefault();
     if (busy) return;
 
-    const cleanEmail = emailValue.trim().toLowerCase();
+    const values = new FormData(event.currentTarget);
+    const cleanEmail = String(values.get("email") ?? "").trim().toLowerCase();
     const emailValidation = validateEmail(cleanEmail);
     if (emailValidation) {
       setEmailError(emailValidation);
-      setFeedback({ tone: "error", message: emailValidation });
+      setFeedback(null);
       return;
     }
-    if (!consent) {
+    if (values.get("consent") !== "yes") {
       setEmailError("");
       setFeedback({
         tone: "error",
@@ -77,7 +76,7 @@ export function NewsletterSubscribeForm({ source = "newsletter" }: { source?: st
           email: cleanEmail,
           consent: "yes",
           source,
-          website: honeypot,
+          website: String(values.get("website") ?? ""),
         }),
       });
       const body = (await response.json().catch(() => ({}))) as {
@@ -87,21 +86,21 @@ export function NewsletterSubscribeForm({ source = "newsletter" }: { source?: st
       };
 
       if (response.ok) {
+        const pending = body.status === "pending" || response.status === 202;
         setFeedback({
           tone: "success",
-          message: body.message || "You’re subscribed! Thank you for joining.",
+          message: body.message || (pending ? "Use the link in your email to confirm your subscription." : "You’re subscribed! Thank you for joining."),
           email: cleanEmail,
           unsubscribeToken: extractToken(body.unsubscribeUrl),
+          pending,
         });
-        setEmailValue("");
-        setConsent(false);
         return;
       }
 
       if (response.status === 409) {
         setFeedback({
           tone: "info",
-          message: body.message || "You’re already subscribed with this email address.",
+          message: body.message || "This email address is already subscribed.",
           email: cleanEmail,
         });
         return;
@@ -142,7 +141,7 @@ export function NewsletterSubscribeForm({ source = "newsletter" }: { source?: st
       } else {
         setFeedback({
           tone: "error",
-          message: body.message || "Could not complete unsubscribe right now.",
+          message: body.message || "We couldn’t unsubscribe this address. Please try again.",
         });
       }
     } catch {
@@ -157,13 +156,15 @@ export function NewsletterSubscribeForm({ source = "newsletter" }: { source?: st
 
   if (feedback?.tone === "success") {
     return (
-      <div className="nl-success-box" role="status" aria-live="polite">
-        <div className="nl-success-icon" aria-hidden="true">
-          <CheckCircle2 size={24} strokeWidth={1.85} />
+      <div className="nl-success-box">
+        <div className="nl-success-status" role="status">
+          <div className="nl-success-icon" aria-hidden="true">
+            {feedback.pending ? <Mail size={23} strokeWidth={1.7} /> : <CheckCircle2 size={23} strokeWidth={1.7} />}
+          </div>
+          <p className="nl-success-title">{feedback.pending ? "Confirm your email" : "I’m glad you’re here"}</p>
+          <p>{feedback.message}</p>
+          {feedback.email && <p className="nl-confirmation-email">{feedback.email}</p>}
         </div>
-        <h3>Welcome to the readership</h3>
-        <p>{feedback.message}</p>
-        {feedback.email && <p className="nl-email-pill">{feedback.email}</p>}
         <div className="nl-success-actions">
           <button
             type="button"
@@ -182,7 +183,7 @@ export function NewsletterSubscribeForm({ source = "newsletter" }: { source?: st
               disabled={unsubBusy}
               onClick={handleQuickUnsubscribe}
             >
-              {unsubBusy ? "Unsubscribing…" : "Unsubscribe"}
+              {unsubBusy ? "Unsubscribing…" : "Unsubscribe this address"}
             </button>
           )}
         </div>
@@ -191,15 +192,13 @@ export function NewsletterSubscribeForm({ source = "newsletter" }: { source?: st
   }
 
   return (
-    <form className="nl-form" onSubmit={handleSubmit} noValidate aria-busy={busy}>
+    <form className="nl-form" method="post" onSubmit={handleSubmit} noValidate aria-busy={busy} aria-label="Newsletter subscription">
       <label className="sr" aria-hidden="true">
         Leave this field empty
         <input
           name="website"
           tabIndex={-1}
           autoComplete="off"
-          value={honeypot}
-          onChange={(event) => setHoneypot(event.target.value)}
         />
       </label>
 
@@ -208,20 +207,17 @@ export function NewsletterSubscribeForm({ source = "newsletter" }: { source?: st
           Email address
         </label>
         <div className={`nl-input-wrap${emailError ? " has-error" : ""}`}>
-          <Mail size={18} strokeWidth={1.7} className="nl-input-icon" aria-hidden="true" />
           <input
             id={emailId}
             type="email"
             name="email"
-            value={emailValue}
             onChange={(event) => {
-              const next = event.target.value;
-              setEmailValue(next);
-              if (emailError) setEmailError(validateEmail(next));
+              if (emailError) setEmailError(validateEmail(event.target.value));
               if (feedback?.tone === "error" || feedback?.tone === "info") setFeedback(null);
             }}
-            onBlur={() => {
-              if (emailValue.trim()) setEmailError(validateEmail(emailValue));
+            onBlur={(event) => {
+              const value = event.currentTarget.value;
+              if (value.trim()) setEmailError(validateEmail(value));
             }}
             placeholder="you@example.com"
             autoComplete="email"
@@ -233,7 +229,7 @@ export function NewsletterSubscribeForm({ source = "newsletter" }: { source?: st
           />
         </div>
         {emailError && (
-          <p id={errorId} className="nl-field-error">
+          <p id={errorId} className="nl-field-error" role="alert">
             {emailError}
           </p>
         )}
@@ -244,17 +240,14 @@ export function NewsletterSubscribeForm({ source = "newsletter" }: { source?: st
           id={consentId}
           name="consent"
           type="checkbox"
-          checked={consent}
+          value="yes"
+          required
           onChange={(event) => {
-            setConsent(event.target.checked);
             if (event.target.checked && feedback?.tone === "error") setFeedback(null);
           }}
         />
         <span>
-          I agree to receive essays, updates, and workshop notes by email, and I can unsubscribe at any time.{" "}
-          <Link href="/privacy" prefetch={false}>
-            Privacy policy
-          </Link>
+          I agree to receive essays, updates, and workshop notes by email. I can unsubscribe at any time.
         </span>
       </label>
 
@@ -266,7 +259,7 @@ export function NewsletterSubscribeForm({ source = "newsletter" }: { source?: st
           </>
         ) : (
           <>
-            <span>Subscribe</span>
+            <span>Send me your letters</span>
             <ArrowRight size={17} className="nl-arrow" aria-hidden="true" />
           </>
         )}
@@ -293,23 +286,12 @@ export function NewsletterSubscribeForm({ source = "newsletter" }: { source?: st
           </div>
         </div>
       )}
-
-      <div className="nl-card-foot">
-        <span>
-          <ShieldCheck size={14} aria-hidden="true" /> Respectful cadence · Zero spam
-        </span>
-        <Link href="/newsletter#manage" prefetch={false}>
-          Unsubscribe
-        </Link>
-      </div>
     </form>
   );
 }
 
 export function NewsletterUnsubscribeForm() {
   const emailId = useId();
-  const [emailValue, setEmailValue] = useState("");
-  const [honeypot, setHoneypot] = useState("");
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; message: string } | null>(null);
 
@@ -317,7 +299,9 @@ export function NewsletterUnsubscribeForm() {
     event.preventDefault();
     if (busy) return;
 
-    const cleanEmail = emailValue.trim().toLowerCase();
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    const cleanEmail = String(values.get("email") ?? "").trim().toLowerCase();
     const emailValidation = validateEmail(cleanEmail);
     if (emailValidation) {
       setFeedback({ ok: false, message: emailValidation });
@@ -333,7 +317,7 @@ export function NewsletterUnsubscribeForm() {
         body: JSON.stringify({
           mode: "unsubscribe_email",
           email: cleanEmail,
-          website: honeypot,
+          website: String(values.get("website") ?? ""),
         }),
       });
       const body = (await response.json().catch(() => ({}))) as { message?: string };
@@ -341,7 +325,7 @@ export function NewsletterUnsubscribeForm() {
         ok: response.ok,
         message: body.message || "The request could not be completed. Please try again.",
       });
-      if (response.ok) setEmailValue("");
+      if (response.ok) form.reset();
     } catch {
       setFeedback({ ok: false, message: "Network error while unsubscribing. Please try again." });
     } finally {
@@ -350,35 +334,34 @@ export function NewsletterUnsubscribeForm() {
   }
 
   return (
-    <form className="nl-manage-form" onSubmit={handleUnsubscribe} noValidate aria-busy={busy}>
+    <form className="nl-manage-form" method="post" onSubmit={handleUnsubscribe} noValidate aria-busy={busy} aria-label="Unsubscribe from the newsletter">
       <label className="sr" aria-hidden="true">
         Leave empty
         <input
           name="website"
           tabIndex={-1}
           autoComplete="off"
-          value={honeypot}
-          onChange={(event) => setHoneypot(event.target.value)}
         />
       </label>
-      <div className="nl-manage-row">
-        <label htmlFor={emailId} className="sr">
-          Email address to unsubscribe
+      <div className="nl-field">
+        <label htmlFor={emailId} className="nl-label">
+          Email address you subscribed with
         </label>
-        <input
-          id={emailId}
-          type="email"
-          name="email"
-          value={emailValue}
-          onChange={(event) => setEmailValue(event.target.value)}
-          placeholder="Enter your subscribed email address"
-          autoComplete="email"
-          maxLength={254}
-          required
-        />
-        <button type="submit" className="button outline" disabled={busy}>
-          {busy ? "Processing…" : "Unsubscribe"}
-        </button>
+        <div className="nl-manage-row">
+          <input
+            id={emailId}
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            autoComplete="email"
+            inputMode="email"
+            maxLength={254}
+            required
+          />
+          <button type="submit" className="button outline" disabled={busy}>
+            {busy ? "Processing…" : "Unsubscribe"}
+          </button>
+        </div>
       </div>
       {feedback && (
         <p className={feedback.ok ? "status" : "status error"} role={feedback.ok ? "status" : "alert"}>

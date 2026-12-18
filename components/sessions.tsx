@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { CalendarDays } from "lucide-react";
+import { ArrowDown, ArrowRight, CalendarDays } from "lucide-react";
 import type { Row } from "@/db";
 import { list } from "@/lib/content";
 import { href, isWorkshop, text, type Settings } from "@/lib/domain";
 import { groupSessions, sessionDate, sessionInquiry, sessionPhase, sessionTime } from "@/lib/sessions";
-import { Breadcrumb, Copy, CourseCard, Heading, Newsletter, Photo, SectionHead } from "./editorial";
+import { Breadcrumb, Copy, CourseEntry, Heading, Newsletter, Photo } from "./editorial";
 
 function SessionDate({ row }: { row: Row }) {
   const start = sessionDate(row.starts_at);
@@ -17,30 +17,41 @@ function RegisterLink({ row, className }: { row: Row; className: string }) {
   return registration ? (
     <a className={className} href={registration}>Register</a>
   ) : (
-    <Link className={className} href={sessionInquiry(text(row, "title"))}>Ask about registration</Link>
+    <a className={className} href={sessionInquiry(text(row, "title"))}>Ask about registration</a>
   );
 }
 
-function SessionCard({ row, past = false }: { row: Row; past?: boolean }) {
+function SessionEntry({ row, phase }: { row: Row; phase: ReturnType<typeof sessionPhase> }) {
   const path = "/sessions/" + row.slug;
   const image = href(row.image);
+  const past = phase === "past";
   const action = past ? "Read the recap" : "Session details";
+  const registrationStatus = row.registration === "Open" ? "Registration open"
+    : row.registration === "Closed" ? "Registration closed"
+    : row.registration === "Coming soon" ? "Registration coming soon"
+    : "";
+
   return (
-    <article className="session-card" data-reveal="">
-      <div>
+    <article className="session-entry">
+      <div className="session-entry-meta">
+        {phase === "in progress" && <p className="session-entry-phase">In progress</p>}
         <p className="eyebrow">{[row.kind || "Session", row.format].filter(Boolean).join(" · ")}</p>
-        {(row.starts_at || row.date_label) && <p className="session-date"><CalendarDays size={17} aria-hidden="true" /><SessionDate row={row} /></p>}
+        {(row.starts_at || row.date_label) && <p className="session-date"><SessionDate row={row} /></p>}
+        {!past && registrationStatus && <p className="meta">{registrationStatus}</p>}
       </div>
-      <div className="session-card-copy">
-        <h3><Link href={path}>{row.title}</Link></h3>
-        {row.summary && <p className="session-summary">{row.summary}</p>}
-        {image && <figure className="session-card-photo"><Photo src={image} alt={text(row, "alt")} /></figure>}
-      </div>
-      <div className="actions session-card-actions">
-        <Link href={path} className="text-link" aria-label={action + " for " + row.title}>
-          {action}
-        </Link>
-        {!past && row.registration === "Open" && <RegisterLink row={row} className="button small outline" />}
+      <div className="session-entry-main">
+        <div className="session-entry-copy">
+          <h3><Link href={path}>{row.title}</Link></h3>
+          {row.summary && <p className="session-summary">{row.summary}</p>}
+          {row.organizer && <p className="session-entry-organizer">{row.organizer}</p>}
+          <div className="actions session-entry-actions">
+            <Link href={path} className="text-link learning-entry-link" aria-label={action + " for " + row.title}>
+              {action} <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            {!past && row.registration === "Open" && <RegisterLink row={row} className="button small outline" />}
+          </div>
+        </div>
+        {image && <figure className="session-entry-photo"><Photo src={image} alt={text(row, "alt")} /></figure>}
       </div>
     </article>
   );
@@ -48,43 +59,59 @@ function SessionCard({ row, past = false }: { row: Row; past?: boolean }) {
 
 export async function SessionsPage({ site }: { site: Settings }) {
   const [sessions, courses] = await Promise.all([list("sessions"), list("courses")]);
-  const { upcoming, past } = groupSessions(sessions, sessionTime());
+  const stamp = sessionTime();
+  const { upcoming, past } = groupSessions(sessions, stamp);
   const workshops = courses.filter(isWorkshop);
+  const upcomingLink = { hash: "#upcoming", label: "Upcoming sessions" };
+  const pastLink = { hash: "#past", label: "Past sessions" };
+  const sessionLinks = !upcoming.length && past.length ? [pastLink, upcomingLink] : [upcomingLink, pastLink];
 
   return (
     <>
-      <Heading title="Sessions" description="Workshops, talks, and interactive discussions on learning, leadership, and access to opportunity." className="sessions-heading tone-purple">
-        <div className="actions downloads">
-          <a href="#upcoming" className="button">Upcoming sessions</a>
-          <a href="#past" className="button outline">Past sessions</a>
+      <Heading
+        title="Sessions"
+        description="Workshops, talks, and interactive discussions on learning, leadership, and access to opportunity."
+        className="learning-heading sessions-heading tone-purple"
+        image="/images/writing-workshop.webp"
+        imageAlt="Open books and tea on a sunlit table"
+      >
+        <div className="actions learning-heading-actions">
+          {sessionLinks.map(({ hash, label }, index) => (
+            <a key={hash} href={hash} className={index === 0 ? "button" : "text-link"}>
+              {label}{index === 0 && <ArrowDown size={16} aria-hidden="true" />}
+            </a>
+          ))}
         </div>
       </Heading>
-      <section className="shell section upcoming-sessions" id="upcoming" aria-labelledby="upcoming-title">
-        <div className="section-head"><h2 id="upcoming-title">Upcoming sessions</h2></div>
-        {upcoming.length ? (
-          <div className="session-list">{upcoming.map((row) => <SessionCard row={row} key={row.id} />)}</div>
-        ) : (
-          <div className="session-notice">
-            <div>
-              <h3>New dates will be announced here.</h3>
-              <p>Get in touch about future dates or to arrange a workshop for your group.</p>
-            </div>
-            <Link className="button outline" href={sessionInquiry("Upcoming sessions")}>Ask about a session</Link>
+      {upcoming.length ? (
+        <section className="shell section learning-archive-grid upcoming-sessions" id="upcoming" aria-labelledby="upcoming-title">
+          <h2 className="heading-rule" id="upcoming-title" data-reveal="">Upcoming sessions</h2>
+          <div className="learning-entries">
+            {upcoming.map((row) => <SessionEntry row={row} key={row.id} phase={sessionPhase(row, stamp)} />)}
           </div>
-        )}
-      </section>
+        </section>
+      ) : (
+        <section className="shell upcoming-sessions-note" id="upcoming" aria-labelledby="upcoming-title">
+          <CalendarDays size={21} strokeWidth={1.6} aria-hidden="true" />
+          <h2 id="upcoming-title" data-reveal="">Upcoming sessions</h2>
+          <p>New dates will be announced here. Get in touch about future dates or to arrange a workshop for your group.</p>
+          <a className="text-link learning-entry-link" href={sessionInquiry("Upcoming sessions")}>Ask about a session <ArrowRight size={16} aria-hidden="true" /></a>
+        </section>
+      )}
       <section className="wash section session-archive" id="past" aria-labelledby="past-title">
-        <div className="shell">
-          <div className="section-head"><h2 id="past-title">Past sessions</h2></div>
+        <div className="shell learning-archive-grid">
+          <h2 className="heading-rule" id="past-title" data-reveal="">Past sessions</h2>
           {past.length ? (
-            <div className="session-list">{past.map((row) => <SessionCard row={row} key={row.id} past />)}</div>
-          ) : <p className="lead">Materials and recaps will appear here after sessions take place.</p>}
+            <div className="learning-entries">
+              {past.map((row) => <SessionEntry row={row} key={row.id} phase="past" />)}
+            </div>
+          ) : <p className="learning-empty-note">Materials and recaps will appear here after sessions take place.</p>}
         </div>
       </section>
       {!!workshops.length && (
-        <section className="shell section">
-          <SectionHead title="Workshops with a curriculum" />
-          <div className="course-catalogue">{workshops.map((row) => <CourseCard key={row.id} row={row} />)}</div>
+        <section className="shell section learning-archive-grid session-workshops" aria-labelledby="session-workshops-title">
+          <h2 className="heading-rule" id="session-workshops-title" data-reveal="">Workshops with a curriculum</h2>
+          <div className="learning-entries">{workshops.map((row) => <CourseEntry key={row.id} row={row} />)}</div>
         </section>
       )}
       <Newsletter site={site} />
@@ -135,7 +162,7 @@ export function SessionDetail({ row, preview }: { row: Row; preview: boolean }) 
               <section className="registration" aria-labelledby="session-registration-title">
                 <h2 id="session-registration-title">Registration</h2>
                 {preview ? (
-                  <p>Registration is available on the public page when open.</p>
+                  <p>Visitors can register on the public page when registration opens.</p>
                 ) : row.registration === "Open" ? (
                   <RegisterLink row={row} className="button" />
                 ) : (

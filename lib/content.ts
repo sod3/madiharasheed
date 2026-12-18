@@ -23,7 +23,7 @@ async function loadSettings(): Promise<Settings> {
       const trimmed = String(value ?? "").trim();
       if (!trimmed && defaults[key]) continue;
       if (Object.hasOwn(legacyPrototypeDefaults, key) && trimmed === legacyPrototypeDefaults[key]) continue;
-      if (Object.hasOwn(previousHomepageDefaults, key) && trimmed === previousHomepageDefaults[key]) continue;
+      if (previousHomepageDefaults[key]?.includes(trimmed)) continue;
       if (key === "nav_order" && trimmed === previousNavigationOrder) continue;
       result[key] = value;
     }
@@ -38,7 +38,10 @@ const getCachedSettings = unstable_cache(loadSettings, ["cms-settings"], {
   tags: ["settings", "cms"],
 });
 
-export const settings = cache(async (): Promise<Settings> => getCachedSettings());
+export const settings = cache(async (): Promise<Settings> => ({
+  ...defaults,
+  ...await getCachedSettings(),
+}));
 
 export const now = () => new Date().toISOString();
 
@@ -67,7 +70,7 @@ const profileReflection = cache(async (): Promise<Row | null> => {
     title: site.intro_title,
     author: site.author_name || site.site_title,
     category: "Personal reflection",
-    summary: "On mentorship, evidence-based research, and making skill development accessible.",
+    summary: "A reflection on how mentorship and research can help more people build practical skills.",
     body: site.philosophy,
     image: "/images/notes.webp",
     alt: "A fountain pen beside handwritten notes in dappled light",

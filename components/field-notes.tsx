@@ -8,7 +8,7 @@ export function FieldNotes() {
     <aside className="journal-index" aria-label="Field notes">
       <p className="eyebrow journal-index-label">From the field</p>
       {projects.map(({ id, title, objective }) => (
-        <article key={id} data-reveal="">
+        <article key={id}>
           <h3><Link href={"/social-impact#" + id} prefetch={false}>{title}</Link></h3>
           <p>{objective}</p>
         </article>

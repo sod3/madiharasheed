@@ -27,7 +27,7 @@ export const archivedSessions: Row[] = archiveSources.flatMap(({ projectId, slug
     summary: project.objective,
     body: [
       "## What the sessions covered\n" + project.contribution,
-      project.outcome && "## Documented outcome\n" + project.outcome,
+      project.outcome && "## What the sessions achieved\n" + project.outcome,
     ].filter(Boolean).join("\n\n"),
     reference_url: "/social-impact#" + project.id,
   }];

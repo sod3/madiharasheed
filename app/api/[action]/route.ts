@@ -129,7 +129,7 @@ export async function POST(request: Request, { params }: Route) {
       if (!rating || rating > 5 || !/^[a-f0-9]{64}$/.test(invite)) throw new InputError("Enter a rating and a valid review invitation.");
       const participant = await findOne<{ id: number }>("course_participants", {
         course_id: course.id,
-        email: email(input(data, "email", 254, true, "your enrolled email")),
+        email: email(input(data, "email", 254, true, "the email address you enrolled with")),
         invitation_hash: await hash(invite),
         invitation_expires: { $gt: now() },
       });

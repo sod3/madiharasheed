@@ -12,12 +12,9 @@ export function PresentationEffects({ route }: { route: string }) {
     const pageHeader = document.querySelector<HTMLElement>("[data-site-header]");
     const progress = pageHeader?.querySelector<HTMLElement>(".site-progress");
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    const wide = window.matchMedia("(min-width: 62rem)");
-    const art = document.querySelector<HTMLElement>("[data-hero-art]");
     const hasArticleProgress = !!document.querySelector(".progress");
     if (progress) progress.hidden = hasArticleProgress;
 
-    const animations = new Set<number>();
     let scrollFrame = 0;
     let initFrame = 0;
     let maxScroll = 0;
@@ -42,52 +39,31 @@ export function PresentationEffects({ route }: { route: string }) {
         lastScrolled = scrolled;
         pageHeader?.toggleAttribute("data-scrolled", scrolled);
       }
-      if (art && motion.matches && wide.matches && y <= viewportHeight) {
-        art.style.setProperty("--cover-shift", Math.min(y * 0.065, 19).toFixed(2) + "px");
-      }
     }
 
     function scheduleScroll() {
       if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const { target, isIntersecting } of entries) {
-          if (!isIntersecting) continue;
-          observer.unobserve(target);
-          if (!motion.matches) continue;
-          target.classList.add("revealed");
-          const value = target.querySelector<HTMLElement>("[data-count]");
-          const final = value?.dataset.count?.match(/^(\d+)(\+?)$/);
-          if (!value || !final) continue;
-          const goal = Number(final[1]);
-          const started = performance.now();
-          let frame = 0;
-          function tick(time: number) {
-            animations.delete(frame);
-            const elapsed = Math.min((time - started) / 650, 1);
-            if (!motion.matches || elapsed >= 1) {
-              value!.textContent = final![0];
-              return;
-            }
-            const eased = 1 - (1 - elapsed) ** 3;
-            value!.textContent = Math.round(goal * eased) + final![2];
-            frame = requestAnimationFrame(tick);
-            animations.add(frame);
+    const observer = motion.matches && typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver((entries, revealObserver) => {
+          for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            revealObserver.unobserve(target);
+            if (motion.matches && !target.matches(":focus-within")) target.classList.add("revealed");
           }
-          frame = requestAnimationFrame(tick);
-          animations.add(frame);
-        }
-      },
-      { threshold: 0.13 },
-    );
+        }, { rootMargin: "0px 0px -18px 0px" })
+      : null;
 
     const resizeObserver = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measureExtent) : null;
 
-    // Yield one animation frame so initial hydration finishes cleanly without blocking main thread.
+    // Keep the initial viewport and deep-linked content immediately readable.
     initFrame = requestAnimationFrame(() => {
-      document.querySelectorAll("[data-reveal]").forEach((node) => observer.observe(node));
+      if (observer) {
+        document.querySelectorAll(".site-main [data-reveal]").forEach((node) => {
+          if (node.getBoundingClientRect().top >= window.innerHeight) observer.observe(node);
+        });
+      }
       resizeObserver?.observe(document.body);
       measureExtent();
     });
@@ -113,10 +89,9 @@ export function PresentationEffects({ route }: { route: string }) {
 
     return () => {
       cancelAnimationFrame(initFrame);
-      observer.disconnect();
+      observer?.disconnect();
       resizeObserver?.disconnect();
       cancelAnimationFrame(scrollFrame);
-      animations.forEach((frame) => cancelAnimationFrame(frame));
       if (prefetchTimer) window.clearTimeout(prefetchTimer);
       window.removeEventListener("scroll", scheduleScroll);
       window.removeEventListener("resize", measureExtent);

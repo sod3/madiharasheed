@@ -76,6 +76,7 @@ export const sections={
   Community:["subscribers","inquiries"],
 };
 const setting=(name:keyof Settings,label:string,kind:Kind="text",required=false,help?:string)=>field(name,label,kind,required,help);
+const journeyHelp="Begin a block with ## 2024 | Milestone title for the timeline or > for a pull quote. Add a blank line between blocks.";
 export const settingGroups=[
   {title:"Brand and homepage",fields:[
     setting("site_title","Site title","text",true),setting("author_name","Author’s public name"),setting("hero_label","Hero label"),
@@ -84,6 +85,11 @@ export const settingGroups=[
     setting("hero_image","Homepage cover and fallback portrait","file"),setting("hero_alt","Homepage cover description"),
     setting("intro_title","Biography headline"),setting("intro_body","Short biography","long"),setting("intro_quote","Verified personal quote","long"),
     setting("statistics","Verified social impact figures","long",false,"Add one value | label pair per line."),
+  ]},
+  {title:"About page story",fields:[
+    setting("about_story","About Me","long"),setting("about_student_journey","My Journey as a Student","long",false,journeyHelp),
+    setting("about_entrepreneurial_journey","My Entrepreneurial Journey","long",false,journeyHelp),
+    setting("about_philosophy","My Philosophy","long"),setting("about_philosophy_quote","Philosophy pull quote","long"),
   ]},
   {title:"Author profile and speaking",fields:[
     setting("about_image","About portrait","file"),setting("about_image_alt","Portrait description"),

@@ -78,7 +78,7 @@ export async function subscribe(name: string, email: string, resource: string, s
     if (row) {
       if (row.status === "confirmed") {
         if (!resource) {
-          throw new InputError("You’re already subscribed with this email address.", 409);
+          throw new InputError("This email address is already subscribed.", 409);
         }
         return {
           message: "Your subscription is already active. Your resource is ready to download.",
@@ -136,7 +136,7 @@ export async function subscribe(name: string, email: string, resource: string, s
       await subsCol.insertOne(doc);
     } catch (err) {
       if (isDuplicateError(err)) {
-        throw new InputError("You’re already subscribed with this email address.", 409);
+        throw new InputError("This email address is already subscribed.", 409);
       }
       throw err;
     }
@@ -175,7 +175,7 @@ export async function subscribe(name: string, email: string, resource: string, s
   }
   if (!row) throw new InputError("The request could not be stored. Try again.", 503);
   if (row.status === "confirmed" && !resource) {
-    throw new InputError("You’re already subscribed with this email address.", 409);
+    throw new InputError("This email address is already subscribed.", 409);
   }
   if (row.status === "unsubscribed" || (row.status === "pending" && Date.now() - Date.parse(String(row.consent_at)) > threeDays)) {
     const renewed = await subsCol.findOneAndUpdate(
@@ -321,7 +321,7 @@ export async function subscriberAction(mode: Mode, code: string) {
     await sync(id);
     await send(
       confirmed,
-      "Welcome to Madiha Rasheed",
+      "Welcome to The Writing Room",
       "You’re subscribed. Thank you for joining.\n\nUnsubscribe at any time:\n" + (await link(confirmed, "unsubscribe")),
       "welcome/" + id + "/" + confirmed.token_salt,
     );

@@ -1,4 +1,5 @@
 import type { Row } from "@/db";
+import { aboutStoryDefaults } from "./about-story";
 import { impactFigures } from "./impact-data";
 
 export const courseFormats = [
@@ -44,15 +45,22 @@ export const legacyPrototypeDefaults: Record<string, string> = {
     "Receive thoughtful reflections, valuable insights, learning resources, and updates on upcoming courses directly in your inbox.",
 };
 
-export const previousHomepageDefaults: Record<string, string> = {
-  hero_label: "Capability building & growth strategy",
-  hero_line_1: "Building capabilities.",
-  hero_line_2: "Inspiring growth.",
-  hero_line_3: "Creating meaningful impact.",
-  hero_description:
+export const previousHomepageDefaults: Record<string, readonly string[]> = {
+  hero_label: ["Capability building & growth strategy"],
+  hero_line_1: ["Building capabilities.", "On learning,"],
+  hero_line_2: ["Inspiring growth.", "growth, and"],
+  hero_line_3: ["Creating meaningful impact.", "possibility."],
+  hero_description: [
     "I work across leadership, entrepreneurship, and education to help people and communities build the skills to shape their own futures.",
-  nav_order: "Home,About,Experience,Social Impact,Courses,Insights,Contact",
-  newsletter_description: "Get new essays, research reflections, and workshop announcements by email.",
+    "Essays, field notes, and conversations shaped by my work in education, leadership, and community.",
+    "I write about what shapes us and bring people together to learn.",
+  ],
+  nav_order: ["Home,About,Experience,Social Impact,Courses,Insights,Contact"],
+  newsletter_title: ["Field notes on growth."],
+  newsletter_description: [
+    "Get new essays, research reflections, and workshop announcements by email.",
+    "New essays, research reflections, and invitations to upcoming sessions, delivered by email.",
+  ],
 };
 
 export const previousNavigationOrder = "Home,Writing,Sessions,Courses,About,Social Impact,Contact";
@@ -61,36 +69,37 @@ export const defaults = {
   site_title: "Madiha Rasheed",
   author_name: "Madiha Rasheed",
   hero_label: "The Writing Room",
-  hero_line_1: "On learning,",
-  hero_line_2: "growth, and",
-  hero_line_3: "possibility.",
+  hero_line_1: "I believe in faith,",
+  hero_line_2: "growth, and the",
+  hero_line_3: "power of community.",
   hero_description:
-    "Essays, field notes, and conversations shaped by my work in education, leadership, and community.",
+    "I'm Madiha Rasheed, a storyteller who aspires to nurture souls through heartfelt words and meaningful stories. I believe that embracing our imperfections helps us become the best versions of ourselves.",
   hero_video: "/videos/hero-writing.mp4",
   hero_image: "",
   hero_alt: "Madiha Rasheed",
   intro_title: "How do people build the skills to grow?",
   intro_body:
-    "My work in Karachi has taken me from classrooms and community sessions to entrepreneurship research and career counseling. Each setting has shown me a different part of the same question, from finding a first opportunity to understanding which kinds of support make a difference.\n\nI bring those experiences to my growing practice in capability building, leadership development, and strategy.",
+    "My work in Karachi has taken me from classrooms and community sessions to entrepreneurship research and career counseling. Along the way, I’ve seen how people find their first opportunities and what kinds of support help them take the next step.\n\nI draw on those experiences in my work on capability building, leadership development, and strategy.",
   intro_quote:
     "Sustainable economic growth is closely linked with strong entrepreneurship, leadership, and capacity building within individuals and organizations.",
   about_image: "",
   about_image_alt: "Madiha Rasheed",
+  ...aboutStoryDefaults,
   background:
-    "I studied pre-engineering at The Citizens Foundation College before moving into business administration at Iqra University and GU-Tech. Along the way, an entrepreneurship apprenticeship gave me a chance to work on practical solutions to socioeconomic challenges. That interest carried into research, career counseling, and youth civic action.\n\n## Looking forward\n\nI aspire to work as a capability building consultant and growth strategist. I want to help organizations understand what their teams and communities need, then design learning and leadership programs that respond to those needs.",
+    "I studied pre-engineering at The Citizens Foundation College before moving into business administration at Iqra University and GU-Tech. An entrepreneurship apprenticeship gave me a chance to work on practical solutions to social and economic problems. I carried that interest into research, career counseling, and youth civic projects.\n\n## Looking forward\n\nI aspire to work as a capability-building consultant and growth strategist. I want to help organizations understand what their teams and communities need and design learning and leadership programs that meet those needs.",
   philosophy:
-    "Growth is rarely accidental. When individuals gain clarity on their strengths—and organizations invest in structured systems, evidence-based research, and inclusive leadership—potential turns into lasting socioeconomic impact.\n\nI believe in combining human-centered mentorship with analytical rigor and AI-assisted learning tools so capability building remains accessible, practical, and transformative.",
+    "I believe people grow when they understand their strengths and have room to put them to use. Organizations can help by building clear systems, using research to guide decisions, and making room for more people to lead. That’s how individual growth can make a lasting difference in a community.\n\nI believe personal mentorship, careful research, and AI-assisted learning tools can help more people build skills they can use in everyday life.",
   beyond:
-    "Outside academic and consulting projects, I invest my energy in youth civic initiatives such as the Rights Baithak Social Action Project and GenZ Walk, mentoring scholarship applicants, and participating in design-thinking and leadership networks across Pakistan.",
+    "Outside my studies and consulting work, I take part in youth civic projects such as Rights Baithak and GenZ Walk. I also mentor scholarship applicants and participate in design thinking and leadership networks across Pakistan.",
   professional_bio: "",
   media_kit: "",
   statistics: impactFigures.map(({ value, label }) => value + "|" + label).join("\n"),
   speaking_topics:
-    "Capability building for emerging leaders and organizations\nYouth entrepreneurship & SDG-aligned problem solving\nCareer readiness, RIASEC/MBTI frameworks & scholarship mentorship\nWomen’s digital inclusion & work readiness facilitation\nEvidence-based impact evaluation for social programs",
+    "Capability building for emerging leaders and organizations\nYouth entrepreneurship and problem-solving aligned with the UN Sustainable Development Goals\nCareer readiness, the RIASEC and MBTI frameworks, and scholarship mentoring\nDigital inclusion and work readiness for women\nEvaluating the impact of social programs",
   speaking_types:
-    "University talks and youth leadership panels\nWork readiness and career readiness workshops\nInstitutional capacity-building collaborations\nResearch, impact assessment, and strategy projects",
+    "University talks and youth leadership panels\nCareer and work readiness workshops\nProjects that help organizations build their capacity\nResearch, impact assessment, and strategy projects",
   speaking_intro:
-    "I collaborate with universities, social enterprises, non-profits, and student networks on workshops, talks, and capacity-building initiatives rooted in practical experience across Pakistan.",
+    "I work with universities, social enterprises, nonprofits, and student networks on workshops, talks, and projects that draw on my experience across Pakistan.",
   email: "madiha2201103@gmail.com",
   whatsapp: "",
   linkedin: "https://www.linkedin.com/in/madiha-rasheed-39660b290/",
@@ -98,9 +107,9 @@ export const defaults = {
   facebook: "",
   youtube: "",
   other_social: "",
-  newsletter_title: "Field notes on growth.",
+  newsletter_title: "A Letter from Madiha",
   newsletter_description:
-    "New essays, research reflections, and invitations to upcoming sessions, delivered by email.",
+    "I’d love to write to you about what faith, growth, and community teach me in everyday life. I’ll share personal essays, learning resources, and invitations to workshops and sessions at The Writing Room.",
   nav_order: "Home,About,Writings,Sessions,Courses,Contact",
   show_gallery: "1",
   show_speaking: "1",

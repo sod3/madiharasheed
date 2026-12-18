@@ -23,7 +23,7 @@ export async function GET(request: Request) {
     (chosen?.title ?? "Next available batch") +
     "\nPrice: " +
     (chosen?.price || course.price || "Please confirm") +
-    "\n\nPlease share the registration process, payment details, and further information.\n\nThank you.";
+    "\n\nCould you share how to register, how to pay, and any other details I should know?\n\nThank you.";
   const link = whatsapp(site.whatsapp, message);
   if (!link) return redirect("/contact?" + new URLSearchParams({ category: inquiryTypes[0], subject: String(course.title ?? "") }));
   await track(request, "whatsapp_click", "/courses/" + slug).catch(() => undefined);

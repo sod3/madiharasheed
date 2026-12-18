@@ -9,12 +9,12 @@ const samples = [
       format: "Self-paced",
       duration: "3 lessons",
       summary: "Turn a lived experience into a short reflective essay with a clear point of view.",
-      body: "Start with a moment that stayed with you. Use writing exercises to recover the details, identify the question it raises, and revise a first draft into an essay a reader can follow.",
+      body: "Start with a moment that stayed with you. Use writing exercises to recall the details and identify the question that moment raises. Then revise your first draft into an essay a reader can follow.",
       audience: "New writers and anyone who keeps a journal\nStudents writing personal or reflective essays",
       outcomes: "Choose a specific moment as the starting point for an essay\nConnect a scene to the larger question it raises\nRevise a short draft for clarity and focus",
     },
     curriculum: [
-      { title: "Find the moment", body: "Use a ten-minute freewrite to recall a specific scene. Underline the details you can see, hear, or remember saying." },
+      { title: "Find the moment", body: "Write freely for ten minutes about a specific scene. Underline what you remember seeing, hearing, or saying." },
       { title: "Move from scene to reflection", body: "Write a short opening scene, then identify what you understand differently now. Use that change to guide the rest of the essay." },
       { title: "Revise for the reader", body: "Read the draft aloud. Cut repeated points, check that each paragraph moves the story or idea forward, and revise the ending." },
     ],
@@ -52,7 +52,7 @@ const samples = [
     curriculum: [
       { title: "Choose a question you can answer", body: "Identify a decision your team needs to make. Write one question whose answer would help inform that decision." },
       { title: "Gather useful feedback", body: "Draft a short set of neutral questions. Decide who you need to hear from and how you will protect their privacy." },
-      { title: "Write a finding and its limits", body: "Group the responses into themes, choose evidence for one finding, and state whose perspectives may be missing." },
+      { title: "Write a finding and explain its limits", body: "Group the responses into themes, choose evidence for one finding, and state whose perspectives may be missing." },
     ],
   },
 ];

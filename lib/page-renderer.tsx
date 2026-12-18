@@ -38,7 +38,7 @@ export const descriptions: Record<string, [string, string]> = {
   ],
   about: [
     "About",
-    "Meet Madiha Rasheed and explore the education, research, and community work behind her writing and sessions.",
+    "Read Madiha Rasheed’s story, from school at The Citizens Foundation to her first ventures and the beliefs that shape her work.",
   ],
   "social-impact": [
     "Social Impact",
@@ -62,7 +62,7 @@ export const descriptions: Record<string, [string, string]> = {
   ],
   gallery: [
     "Certificates & Gallery",
-    "Verified original certificates and milestone visuals from leadership fellowships, mentorships, and community impact programs.",
+    "See Madiha Rasheed’s certificates and photographs from leadership fellowships, mentorships, and community projects.",
   ],
   speaking: [
     "Speaking & Collaboration",
@@ -78,7 +78,7 @@ export const descriptions: Record<string, [string, string]> = {
   ],
   newsletter: [
     "Newsletter",
-    "Subscribe or manage your newsletter subscription for dispatches on capability building, leadership, and growth.",
+    "Subscribe to The Writing Room for essays and workshop updates, or manage your newsletter subscription.",
   ],
   privacy: [
     "Privacy",
@@ -250,7 +250,7 @@ export async function renderSitePage(path: string[], query: Query = {}, allowAdm
       <main id="main" className="site-main" tabIndex={-1} key={route}>
         {content}
       </main>
-      <Footer site={site} />
+      <Footer site={site} current={basePath} />
       <PresentationEffects route={route} />
       {(analytics || recordVisits) && <Metrics id={analytics} path={route} record={recordVisits} />}
     </>

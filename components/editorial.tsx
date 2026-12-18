@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, Check, Clock, Feather, MonitorPlay, ChevronRight, ChevronDown, Search } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight, BookOpen, Clock, Mail, MonitorPlay, ChevronRight, ChevronDown, Search } from "lucide-react";
 import type { Row } from "@/db";
 import { date, href, inquiryTypes, isWorkshop, readings, text, whatsapp, type Settings } from "@/lib/domain";
 import { AsyncForm } from "./interactions";
@@ -82,6 +82,7 @@ export function Heading({
   children,
   motif,
   image,
+  imageAlt,
   className = "",
 }: {
   title: string;
@@ -89,6 +90,7 @@ export function Heading({
   children?: React.ReactNode;
   motif?: Parameters<typeof LineArt>[0]["motif"];
   image?: string;
+  imageAlt?: string;
   className?: string;
 }) {
   return (
@@ -102,7 +104,7 @@ export function Heading({
             {children}
           </div>
           {image ? (
-            <figure className="section-cover editorial-photo"><Photo src={image} hero /></figure>
+            <figure className="section-cover editorial-photo"><Photo src={image} alt={imageAlt} hero /></figure>
           ) : motif && <div className="page-heading-art"><LineArt motif={motif} /></div>}
         </div>
       </div>
@@ -111,10 +113,12 @@ export function Heading({
 }
 
 export function SectionHead({
+  id,
   title,
   description,
   link,
 }: {
+  id?: string;
   title: React.ReactNode;
   description?: string;
   link?: { label: string; href: string };
@@ -122,12 +126,12 @@ export function SectionHead({
   return (
     <div className="section-head">
       <div>
-        <h2>{title}</h2>
+        <h2 className="heading-rule" id={id} data-reveal="">{title}</h2>
         {description && <p>{description}</p>}
       </div>
       {link && (
         <Link className="text-link" href={link.href} prefetch={false}>
-          {link.label}
+          {link.label} <ArrowRight size={16} aria-hidden="true" />
         </Link>
       )}
     </div>
@@ -148,7 +152,7 @@ function paragraphs(source: unknown) {
   return String(source ?? "").trim().split(/\r?\n\s*\r?\n/).filter(Boolean);
 }
 
-export function ReadingContents({ source }: { source: unknown }) {
+export function ReadingContents({ source, language = "en" }: { source: unknown; language?: "en" | "ur" }) {
   const sections = paragraphs(source).flatMap((part, index) =>
     part.startsWith("## ") ? [{ id: "article-section-" + index, title: part.trim().split(/\r?\n/)[0].slice(3) }] : [],
   );
@@ -156,21 +160,24 @@ export function ReadingContents({ source }: { source: unknown }) {
   return (
     <nav aria-label="In this article" className="reading-section-nav">
       <strong>In this article</strong>
-      <ol>{sections.map(({ id, title }) => <li key={id}><a href={"#" + id}>{title}</a></li>)}</ol>
+      <ol lang={language} dir={language === "ur" ? "rtl" : "ltr"}>
+        {sections.map(({ id, title }) => <li key={id}><a href={"#" + id}>{title}</a></li>)}
+      </ol>
     </nav>
   );
 }
 
-export function Copy({ source, article = false }: { source: unknown; article?: boolean }) {
+export function Copy({ source, article = false, firstBlock = false }: { source: unknown; article?: boolean; firstBlock?: boolean }) {
+  const blocks = paragraphs(source);
   return (
     <div className="prose">
-      {paragraphs(source)
+      {(firstBlock ? blocks.slice(0, 1) : blocks)
         .map((part, index) => {
           const lines = part.trim().split(/\r?\n/);
           if (lines[0].startsWith("## ")) {
             return (
               <div key={index}>
-                {article ? <h2 id={"article-section-" + index}>{lines[0].slice(3)}</h2> : <h3>{lines[0].slice(3)}</h3>}
+                {article ? <h2 id={"article-section-" + index} tabIndex={-1}>{lines[0].slice(3)}</h2> : <h3>{lines[0].slice(3)}</h3>}
                 {lines.length > 1 && <p>{lines.slice(1).join("\n")}</p>}
               </div>
             );
@@ -183,6 +190,12 @@ export function Copy({ source, article = false }: { source: unknown; article?: b
                 ))}
               </ul>
             );
+          }
+          if (article && lines.every((line) => line === ">" || line.startsWith("> "))) {
+            return <blockquote key={index}><p>{lines.map((line) => line.replace(/^> ?/, "")).join("\n")}</p></blockquote>;
+          }
+          if (article && /^(?:“[\s\S]+”|"[\s\S]+"|«[\s\S]+»)$/.test(part.trim())) {
+            return <blockquote key={index}><p>{part}</p></blockquote>;
           }
           return <p key={index}>{part}</p>;
         })}
@@ -208,54 +221,48 @@ export function Schema({ value }: { value: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(value).replace(/</g, "\\u003c") }} />;
 }
 
-export function CourseCard({ row }: { row: Row }) {
+export function CourseEntry({ row, featured = false, heading: Title = "h3" }: { row: Row; featured?: boolean; heading?: "h3" | "h4" }) {
   const path = "/courses/" + row.slug;
+  const image = href(row.image);
   const workshop = isWorkshop(row);
+  const category = row.category || (workshop ? "Workshop" : "Course");
+  const status = row.demo ? "Sample course" : row.availability;
+  const format = row.format !== status ? row.format : "";
   const action = row.demo ? "Preview curriculum" : workshop ? "Workshop details" : "View curriculum";
+
   return (
-    <article className="course-card">
-      <Link href={path} className="card-image" tabIndex={-1} aria-hidden="true">
-        {href(row.image) ? <Photo src={row.image} alt={text(row, "alt")} /> : <div className="cover-art"><LineArt motif="contours" /></div>}
-      </Link>
-      <div className="card-body">
-        <p className="eyebrow">
-          {row.category || (workshop ? "Workshop" : "Course")}
-          {!!row.demo && <span className="badge">Sample course</span>}
-        </p>
-        <h3>
-          <Link href={path}>{row.title}</Link>
-        </h3>
-        <p>{row.summary}</p>
-        {row.instructor && <p className="muted">With {row.instructor}</p>}
-        <div className="course-meta">
-          {row.duration && (
-            <span>
-              <Clock size={15} />
-              {row.duration}
-            </span>
-          )}
-          {row.format && (
-            <span>
-              <MonitorPlay size={15} />
-              {row.format}
-            </span>
-          )}
-        </div>
-        <div className="card-foot">
-          {!row.demo && <span>
-            {row.price && <strong>{row.price} </strong>}
-            {row.review_count ? (
-              <span className="stars">
-                ★ {Number(row.average).toFixed(1)} ({row.review_count})
-              </span>
-            ) : (
-              <small>{row.availability}</small>
+    <article className={featured ? "course-entry course-entry-featured" : "course-entry"}>
+      <div className="course-entry-meta">
+        <p className="eyebrow">{category}</p>
+        {(status || row.duration || format) && (
+          <ul className="course-entry-facts" aria-label={workshop ? "Workshop information" : "Course information"}>
+            {status && <li className="course-entry-status">{status}</li>}
+            {row.duration && <li><Clock size={15} aria-hidden="true" />{row.duration}</li>}
+            {format && <li><MonitorPlay size={15} aria-hidden="true" />{format}</li>}
+          </ul>
+        )}
+      </div>
+      <div className="course-entry-main">
+        <div className="course-entry-copy">
+          {featured && <p className="course-entry-featured-label">{workshop ? "Featured workshop" : "Featured course"}</p>}
+          <Title className="course-entry-title"><Link href={path}>{row.title}</Link></Title>
+          {row.summary && <p className="course-entry-summary">{row.summary}</p>}
+          <div className="course-entry-byline">
+            {row.instructor && <span>With {row.instructor}</span>}
+            {!row.demo && row.price && <strong>{row.price}</strong>}
+            {!row.demo && !!row.review_count && (
+              <span className="stars"><span aria-hidden="true">★</span> {Number(row.average).toFixed(1)} ({row.review_count} {Number(row.review_count) === 1 ? "review" : "reviews"})</span>
             )}
-          </span>}
-          <Link className="text-link" href={path} aria-label={action + " for " + row.title}>
-            {action}
+          </div>
+          <Link className="text-link learning-entry-link" href={path} aria-label={action + " for " + row.title}>
+            {action} <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
+        {image && (
+          <Link className="course-entry-photo" href={path} tabIndex={-1} aria-hidden="true">
+            <Photo src={image} alt={text(row, "alt")} />
+          </Link>
+        )}
       </div>
     </article>
   );
@@ -301,15 +308,16 @@ export function Filters({
   availability?: string;
   states?: string[];
 }) {
+  const searchLabel = path === "/courses" ? "Search courses" : "Search writings";
   return (
-    <form action={path} className="filters" method="get">
+    <form action={path} className="filters" method="get" role="search" aria-label={searchLabel}>
       <div className="search">
         <Search size={18} aria-hidden="true" />
         <input
           type="search"
           name="q"
-          aria-label="Search by title"
-          placeholder={path === "/courses" ? "Search courses" : "Search writing"}
+          aria-label={searchLabel}
+          placeholder={searchLabel}
           defaultValue={query}
         />
         <button className="button small">Search</button>
@@ -324,7 +332,7 @@ export function Filters({
                 <option key={value}>{value}</option>
               ))}
             </select>
-            <ChevronDown size={15} />
+            <ChevronDown size={15} aria-hidden="true" />
           </span>
         </label>
       )}
@@ -367,63 +375,29 @@ export function CategoryLinks({ path, active, values }: { path: string; active: 
   ) : null;
 }
 
-function NewsletterHeading({ title }: { title: string }) {
-  const words = title.trim().split(/\s+/);
-  if (words.length < 2) return <>{title}</>;
-  const last = words.pop();
-  return (
-    <>
-      {words.join(" ")} <em>{last}</em>
-    </>
-  );
-}
-
-export function Newsletter({ site }: { site: Settings }) {
-  const author = site.author_name || site.site_title || "Madiha Rasheed";
+export function Newsletter({ site, standalone = false, notice }: { site: Settings; standalone?: boolean; notice?: string }) {
+  const Title = standalone ? "h1" : "h2";
   return (
     <section className="newsletter tone-purple" id="newsletter" aria-labelledby="newsletter-title">
-      <div className="shell newsletter-grid">
-        <div className="newsletter-copy">
-          <p className="eyebrow section-kicker">The Writing Room · Newsletter</p>
-          <h2 id="newsletter-title">
-            <NewsletterHeading title={site.newsletter_title} />
-          </h2>
-          <figure className="newsletter-quote">
-            <blockquote>
-              “Thoughtful essays, field notes, and invitations to learn—written slowly for readers building a life of purpose.”
-            </blockquote>
-            <figcaption>
-              <strong>{author}</strong>
-              <span>Writer, Researcher &amp; Facilitator · Karachi</span>
-            </figcaption>
-          </figure>
-          <p className="newsletter-description">{site.newsletter_description}</p>
-          <ul className="newsletter-benefits" aria-label="What subscribers receive">
-            <li>
-              <Check size={16} strokeWidth={2.2} aria-hidden="true" />
-              <span>Long-form essays &amp; personal reflections</span>
-            </li>
-            <li>
-              <Check size={16} strokeWidth={2.2} aria-hidden="true" />
-              <span>Early invitations to workshops &amp; sessions</span>
-            </li>
-            <li>
-              <Check size={16} strokeWidth={2.2} aria-hidden="true" />
-              <span>Curated learning toolkits &amp; research notes</span>
-            </li>
-          </ul>
-        </div>
-
-        <div className="nl-card">
-          <div className="nl-card-head">
-            <span className="nl-card-badge">
-              <Feather size={14} strokeWidth={1.8} aria-hidden="true" />
-              <span>Reader Dispatch</span>
-            </span>
-            <h3>Subscribe to the letter</h3>
-            <p>Receive new writings and session announcements directly in your inbox.</p>
+      <div className="shell">
+        {standalone && <Breadcrumb title="Newsletter" />}
+        <div className="newsletter-grid">
+          <div className="newsletter-copy">
+            <span className="newsletter-mark" aria-hidden="true"><Mail size={23} strokeWidth={1.45} /></span>
+            <Title className="newsletter-title" id="newsletter-title" data-reveal="">{site.newsletter_title}</Title>
+            <p className="newsletter-greeting">Assalamualaikum,</p>
+            <p className="newsletter-description">{site.newsletter_description}</p>
+            <p className="newsletter-signoff">Warmly,<span>Madiha</span></p>
           </div>
-          <NewsletterSubscribeForm />
+
+          <div className="newsletter-subscribe">
+            {notice && <p className="newsletter-notice">{notice}</p>}
+            <NewsletterSubscribeForm />
+            <nav className="newsletter-form-links" aria-label="Newsletter preferences">
+              <Link href="/privacy" prefetch={false}>Privacy policy</Link>
+              <Link href="/newsletter#manage" prefetch={false}>Unsubscribe</Link>
+            </nav>
+          </div>
         </div>
       </div>
     </section>
@@ -472,63 +446,89 @@ export function ContactForm({ type, subject = "" }: { type: string; subject?: st
   );
 }
 
-export function Social({ site }: { site: Settings }) {
+function FooterSocial({ site }: { site: Settings }) {
+  const whats = whatsapp(site.whatsapp, "Assalamualaikum, Madiha. I’d like to talk about working together.");
   const socials = [
     ["LinkedIn", site.linkedin],
     ["Instagram", site.instagram],
     ["Facebook", site.facebook],
     ["YouTube", site.youtube],
     ["More links", site.other_social],
-  ];
-  return (
-    <div className="actions socials">
-      {socials
-        .filter(([, url]) => href(url))
-        .map(([label, url]) => (
-          <a key={label} className="text-link" href={href(url)} target="_blank" rel="noreferrer">
-            {label}
-          </a>
+    ["WhatsApp", whats],
+  ].map(([label, url]) => ({ label, url: href(url) })).filter(({ url }) => url);
+
+  return socials.length ? (
+    <nav className="footer-social" aria-label="Social links">
+      <ul role="list">
+        {socials.map(({ label, url }) => (
+          <li key={label}>
+            <a href={url} target="_blank" rel="noreferrer">
+              {label} <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          </li>
         ))}
-    </div>
-  );
+      </ul>
+    </nav>
+  ) : null;
 }
 
-export function Footer({ site }: { site: Settings }) {
-  const whats = whatsapp(site.whatsapp, "Assalamualaikum Madiha, I would like to connect regarding a collaboration.");
+export function Footer({ site, current }: { site: Settings; current: string }) {
+  const navigation = [
+    {
+      id: "footer-explore",
+      title: "Explore",
+      links: [
+        { label: "Writings", path: "/reflections" },
+        { label: "Sessions", path: "/sessions" },
+        { label: "Courses", path: "/courses" },
+        { label: "Publications", path: "/publications" },
+        { label: "Resources", path: "/resources", visible: site.show_resources === "1" },
+      ],
+    },
+    {
+      id: "footer-about",
+      title: "About & contact",
+      links: [
+        { label: "About", path: "/about" },
+        { label: "Social impact", path: "/social-impact" },
+        { label: "Certificates", path: "/gallery", visible: site.show_gallery === "1" },
+        { label: "Speaking", path: "/speaking", visible: site.show_speaking === "1" },
+        { label: "Newsletter", path: "/newsletter" },
+        { label: "Contact", path: "/contact" },
+      ],
+    },
+  ];
+
   return (
     <footer className="footer tone-purple">
       <div className="shell">
         <div className="footer-grid">
-          <div>
+          <div className="footer-profile">
             <Brand title={site.site_title} />
             <p>Writing, conversations, and learning initiatives. Based in Karachi, Pakistan.</p>
-            {site.email && <a href={"mailto:" + site.email}>{site.email}</a>}
-            <Social site={site} />
+            {site.email && <a className="footer-email" href={"mailto:" + site.email}><Mail size={16} aria-hidden="true" /> {site.email}</a>}
+            <FooterSocial site={site} />
           </div>
-          <nav aria-label="Explore">
-            <strong>Explore</strong>
-            <Link prefetch={false} href="/reflections">Writings</Link>
-            <Link prefetch={false} href="/sessions">Sessions</Link>
-            <Link prefetch={false} href="/courses">Courses</Link>
-            <Link prefetch={false} href="/publications">Publications</Link>
-            {site.show_resources === "1" && <Link prefetch={false} href="/resources">Resources</Link>}
-          </nav>
-          <nav aria-label="About and contact">
-            <strong>About &amp; contact</strong>
-            <Link prefetch={false} href="/about">About</Link>
-            <Link prefetch={false} href="/social-impact">Social impact</Link>
-            {site.show_gallery === "1" && <Link prefetch={false} href="/gallery">Certificates</Link>}
-            {site.show_speaking === "1" && <Link prefetch={false} href="/speaking">Speaking</Link>}
-            <Link prefetch={false} href="/newsletter">Newsletter</Link>
-            <Link prefetch={false} href="/contact">Contact</Link>
-            {whats && <a href={whats} rel="noreferrer" target="_blank">WhatsApp</a>}
-          </nav>
+          {navigation.map(({ id, title, links }) => (
+            <nav className="footer-nav" key={id} aria-labelledby={id}>
+              <p className="footer-nav-title" id={id}>{title}</p>
+              <ul role="list">
+                {links.filter(({ visible }) => visible !== false).map(({ label, path }) => (
+                  <li key={path}>
+                    <Link prefetch={false} href={path} aria-current={current === path ? "page" : undefined}>{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
         <div className="footer-end">
-          <span>© {new Date().getUTCFullYear()} {site.site_title}</span>
-          <Link prefetch={false} href="/privacy">Privacy policy</Link>
-          <Link prefetch={false} href="/admin">Editor sign-in</Link>
-          <a href="#top">Back to top</a>
+          <p>© {new Date().getUTCFullYear()} {site.site_title}</p>
+          <nav aria-label="Site information">
+            <Link prefetch={false} href="/privacy" aria-current={current === "/privacy" ? "page" : undefined}>Privacy policy</Link>
+            <Link prefetch={false} href="/admin">Editor sign-in</Link>
+            <a href="#top">Back to top <ArrowUp size={15} aria-hidden="true" /></a>
+          </nav>
         </div>
       </div>
     </footer>

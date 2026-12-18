@@ -17,7 +17,7 @@ export function LineArt({ motif, className }: { motif: Motif; className?: string
       {motif === "routes" && (
         <g stroke="currentColor">
           {Array.from({ length: 11 }, (_, index) => (
-            <path className="line-art-trace" pathLength="1" key={index} transform={"translate(0 " + ((index - 5) * 13) + ")"} d="M-20 263C64 263 109 268 159 223 213 174 190 119 265 122 343 125 334 221 405 210 462 201 459 99 557 93" />
+            <path key={index} transform={"translate(0 " + ((index - 5) * 13) + ")"} d="M-20 263C64 263 109 268 159 223 213 174 190 119 265 122 343 125 334 221 405 210 462 201 459 99 557 93" />
           ))}
           <circle cx="158" cy="223" r="6" fill="currentColor" stroke="none" />
           <circle cx="264" cy="122" r="6" fill="currentColor" stroke="none" />

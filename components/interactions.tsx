@@ -288,7 +288,7 @@ export function Reviews({
       <div className="section-head">
         <div>
           <h2>Participant reviews</h2>
-          <p>Authentic feedback from verified course participants.</p>
+          <p>Feedback from verified course participants.</p>
         </div>
         {allow && (
           <button
@@ -298,7 +298,7 @@ export function Reviews({
             aria-controls="write-review"
             onClick={() => setShow(!show)}
           >
-            Write a Review
+            Write a review
           </button>
         )}
       </div>
@@ -352,15 +352,15 @@ export function Reviews({
           <h3>No verified reviews yet</h3>
           <p>
             {allow
-              ? "Completed this course? Use your personal review invitation to share verified feedback."
-              : "Verified reviews will appear once a cohort concludes and participants share feedback."}
+              ? "Completed this course? Use your review invitation to share your experience."
+              : "Reviews will appear here after a group finishes the course and shares feedback."}
           </p>
         </div>
       )}
       {allow && (
         <div id="write-review" className="panel" hidden={!show}>
           <h3>Share your experience</h3>
-          <p>Use your enrollment email and review invitation.</p>
+          <p>Use the email address you enrolled with and your review invitation.</p>
           <AsyncForm endpoint="/api/review" label="Submit review">
             <input name="course" type="hidden" value={text(course, "slug")} />
             {invite ? (
