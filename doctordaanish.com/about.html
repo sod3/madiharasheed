@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Mirrored from https://doctordaanish.com/about by HTTrack Website Copier/3.x [XR&CO], Sun, 20 Dec 2026 08:59:45 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>About | Madiha Rasheed</title>
+<meta name="description" content="The story of Madiha Rasheed: A Writer, an Educator &amp; an Entrepreneur. Read my journey, travel with my soul, and discover yours.">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>  :root {
+    --burgundy: #4A235A;
+    --burgundy-dark: #2E1437;
+    --off-white: #FAF8F3;
+    --off-white-alt: #F2EBDD;
+    --near-black: #292929;
+    --gold: #C2A46D;
+    --gold-bright: #E4C787;
+    --taupe: #D8D0C5;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  /* ---- Nav ---- */
+  nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(20px, 5vw, 80px);
+    background: var(--off-white);
+    border-bottom: 1px solid var(--taupe);
+  }
+  .logo {
+    font-family: 'Newsreader', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--near-black);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 36px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    color: var(--near-black);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links .cta-link {
+    color: var(--off-white);
+    font-weight: 600;
+    background: var(--burgundy);
+    border: 1px solid var(--burgundy);
+    border-radius: 999px;
+    padding: 9px 18px;
+    opacity: 1;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .nav-links .cta-link:hover {
+    background: var(--burgundy-dark);
+    color: var(--off-white);
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+
+  /* ---- Nav dropdowns ---- */
+  .nav-item {
+    position: relative;
+  }
+  .nav-item > .nav-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--near-black);
+    opacity: 0.85;
+    cursor: pointer;
+    padding: 0;
+  }
+  .nav-item:hover > .nav-trigger,
+  .nav-item.open > .nav-trigger { opacity: 1; }
+  .nav-trigger .chevron {
+    width: 9px;
+    height: 9px;
+    transition: transform 0.2s ease;
+  }
+  .nav-item.open .chevron,
+  .nav-item:hover .chevron {
+    transform: rotate(180deg);
+  }
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background: var(--off-white);
+    border: 1px solid var(--taupe);
+    border-radius: 12px;
+    min-width: 240px;
+    padding: 8px;
+    box-shadow: 0 16px 32px rgba(41, 41, 41, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    z-index: 60;
+  }
+  .nav-item:hover .dropdown,
+  .nav-item.open .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  .dropdown a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 1;
+    transition: background 0.15s ease;
+  }
+  .dropdown a:hover { background: var(--taupe); opacity: 1; }
+  .dropdown a .item-sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.65;
+    margin-top: 2px;
+  }
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--near-black);
+    margin: 5px 0;
+    transition: 0.25s ease;
+  }
+
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--off-white); color: var(--near-black); font-family: 'Plus Jakarta Sans', sans-serif; }
+a { color: var(--burgundy); text-underline-offset: 4px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 5px; }
+.nav-links a[aria-current="page"] { color: var(--burgundy); opacity: 1; text-decoration: underline; }
+.about-hero { background: var(--off-white-alt); padding: clamp(40px,6vw,88px) clamp(24px,6vw,80px) 0; }
+.about-hero-inner { max-width: 1180px; margin: auto; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: clamp(32px,6vw,88px); }
+h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-weight: 500; line-height: 1.06; letter-spacing: -.035em; margin: 0 0 24px; }
+.hero-summary { font-size: clamp(16px,1.4vw,18px); line-height: 1.85; opacity: .8; max-width: 58ch; }
+.photo-placeholder { background: #e8e8e8; color: #626262; border-radius: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center; }
+.photo-placeholder small { font-size: 12px; }
+.hero-photo { aspect-ratio: 4 / 5; width: 100%; max-width: 360px; justify-self: end; }
+.about-wave { display: block; width: 100%; height: clamp(48px,7vw,100px); background: var(--off-white-alt); }
+.timeline { max-width: 1100px; margin: auto; padding: clamp(40px,6vw,80px) clamp(24px,6vw,64px); }
+.timeline-list { list-style: none; padding: 0; margin: 0; }
+.timeline-entry { position: relative; border-left: 1px solid var(--taupe); padding: 0 0 clamp(56px,7vw,96px) clamp(24px,4vw,52px); }
+.timeline-entry::before { content: ''; position: absolute; width: 11px; height: 11px; background: var(--gold); border-radius: 50%; left: -6px; top: 8px; box-shadow: 0 0 0 6px var(--off-white); }
+.timeline-entry h2 { font-family: 'Plus Jakarta Sans',sans-serif; font-size: 19px; font-weight: 700; color: var(--gold); margin: 0 0 24px; }
+.entry-content { display: flex; align-items: flex-start; gap: clamp(24px,4vw,48px); }
+.entry-content p { flex: 1; margin: 0; font-size: 16px; line-height: 1.9; color: rgb(41 41 41 / .85); }
+.timeline-photo { width: 400px; max-width: 45%; aspect-ratio: 4 / 3; flex-shrink: 0; }
+.closing { margin: 0 auto; max-width: 760px; padding: 16px 0 40px; font-size: 18px; line-height: 1.9; }
+.closing p { margin: 0 0 24px; }
+.closing .signature { font-family: "Caveat", cursive; font-size: clamp(44px, 5vw, 60px); font-weight: 500; line-height: 1.2; color: var(--burgundy); margin-top: 32px; }
+@media (max-width:920px) {
+  nav { flex-wrap: wrap; gap: 16px; }
+  .nav-toggle { display: block; }
+  .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 20px; }
+  .nav-links.mobile-open { display: flex; }
+  .dropdown { position: static; transform: none; display: none; opacity: 1; visibility: visible; margin-top: 12px; min-width: 0; }
+  .nav-item.open .dropdown { display: block; transform: none; }
+  .nav-links .cta-link { display: inline-block; }
+  .entry-content { flex-direction: column; }
+  .timeline-photo { max-width: 100%; }
+}
+@media (max-width:720px) {
+  .about-hero-inner { grid-template-columns: 1fr; }
+  .hero-photo { grid-row: 1; justify-self: center; max-width: 260px; }
+  .timeline { padding-left: 28px; padding-right: 24px; }
+  .closing { font-size: 16px; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--near-black);
+    color: var(--off-white);
+    padding: clamp(56px, 8vh, 80px) clamp(24px, 6vw, 80px);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(48px, 8vw, 80px);
+    margin-bottom: clamp(48px, 6vh, 64px);
+  }
+  .footer-left { display: flex; flex-direction: column; gap: 32px; }
+  .footer-logo {
+    font-family: 'Newsreader', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--off-white);
+    margin: 0;
+  }
+  .footer-copyright { font-size: 13px; color: var(--off-white); opacity: 0.65; line-height: 1.5; }
+  .footer-socials { display: flex; gap: 20px; }
+  .social-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(250, 248, 243, 0.3);
+    color: var(--off-white); text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .social-icon:hover { background: rgba(250, 248, 243, 0.1); border-color: var(--gold); color: var(--gold); }
+  .social-icon svg { width: 20px; height: 20px; fill: currentColor; }
+  .social-icon svg[fill="none"] { fill: none; }
+  .footer-right { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 5vw, 56px); }
+  .footer-section h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--gold); margin: 0 0 16px; opacity: 0.9;
+  }
+  .footer-section ul { list-style: none; margin: 0; padding: 0; }
+  .footer-section li { margin-bottom: 12px; }
+  .footer-section a {
+    color: var(--off-white); text-decoration: none; font-size: 14px;
+    line-height: 1.6; opacity: 0.8; transition: opacity 0.2s ease, color 0.2s ease;
+  }
+  .footer-section a:hover { opacity: 1; color: var(--gold); }
+  @media (max-width: 920px) {
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-right { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    footer { padding: clamp(40px, 6vh, 56px) clamp(24px, 6vw, 80px); }
+    .footer-inner { gap: 32px; margin-bottom: 32px; }
+    .footer-right { grid-template-columns: 1fr; }
+  }
+
+/* Same gentle rise and easing as the homepage; visible without JavaScript. */
+.scroll-reveal { transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); transition-delay: var(--reveal-delay, 0ms); }
+.scroll-reveal.reveal-pending { opacity: 0; transform: translateY(26px); }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal, .scroll-reveal.reveal-pending { opacity: 1; transform: none; transition: none; }
+}
+
+.hero-photo { object-fit:cover; object-position:50% 65%; border-radius:18px; }
+.story-gallery { position:relative; border:0; padding:0; background:var(--off-white-alt); border-radius:16px; text-align:left; color:white; isolation:isolate; }
+.story-stack { cursor:pointer; box-shadow:6px 7px 0 var(--taupe),12px 14px 0 var(--off-white-alt); margin-bottom:14px; }
+.story-slide { display:block; position:absolute; inset:0; overflow:hidden; border-radius:16px; }
+.story-slide[hidden] { display:none; }
+.story-slide img { display:block; width:100%; height:100%; object-fit:cover; }
+.story-caption { position:absolute; bottom:0; left:0; right:0; padding:40px 45px 15px 16px; background:linear-gradient(transparent,rgba(0,0,0,.78)); font:500 12px/1.5 'Plus Jakarta Sans',sans-serif; }
+.story-counter { position:absolute; top:12px; right:12px; background:rgba(0,0,0,.6); border-radius:20px; padding:5px 9px; font-size:11px; }
+.story-next { position:absolute; right:15px; bottom:13px; width:16px; height:16px; line-height:0; }
+.story-next svg { display:block; width:100%; height:100%; }
+</style><link rel="stylesheet" href="assets/css/spacing574b.css?v=mobile-rhythm-4">
+<link rel="stylesheet" href="assets/css/componentscde4.css?v=hero-panels-2">
+<link rel="icon" type="image/png" href="assets/branding/favicon.png">
+</head><body class="site-spacing page-about">
+<nav>
+  <a href="index.html#home" class="logo">Madiha Rasheed</a>
+  <ul class="nav-links">
+    <li><a href="index.html#home">Home</a></li>
+    <li><a href="about/index.html" aria-current="page">About</a></li>
+    <li><a href="philosophy/index.html">My Philosophy</a></li>
+    <li class="nav-item">
+      <button class="nav-trigger" aria-expanded="false">Content
+        <svg class="chevron" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown">
+        <a href="articles/index.html">Articles</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <button class="nav-trigger" aria-expanded="false">
+        Work With Me
+        <svg class="chevron" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown">
+        <a href="speaker/index.html">Public Speaking<span class="item-sub">Book me for an event</span></a>
+      </div>
+    </li>
+    <li><a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription" class="cta-link">Subscribe to Newsletter</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav><main><section class="about-hero"><div class="about-hero-inner"><div><h1>Hi, I’m Madiha Rasheed</h1><p class="hero-summary">A Writer, an Educator &amp; an Entrepreneur. Read my journey, travel with my soul, and discover yours. I&#x27;m a storyteller who aspires to nurture souls through heartfelt words and meaningful stories. And, I believe in embracing our imperfection to be the best version of ourselves.</p></div><img class="hero-photo" src="assets/generated/writing.jpg" alt="Madiha Rasheed" loading="eager" decoding="async" style="object-position:50% 50%"></div></section>
+<svg class="about-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C360 110 720 0 1080 45 S1320 95 1440 60 V100 H0Z" fill="#FAF8F3"/></svg>
+<section class="timeline" aria-label="My story from 2007 to 2026"><ol class="timeline-list"><li class="timeline-entry"><h2>2007 to 2011 · Journey to Being a Student</h2><div class="entry-content"><p>I am Madiha Rasheed, born in June 2007 in a small town called Umer Mangle Goth, Karachi. My mother was an educator, and my father was a businessman. In my family, girls were not traditionally encouraged to pursue education. However, through my mother&#x27;s sincere efforts and determination, I began my schooling at a private school in 2009. In 2011, my father lost his business. Consequently, my mother enrolled me at The Citizens Foundation (TCF) School. I continued my education there, paying a monthly school fee of just Rs. 25.</p><div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="assets/generated/education.jpg" alt="Childhood" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">Childhood</span></span></div></div></li>
+<li class="timeline-entry"><h2>2015 · My Journey Started at 9</h2><div class="entry-content"><p>It all started in 2015, when I was 9 years old. My mother sent me to her cousin, my khala, who was a beautician, to learn mehndi (henna). I learned and earned 100 rupees for providing services. I didn&#x27;t know the word &quot;entrepreneur&quot; at that time. But without knowing it, I had already become one. For the next 7 years, I worked as a henna artist.</p><div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="assets/generated/entrepreneurship.jpg" alt="Early Entrepreneurial Journey" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Early Journey</span></span></div></div></li>
+<li class="timeline-entry"><h2>Childhood · Journey of Being a Writer</h2><div class="entry-content"><p>The journey started in childhood. I started reading and writing in first grade. From reading Naunehaal and Bachon Ka Islam magazine, to reading many stories, I started trying to write stories from my own imagination. I wrote stories, my mother read and said, &quot;Madiha, write a book that can stay forever, with profound knowledge and wisdom.&quot; The line of my Mother stays with me for the long run.</p><div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="assets/generated/writing.jpg" alt="Writing Journey" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Writing Journey</span></span></div></div></li>
+<li class="timeline-entry"><h2>2022 · TCF School to TCF College</h2><div class="entry-content"><p>In 2022, I graduated from TCF School and secured admission to TCF College through a merit-based scholarship, competing among 4,000+ students.</p><div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="assets/generated/education.jpg" alt="Graduation" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">TCF Merit Scholarship</span></span></div></div></li>
+<li class="timeline-entry"><h2>2023 · Finding My Passion</h2><div class="entry-content"><p>In 2023, when I turned 16, I applied for the International Entrepreneurship Program in Singapore. And I got an opportunity to attend the first class of Banson Mah, CEO of Apex Company. He taught me the real definition of &quot;entrepreneurship&quot; with real-life examples. I realized I truly want to become an &quot;entrepreneur&quot;. To pursue this passion, in 2023, I applied for the Enterprise Challenge Pakistan and got selected for the National Level Mentorship Program of Entrepreneurship. After this program, I started meeting entrepreneurs. I started understanding &quot;process&quot; and &quot;system.&quot; Because an entrepreneur builds a system, not just a business.</p><button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="assets/generated/entrepreneurship.jpg" alt="Entrepreneurship Journey" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Entrepreneurship Journey</span></span><span class="story-slide" hidden><img class="" src="assets/generated/personal-growth.jpg" alt="Learning and Growth" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Learning and Growth</span></span><span class="story-slide" hidden><img class="" src="assets/generated/writing.jpg" alt="Mentorship Program" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Mentorship Program</span></span><span class="story-slide" hidden><img class="" src="assets/generated/faith.jpg" alt="Building Systems" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">Building Systems</span></span><span class="story-counter" aria-live="polite">1 / 4</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button></div></li>
+<li class="timeline-entry"><h2>2024 · Building, Learning &amp; Writing</h2><div class="entry-content"><p>In 2024, after completing my college education, Alhamdulillah, I secured admission to GU-Tech, where I completed my two-year Associate Degree in Business Administration. In 2024, I also started my own businesses and worked with other startups, so far more than 10. I spent more than three years in entrepreneurship. Along with that, I kept selecting courses in entrepreneurship and design thinking that shaped my thinking, built understanding, and concepts about real-world problem solving. And in 2024, I started writing a book, &quot;Dua, Gumaan aur Umeed&quot;, I believe the world is built around it. While writing this book I discovered myself, learning the Art to Living during this journey, and writing these experiences for you with short stories from my life.</p><button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="assets/generated/education.jpg" alt="GU-Tech and Startups" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">GU-Tech &amp; Startups</span></span><span class="story-slide" hidden><img class="" src="assets/generated/personal-growth.jpg" alt="Writing Dua, Gumaan aur Umeed" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Writing &amp; Entrepreneurship</span></span><span class="story-slide" hidden><img class="" src="assets/generated/entrepreneurship.jpg" alt="Problem Solving" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Design Thinking</span></span><span class="story-slide" hidden><img class="" src="assets/generated/faith.jpg" alt="Art to Living" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Art to Living</span></span><span class="story-counter" aria-live="polite">1 / 4</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button></div></li>
+<li class="timeline-entry"><h2>Present · BBA Honors &amp; Gratitude to TCF</h2><div class="entry-content"><p>Currently, I am pursuing a BBA Honors degree at Iqra University, Main Campus, on a scholarship provided by TCF. Throughout this journey, The Citizens Foundation (TCF) has played a significant role in my life. From supporting my educational expenses to providing attention, recognition, and opportunities for intellectual, spiritual, and personal growth, TCF has contributed immensely to who I am today. I am deeply grateful to The Citizens Foundation for supporting me and thousands of other students, not merely in acquiring an education, but also in pursuing our dreams and becoming true change-makers.</p><button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="assets/generated/education.jpg" alt="Iqra University and TCF" loading="lazy" decoding="async" style="object-fit:contain;background:#000"><span class="story-caption">Iqra University &amp; TCF</span></span><span class="story-slide" hidden><img class="" src="assets/generated/faith.jpg" alt="Gratitude" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Change-makers</span></span><span class="story-slide" hidden><img class="" src="assets/generated/personal-growth.jpg" alt="Personal Growth" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="story-caption">Personal Growth</span></span><span class="story-counter" aria-live="polite">1 / 3</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button></div></li>
+<li class="timeline-entry"><h2>Two Things I Learned as a Student</h2><div class="entry-content"><p><strong>1. Education Is an Obligation</strong>, I would like to recall a Hadith attributed to Prophet Muhammad <bdi lang="ar" dir="rtl">صلى الله عليه وسلم</bdi>: &quot;Seeking knowledge is an obligation upon every Muslim.&quot; Regardless of whether we are men or women, seeking knowledge is essential. Education enables us to become aware, understand the world around us, make informed decisions, and strive towards a better life.<br><br><strong>2. A Woman Is a Nation Builder</strong>, My mother took a stand, persevered through difficulties, and made sacrifices to provide us with both Taleem (education) and Tarbiyat (nurturing and moral upbringing). Her efforts were not limited to educating me and my siblings. Through her commitment to our education and upbringing, she contributed to shaping the next generation. To me, this is what it means to be a nation builder: a woman who invests in the education, character, and future of generations. For girls I have created a community of being stronger to build Next generations. (Only Females)</p><button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="assets/generated/education.jpg" alt="Education and Community" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Education &amp; Community</span></span><span class="story-slide" hidden><img class="" src="assets/generated/faith.jpg" alt="Nation Builder" loading="lazy" decoding="async" style="object-fit:contain;background:#101010;padding-bottom:38px"><span class="story-caption">Women's Community</span></span><span class="story-counter" aria-live="polite">1 / 2</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button></div></li>
+<li class="timeline-entry" id="year-2026"><h2>2026 · Weekly Reflections &amp; Personal Growth</h2><div class="entry-content"><p>In 2026, I also started writing reflections, a weekly letter to take a pause, reflect, and help you become the best version of yourself. Subscribe to the newsletter at <a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription">miss.madiharasheed@gmail.com</a> for weekly reflections. Entrepreneurship is my expertise. It&#x27;s my hub. And I would love to teach you this &quot;art of being an entrepreneur&quot;.<br><br><strong>Course on &ldquo;Personal Growth&rdquo;</strong>, The lasting change begins when an individual focus on their inner selves by strengthening their belief system and making decisions that align with their values. These values shape a positive and growth-oriented mindset, which is reflected in their behavior. Positive behavior enables individuals to contribute meaningfully to society, ultimately creating a lasting impact. I design this course for those who aspire to inspire the world, are ready to discover their potential, explore their inner selves, and strive to become the best versions of themselves.</p><button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img src="assets/generated/personal-growth.jpg" alt="Personal Growth Course" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Personal Growth</span></span><span class="story-slide" hidden><img class="" src="assets/generated/newsletter-banner.jpg" alt="Weekly Reflections" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">Weekly Reflections</span></span><span class="story-slide" hidden><img class="" src="assets/generated/entrepreneurship.jpg" alt="Entrepreneurship" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Entrepreneurship</span></span><span class="story-counter" aria-live="polite">1 / 3</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button></div></li></ol><div class="closing prose"><p>I need your prayers to complete the book <em>Dua, Gumaan aur Umeed</em>. And I pray it becomes a Khair for billions of people. Ameeeen.</p><p>&ldquo;You want change, and change begins with the transformation of yourself.&rdquo;</p><p class="signature">Madiha Rasheed</p></div></section></main><footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-logo">Madiha Rasheed</div>
+      <div class="footer-copyright">© 2026. All rights reserved.</div>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/madiha-rasheed-39660b290/" target="_blank" rel="noopener" class="social-icon" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zm7 0h3.83v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.32h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96v5.7h-4v-12z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-section">
+        <h3>More</h3>
+        <ul>
+          <li><a href="about/index.html">About</a></li>
+          <li><a href="mailto:miss.madiharasheed@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Free Content</h3>
+        <ul>
+          <li><a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription">Newsletter</a></li>
+          <li><a href="articles/index.html">Articles</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer><script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const toggle = document.querySelector('.nav-toggle');
+const menu = document.querySelector('.nav-links');
+toggle.setAttribute('aria-expanded','false');
+toggle.addEventListener('click', () => { const open = menu.classList.toggle('mobile-open'); toggle.setAttribute('aria-expanded',String(open)); });
+function closeDropdowns() { document.querySelectorAll('.nav-item').forEach(item => { item.classList.remove('open'); item.querySelector('button').setAttribute('aria-expanded','false'); }); }
+document.querySelectorAll('.nav-trigger').forEach(button => button.addEventListener('click', event => { event.stopPropagation(); const item = button.closest('.nav-item'); const wasOpen = item.classList.contains('open'); closeDropdowns(); if (!wasOpen) { item.classList.add('open'); button.setAttribute('aria-expanded','true'); } }));
+document.addEventListener('click',closeDropdowns);
+document.addEventListener('keydown',event => { if(event.key==='Escape') { closeDropdowns(); menu.classList.remove('mobile-open'); toggle.setAttribute('aria-expanded','false'); } });
+
+// Reveal once on entry, leaving completed chapters visible when scrolling back.
+(function () {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('reveal-pending');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+  const groups = [
+    [...document.querySelectorAll('.about-hero h1, .hero-summary, .hero-photo')],
+    ...[...document.querySelectorAll('.timeline-entry')].map(entry => [...entry.querySelectorAll('h2, .entry-content p, .timeline-photo')]),
+    [...document.querySelectorAll('.closing p')]
+  ];
+  const targets = groups.flat();
+  groups.forEach(group => group.forEach((element, index) => {
+    element.style.setProperty('--reveal-delay', `${index * 120}ms`);
+    element.classList.add('scroll-reveal', 'reveal-pending');
+    observer.observe(element);
+  }));
+  motion.addEventListener('change', event => {
+    if (event.matches) {
+      observer.disconnect();
+      targets.forEach(element => element.classList.remove('reveal-pending'));
+    }
+  });
+})();
+</script>
+<script>
+  // Direct file previews need explicit files rather than domain-root routes.
+  if (window.location.protocol === 'file:') {
+    const siteRoot = new URL('./', window.location.href);
+    document.querySelectorAll('a[href^="/"]').forEach(link => {
+      const path = link.getAttribute('href');
+      if (path === 'about/index.html') {
+        link.href = new URL('about/index.html', siteRoot).href;
+      } else if (path.startsWith('speaker/index.html')) {
+        link.href = new URL('speaker/index.html' + path.slice('/speaker/'.length), siteRoot).href;
+      } else if (path.startsWith('index.html')) {
+        link.href = new URL(path.slice(1), siteRoot).href;
+      }
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.story-stack').forEach(gallery=>{
+ const slides=[...gallery.querySelectorAll('.story-slide')]; let current=0;
+ function advance(step){slides[current].hidden=true;current=(current+step+slides.length)%slides.length;slides[current].hidden=false;gallery.querySelector('.story-counter').textContent=`${current+1} / ${slides.length}`;gallery.setAttribute('aria-label',`Next photo: ${slides[current].querySelector('img').alt}`);}
+ gallery.addEventListener('click',()=>advance(1));
+ gallery.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();advance(event.key==='ArrowLeft'?-1:1);}});
+});
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"33a21088b60c40adab962601084dde46","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+<!-- Mirrored from https://doctordaanish.com/about by HTTrack Website Copier/3.x [XR&CO], Sun, 20 Dec 2026 08:59:45 GMT -->
+</html>

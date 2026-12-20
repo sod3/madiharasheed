@@ -1,0 +1,39 @@
+/* Toolkit-inspired offer selector. Scoped to the homepage offers only. */
+.offers-carousel { width:100%; max-width:1100px; margin:auto; }
+.offers-scene { position:relative; height:380px; overflow:hidden; perspective:1100px; touch-action:pan-y; isolation:isolate; }
+.offers-tiles { position:absolute; inset:0; transform-style:preserve-3d; }
+.offer-tile { position:absolute; top:24px; left:50%; width:340px; margin-left:-170px; padding:0; border:0; background:none; color:var(--near-black); cursor:pointer; font:inherit; transition:transform .6s cubic-bezier(.22,.7,.2,1),opacity .6s; }
+.offer-tile img { display:block; width:100%; height:230px; object-fit:cover; border-radius:20px; filter:drop-shadow(0 12px 18px #35101518); pointer-events:none; }
+.offer-tile h3 { font:500 28px/1.2 'Newsreader',serif; margin:24px 0 0; text-wrap:balance; }
+.offer-tile:not(.selected) h3 { opacity:.55; }
+.offers-arrow { position:absolute; top:132px; z-index:20; width:48px; height:48px; border:1px solid var(--taupe); border-radius:50%; background:var(--off-white); color:var(--burgundy); font-size:24px; cursor:pointer; }
+.offers-prev { left:24px; } .offers-next { right:24px; }
+.offers-arrow:hover { background:var(--burgundy); color:white; }
+.offers-scene:focus-visible,.offer-tile:focus-visible,.offers-arrow:focus-visible { outline:2px solid var(--burgundy); outline-offset:4px; }
+.offers-detail { max-width:580px; margin:auto; padding:0 24px; text-align:center; }
+.offers-description { min-height:78px; margin:0 0 24px; font-size:16px; line-height:1.6; color:var(--near-black); }
+.offers-cta { white-space:normal; min-height:48px; }
+.offers-position { margin:16px 0 0; font-size:12px; color:var(--burgundy); opacity:.65; }
+.offers-detail.changing { animation:offer-detail-in .35s ease both; }
+@keyframes offer-detail-in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:767px) {
+ .offers-scene { height:310px; }
+ .offer-tile { width:240px; margin-left:-120px; top:16px; }
+ .offer-tile img { height:180px; }
+ .offer-tile h3 { font-size:25px; margin-top:16px; }
+ .offers-arrow { top:96px; width:44px; height:44px; }
+ .offers-prev { left:8px; } .offers-next { right:8px; }
+ .offers-description { min-height:104px; font-size:15px; }
+}
+@media(prefers-reduced-motion:reduce) { .offer-tile { transition:none; } .offers-detail.changing { animation:none; } }
+
+/* Keep the UKMLA portrait focused on the studying subject within the shared tile size. */
+.offer-tile img[src$="ukmla-studying.jpg"] { object-position:50% 53%; }
+
+/* The masterclass image and title link directly to its signup page. */
+a.offer-tile { color:inherit; text-decoration:none; }
+
+/* Centre link tiles just like button tiles; mark upcoming classes clearly. */
+.offer-tile, .offer-tile h3 { text-align:center; }
+.offers-status { display:inline-block; margin:0 auto 16px; padding:6px 12px; border:2px solid #7B3F8F; border-radius:4px; color:#7B3F8F; background:#fff5f3; font:700 12px/1.3 'Plus Jakarta Sans',sans-serif; text-transform:uppercase; letter-spacing:.12em; transform:rotate(-4deg); }
+.offers-status[hidden] { display:none; }

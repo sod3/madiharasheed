@@ -1,0 +1,11 @@
+.home-speaking-quote { margin:24px 0; }
+.home-speaking-quote blockquote { margin:0 0 16px; font:italic 22px/1.5 'Newsreader',serif; color:var(--near-black); }
+.home-speaking-quote figcaption { font-size:13px; line-height:1.6; }
+.home-speaking-quote figcaption strong, .home-speaking-quote figcaption span { display:block; }
+.home-speaking-quote figcaption strong { color:var(--burgundy); }
+@media(max-width:767px) {
+ .page-home .speaking-inner .home-speaking-quote { order:2; margin:0 0 8px; }
+ .home-speaking-quote blockquote { font-size:18px; }
+ .page-home .speaking-content > p { order:3; }
+ .page-home .speaking-content > .btn { order:4; }
+}

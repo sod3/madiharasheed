@@ -1,0 +1,15 @@
+.testimonials-grid { align-items:start; }
+.quote-card [hidden] { display:none!important; }
+.organiser-quote-preview { margin:0 0 16px; }
+.organiser-quote-toggle { display:block; min-height:44px; margin:8px 0 16px; padding:8px 0; border:0; background:none; color:var(--burgundy,#4A235A); font:600 14px/1.5 'Plus Jakarta Sans',sans-serif; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+.organiser-quote-toggle:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+/* Keep collapsed and expanded testimonials in the site's body typography. */
+.quote-card .organiser-quote-preview,
+.quote-card blockquote,
+.quote-card blockquote p {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.8;
+}

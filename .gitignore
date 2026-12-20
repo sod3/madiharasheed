@@ -1,0 +1,12 @@
+# HTTrack cache and logs
+hts-cache/
+hts-log.txt
+backblue.gif
+fade.gif
+
+# Recursive HTTrack duplicate mirror folders
+doctordaanish.com/about/about/
+doctordaanish.com/about/speaker/
+
+# Local tooling
+.qodo/

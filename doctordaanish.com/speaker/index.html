@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="en">
+<!-- Mirrored from https://doctordaanish.com/speaker/ by HTTrack Website Copier/3.x [XR&CO], Sun, 20 Dec 2026 08:58:52 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Public Speaking | Madiha Rasheed</title><meta name="description" content="Book Madiha Rasheed for keynotes, workshops and panels on mental health, personal branding, medicine and personal development."><link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>  :root {
+    --burgundy: #4A235A;
+    --burgundy-dark: #2E1437;
+    --off-white: #FAF8F3;
+    --off-white-alt: #F2EBDD;
+    --near-black: #292929;
+    --gold: #C2A46D;
+    --gold-bright: #E4C787;
+    --taupe: #D8D0C5;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  /* ---- Nav ---- */
+  nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(20px, 5vw, 80px);
+    background: var(--off-white);
+    border-bottom: 1px solid var(--taupe);
+  }
+  .logo {
+    font-family: 'Newsreader', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--near-black);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 36px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    color: var(--near-black);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links .cta-link {
+    color: var(--off-white);
+    font-weight: 600;
+    background: var(--burgundy);
+    border: 1px solid var(--burgundy);
+    border-radius: 999px;
+    padding: 9px 18px;
+    opacity: 1;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .nav-links .cta-link:hover {
+    background: var(--burgundy-dark);
+    color: var(--off-white);
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+
+  /* ---- Nav dropdowns ---- */
+  .nav-item {
+    position: relative;
+  }
+  .nav-item > .nav-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--near-black);
+    opacity: 0.85;
+    cursor: pointer;
+    padding: 0;
+  }
+  .nav-item:hover > .nav-trigger,
+  .nav-item.open > .nav-trigger { opacity: 1; }
+  .nav-trigger .chevron {
+    width: 9px;
+    height: 9px;
+    transition: transform 0.2s ease;
+  }
+  .nav-item.open .chevron,
+  .nav-item:hover .chevron {
+    transform: rotate(180deg);
+  }
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background: var(--off-white);
+    border: 1px solid var(--taupe);
+    border-radius: 12px;
+    min-width: 240px;
+    padding: 8px;
+    box-shadow: 0 16px 32px rgba(41, 41, 41, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    z-index: 60;
+  }
+  .nav-item:hover .dropdown,
+  .nav-item.open .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  .dropdown a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 1;
+    transition: background 0.15s ease;
+  }
+  .dropdown a:hover { background: var(--taupe); opacity: 1; }
+  .dropdown a .item-sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.65;
+    margin-top: 2px;
+  }
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--near-black);
+    margin: 5px 0;
+    transition: 0.25s ease;
+  }
+
+
+* { box-sizing: border-box; } body { margin:0; background:var(--off-white); color:var(--near-black); font-family:'Plus Jakarta Sans',sans-serif; } html { scroll-behavior:smooth; scroll-padding-top:100px; }
+a { color:var(--burgundy); text-underline-offset:4px; } button { font:inherit; } a:focus-visible,button:focus-visible { outline:3px solid var(--gold); outline-offset:5px; }
+h1,h2 { font-family:'Newsreader',serif; font-weight:500; letter-spacing:-.025em; } h1 { font-size:clamp(44px,6.1vw,88px); line-height:1.06; margin:12px 0 24px; } h2 { font-size:clamp(32px,3.6vw,50px); line-height:1.15; margin:0 0 16px; } h3 { font-size:18px; line-height:1.45; margin:0 0 14px; } p,li { font-size:15px; line-height:1.8; } p { margin:0 0 16px; } .container { max-width:1240px; margin:auto; } .section { padding:clamp(48px,7vw,96px) clamp(24px,5vw,80px); } .cream { background:var(--off-white-alt); } .section-header { max-width:760px; margin-bottom:36px; } .eyebrow { text-transform:uppercase; font-size:12px; letter-spacing:.14em; font-weight:700; color:var(--burgundy); }
+.speaking-hero { padding-bottom:32px; } .hero-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(32px,5vw,72px); align-items:center; } .hero-copy { font-size:clamp(16px,1.3vw,18px); opacity:.8; } .placeholder { background:#e8e8e8; aspect-ratio:8/5; width:100%; display:flex; flex-direction:column; gap:8px; justify-content:center; align-items:center; color:#626262; text-align:center; border-radius:14px; padding:20px; } .placeholder small { font-size:12px; } .hero-grid>.placeholder { aspect-ratio:16/9; } .wave { width:100%; height:clamp(45px,6vw,90px); display:block; background:var(--off-white-alt); }
+.btn { display:inline-flex; justify-content:center; border-radius:999px; padding:16px 26px; background:var(--burgundy); color:var(--off-white); text-decoration:none; font-weight:600; font-size:15px; transition:background .2s,transform .2s; } .btn:hover { background:var(--burgundy-dark); transform:translateY(-2px); }
+.themes-grid,.testimonials-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; } .theme-card { background:var(--off-white-alt); padding:28px 24px; border-radius:18px; } .theme-card h3 { color:var(--gold); } .theme-card ul { padding-left:18px; margin:0; } .theme-card li { margin-bottom:8px; } .quote-card { margin:0; padding:26px; border:1px solid var(--taupe); background:var(--off-white); border-radius:18px; box-shadow:0 6px 18px #29292906; } .draft-label { font-size:11px; line-height:1.5; color:var(--burgundy); display:block; margin-bottom:18px; } blockquote { font-family:'Newsreader',serif; font-size:22px; line-height:1.5; margin:0 0 24px; } figcaption { font-size:13px; line-height:1.6; } figcaption span { display:block; opacity:.75; }
+.filters { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px; } .filter { border:1px solid var(--taupe); padding:11px 17px; border-radius:999px; background:transparent; color:var(--near-black); cursor:pointer; font-size:13px; transition:background .2s; } .filter:hover { background:var(--off-white-alt); } .filter[aria-pressed="true"] { background:var(--gold); border-color:var(--gold); } .event-count { font-size:13px; opacity:.7; } .events-grid,.features-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; } .event-card { border:1px solid var(--taupe); border-radius:18px; overflow:hidden; background:var(--off-white); transition:box-shadow .2s; animation:card-enter .45s ease both; } .event-card[hidden] { display:none; } .event-card:hover { box-shadow:0 10px 28px #29292912; } .event-card .placeholder { border-radius:0; } .event-body { padding:24px; } .date-badge { display:inline-block; background:var(--gold); font-size:11px; line-height:1.5; padding:5px 9px; border-radius:6px; margin-bottom:16px; } .event-topic { font-weight:600; color:var(--burgundy); } .event-body p:last-child { opacity:.8; margin:0; } .feature-card { padding:28px; background:var(--off-white); border-radius:16px; } .feature-number { display:block; font-family:'Newsreader',serif; color:var(--gold); font-size:32px; margin-bottom:16px; } .feature-card p { opacity:.8; margin:0; } .booking-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; } .booking-details { border:1px solid var(--taupe); padding:30px; border-radius:18px; } .booking-details ul { padding-left:20px; margin-bottom:0; } .reveal { transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1); } .reveal.pending { opacity:0; transform:translateY(26px); } @keyframes card-enter { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+@media(max-width:1100px) { .themes-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .testimonials-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:920px) { .events-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } nav { flex-wrap:wrap; gap:16px; } .nav-toggle { display:block; } .nav-links { display:none; width:100%; flex-direction:column; align-items:stretch; gap:20px; } .nav-links.mobile-open { display:flex; } .dropdown { position:static; transform:none; display:none; opacity:1; visibility:visible; margin-top:12px; min-width:0; } .nav-item.open .dropdown { display:block; transform:none; } .nav-links .cta-link { display:inline-block; } .booking-grid { gap:30px; } }
+@media(max-width:720px) { .hero-grid,.themes-grid,.testimonials-grid,.events-grid,.features-grid,.booking-grid { grid-template-columns:1fr; } .hero-grid>.placeholder { grid-row:1; } .filters { gap:8px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation:none!important; transition:none!important; } .reveal.pending { opacity:1; transform:none; } }
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--near-black);
+    color: var(--off-white);
+    padding: clamp(56px, 8vh, 80px) clamp(24px, 6vw, 80px);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(48px, 8vw, 80px);
+    margin-bottom: clamp(48px, 6vh, 64px);
+  }
+  .footer-left { display: flex; flex-direction: column; gap: 32px; }
+  .footer-logo {
+    font-family: 'Newsreader', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--off-white);
+    margin: 0;
+  }
+  .footer-copyright { font-size: 13px; color: var(--off-white); opacity: 0.65; line-height: 1.5; }
+  .footer-socials { display: flex; gap: 20px; }
+  .social-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(250, 248, 243, 0.3);
+    color: var(--off-white); text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .social-icon:hover { background: rgba(250, 248, 243, 0.1); border-color: var(--gold); color: var(--gold); }
+  .social-icon svg { width: 20px; height: 20px; fill: currentColor; }
+  .social-icon svg[fill="none"] { fill: none; }
+  .footer-right { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 5vw, 56px); }
+  .footer-section h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--gold); margin: 0 0 16px; opacity: 0.9;
+  }
+  .footer-section ul { list-style: none; margin: 0; padding: 0; }
+  .footer-section li { margin-bottom: 12px; }
+  .footer-section a {
+    color: var(--off-white); text-decoration: none; font-size: 14px;
+    line-height: 1.6; opacity: 0.8; transition: opacity 0.2s ease, color 0.2s ease;
+  }
+  .footer-section a:hover { opacity: 1; color: var(--gold); }
+  @media (max-width: 920px) {
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-right { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    footer { padding: clamp(40px, 6vh, 56px) clamp(24px, 6vw, 80px); }
+    .footer-inner { gap: 32px; margin-bottom: 32px; }
+    .footer-right { grid-template-columns: 1fr; }
+  }
+
+.event-toggle { display:grid; width:100%; height:100%; border:0; padding:0; background:transparent; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.event-front,.event-details { grid-area:1 / 1; transition:opacity .25s ease; }
+.event-front { display:block; }
+.event-body { display:block; }
+.event-title { display:block; font-size:18px; font-weight:700; line-height:1.45; }
+.event-details { display:flex; flex-direction:column; justify-content:center; padding:28px; background:var(--burgundy); color:var(--off-white); opacity:0; visibility:hidden; }
+.event-details .event-topic { display:block; color:var(--off-white); line-height:1.5; margin-bottom:18px; font-size:18px; }
+.event-description { display:block; line-height:1.8; font-size:15px; }
+.event-toggle[aria-expanded="true"] .event-details { opacity:1; visibility:visible; }
+.event-toggle[aria-expanded="true"] .event-front { opacity:0; visibility:hidden; }
+@media(hover:hover) { .event-toggle:hover .event-details { opacity:1; visibility:visible; } .event-toggle:hover .event-front { opacity:0; visibility:hidden; } }
+.event-toggle:focus-visible { outline-offset:-4px; }
+.show-more { border:0; cursor:pointer; margin:32px auto 0; display:flex; }
+.show-more[hidden] { display:none; }
+
+.faq-list { max-width: 900px; }
+.faq-item { border-bottom: 1px solid var(--taupe); }
+.faq-item:first-child { border-top: 1px solid var(--taupe); }
+.faq-item summary { position: relative; padding: 26px 48px 26px 0; cursor: pointer; list-style: none; font-size: clamp(17px, 2vw, 21px); font-weight: 600; line-height: 1.5; transition: color .2s ease; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; position: absolute; right: 8px; top: 24px; font-size: 26px; font-weight: 400; color: var(--burgundy); }
+.faq-item[open] summary::after { content: '−'; }
+.faq-item summary:hover, .faq-item[open] summary { color: var(--burgundy); }
+.faq-item summary:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 4px; }
+.faq-answer { padding: 0 40px 26px 0; max-width: 78ch; }
+.faq-answer p { margin: 0; line-height: 1.85; opacity: .85; }
+.faq-item[open] .faq-answer { animation: card-enter .25s ease both; }
+
+.event-photo { display:block; width:100%; aspect-ratio:8/5; object-fit:cover; }
+.speaker-hero-photo { width:100%; max-width:360px; justify-self:center; aspect-ratio:4/5; object-fit:cover; border-radius:14px; }
+.event-coming { display:flex; width:100%; aspect-ratio:8/5; align-items:center; justify-content:center; background:var(--off-white-alt); color:var(--burgundy); font-size:14px; }
+@media(max-width:720px){.speaker-hero-photo{grid-row:1;}}
+</style><link rel="stylesheet" href="../assets/css/spacing574b.css?v=mobile-rhythm-4">
+<link rel="stylesheet" href="../assets/speaking/testimonials3013.css?v=body-font-2"><script src="../assets/generated/education.jpg" defer></script><link rel="stylesheet" href="../assets/speaking/audience.css"><link rel="stylesheet" href="../assets/speaking/hero24aa.css?v=headroom-3"><script src="../assets/generated/writing.jpg" defer></script><link rel="stylesheet" href="../assets/css/componentscde4.css?v=hero-panels-2">
+<link rel="icon" type="image/png" href="../assets/branding/favicon.png">
+</head><body class="site-spacing page-speaking"><nav>
+  <a href="../index.html#home" class="logo">Madiha Rasheed</a>
+  <ul class="nav-links">
+    <li><a href="../index.html#home">Home</a></li>
+    <li><a href="../about/index.html">About</a></li>
+    <li><a href="../philosophy/index.html">My Philosophy</a></li>
+    <li class="nav-item">
+      <button class="nav-trigger" aria-expanded="false">Content
+        <svg class="chevron" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown">
+        <a href="../articles/index.html">Articles</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <button class="nav-trigger" aria-expanded="false">
+        Work With Me
+        <svg class="chevron" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown">
+        <a href="index.html" aria-current="page">Public Speaking<span class="item-sub">Book me for an event</span></a>
+      </div>
+    </li>
+    <li><a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription" class="cta-link">Subscribe to Newsletter</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav><main><section class="section cream speaking-hero"><div class="container hero-grid"><div class="speaking-hero-copy"><h1>Public Speaking</h1><p class="hero-copy">Public speaking is my lifelong commitment to study, practice, mentorship and mastering the art of oration. I&#x27;ve delivered keynote speeches and workshops at over 30+ speaking engagements across the UK and internationally. Whether you need a thought-provoking keynote, an interactive workshop, or a panel discussion, I bring energy and engagement to every stage.</p><a class="btn" href="../speakerform/index.html">Get in touch</a></div><div class="speaking-hero-frame"><img class="speaker-hero-photo" src="../assets/generated/entrepreneurship.jpg" alt="Madiha Rasheed speaking on stage at Muslim Tech Fest Bosnia" fetchpriority="high"></div></div></section><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C360 110 720 0 1080 45 S1320 95 1440 60 V100 H0Z" fill="#FAF8F3"/></svg><section class="section"><div class="container"><div class="section-header reveal"><h2>What I Speak About</h2></div><div class="themes-grid"><article class="theme-card reveal"><h3>Mental Health &amp; Wellness</h3><ul><li>Psychology, psychiatry, and human behaviour</li><li>Topics: addiction, depression, anxiety, mental health, Islamic psychology</li><li>Building resilience and mental wellbeing</li></ul></article><article class="theme-card reveal"><h3>Personal Branding &amp; Content Creation</h3><ul><li>Navigating digital presence as a medical professional</li><li>Monetising personal brands</li><li>Content strategy for professionals</li></ul></article><article class="theme-card reveal"><h3>Medical Education &amp; Career Development</h3><ul><li>Medical school applications</li><li>Building a medical CV</li><li>Studying in medical school</li></ul></article><article class="theme-card reveal"><h3>Productivity &amp; Personal Development</h3><ul><li>Productivity systems and life organization</li><li>Navigating university and professional life</li><li>Faith, purpose, and personal growth</li></ul></article></div></div></section><section class="section cream"><div class="container"><div class="section-header reveal"><h2>What Event Organizers Say</h2></div><div class="testimonials-grid"><figure class="quote-card reveal"><blockquote><p>It was an absolute pleasure having Madiha Rasheed speak at the Muslim Generations Summit in Doha, Qatar.</p><p>What really stood out to me was his ability to take complex medical topics and explain them in a way that the everyday person could easily understand and relate to. He had the audience genuinely engaged throughout his talk, which is something I always appreciate in a speaker.</p><p>He brought both knowledge and a wonderful ability to connect with people, and it was a pleasure having him as part of our summit.</p></blockquote><figcaption><strong>Naadirah</strong><span>Founder &amp; CEO, Olive Tree Events</span></figcaption></figure><figure class="quote-card reveal"><blockquote><p>Madiha brought the energy and dynamism our event needed. His talk was concise and interactive, using questions to get the audience involved from the start. That approach warmed everyone up and set them up well for the workshop.</p><p>It was great to see what attendees could create in such a short time, and the feedback I heard in the room was really positive. I thoroughly enjoyed working with Madiha and look forward to working together again.</p></blockquote><figcaption><strong>Ibrahim Dayyan</strong><span>Muslim Tech Fest Co-Founder</span></figcaption></figure><figure class="quote-card reveal"><blockquote><p>Madiha&#x27;s session at Muslim Tech Fest Bosnia was insane and the feedback we received was incredibly positive. He has charisma on stage and kept the room engaged throughout the session.</p><p>I enjoyed working with Madiha and this will hopefully be the first of many collaborations!</p></blockquote><figcaption><strong>Zahid Mahmood</strong><span>Founder of Anterior &amp; Co-Founder of Muslim Tech Fest</span></figcaption></figure><figure class="quote-card reveal"><blockquote><p>Madiha Rasheed is always a pleasure to work with. He recently joined the panel at our app launch to discuss mental health, bringing warmth, insight and a thoughtful perspective to the conversation. He connected naturally with the audience and made an important topic feel approachable and engaging. His contribution added real value to the panel, and we’re grateful to have had him as part of the launch.</p></blockquote><figcaption><strong>Rebecca</strong><span>Founder of Ibn Sina Sanctuary</span></figcaption></figure></div></div></section><section class="section feedback" id="in-their-words">
+  <div class="feedback-header"><h2>What audiences take away</h2>
+    <p class="feedback-sub reveal">After each talk, we asked attendees: "What impacted you the most?"</p>
+  </div>
+  <div class="feedback-strip reveal" style="transition-delay:120ms">
+    <div class="feedback-track">
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>The importance of different relationships, especially with Allah, your parents and your studies. Truly inspirational.</p>
+        <span class="feedback-attr">University of Liverpool &middot; Thriving as a Young Professional</span>
+      </div>
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>The stories that you told impacted me the most, and I was able to apply them to my own situations too.</p>
+        <span class="feedback-attr">University of Leicester &middot; Thriving as a Young Professional</span>
+      </div>
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>The way apps and social media use "hooks" to grab your attention. The practical tips were really useful.</p>
+        <span class="feedback-attr">Aston University &middot; Rewired: Overcoming Addiction In A Digital World</span>
+      </div>
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>The Qur'an was not just sent to be memorised, but to be understood. That really resonated with me.</p>
+        <span class="feedback-attr">University of Liverpool &middot; Thriving as a Young Professional</span>
+      </div>
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>The section on relationships, especially your story about your mother praying Tahajjud in your room. It was incredibly touching.</p>
+        <span class="feedback-attr">University of Leicester &middot; Thriving as a Young Professional</span>
+      </div>
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>Understanding how dopamine spikes and crashes happen was really interesting.</p>
+        <span class="feedback-attr">Aston University &middot; Rewired: Overcoming Addiction In A Digital World</span>
+      </div>
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>The organisation section, especially using Google Calendar and one day each week to plan the whole week.</p>
+        <span class="feedback-attr">University of Liverpool &middot; Thriving as a Young Professional</span>
+      </div>
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>The practical tips on managing time instead of simply saying "be organised" or "have discipline". I'll definitely take your advice on board.</p>
+        <span class="feedback-attr">University of Leicester &middot; Thriving as a Young Professional</span>
+      </div>
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>How to spot the signs of addiction and recognise them before you get to committing the bad habit.</p>
+        <span class="feedback-attr">Aston University &middot; Rewired: Overcoming Addiction In A Digital World</span>
+      </div>
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>Seeing your authenticity really made me think about my own relationships and how important they are.</p>
+        <span class="feedback-attr">University of Liverpool &middot; Thriving as a Young Professional</span>
+      </div>
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>Being away from home, it was a nice reflection on the deen and Islam. The struggles of university really resonated with me.</p>
+        <span class="feedback-attr">University of Leicester &middot; Thriving as a Young Professional</span>
+      </div>
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>The practical tips, like using restriction apps, setting timers and removing distractions from your workspace.</p>
+        <span class="feedback-attr">Aston University &middot; Rewired: Overcoming Addiction In A Digital World</span>
+      </div>
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>The point about your truest self being who you are at home was a good reminder of my character and how important family is.</p>
+        <span class="feedback-attr">University of Liverpool &middot; Thriving as a Young Professional</span>
+      </div>
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>The ability to talk about men's mental health so openly. It's a topic I'm very passionate about and have never seen anyone else talk about.</p>
+        <span class="feedback-attr">University of Leicester &middot; Thriving as a Young Professional</span>
+      </div>
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>The impact of social media on young people was really helpful, especially for understanding how I can help my nieces.</p>
+        <span class="feedback-attr">Aston University &middot; Rewired: Overcoming Addiction In A Digital World</span>
+      </div>
+      <div class="feedback-card">
+        <span class="feedback-mark">&#8220;</span>
+        <p>Reflecting on my relationship with my parents and the impact of their duas. I loved having time to discuss.</p>
+        <span class="feedback-attr">University of Leicester &middot; Thriving as a Young Professional</span>
+      </div>
+    </div>
+  </div>
+  
+</section><section class="section"><div class="container"><div class="section-header reveal"><h2>Previous Speaking Engagements</h2><p>Explore my speaking history across universities, conferences, and events</p></div><div class="filters" role="group" aria-label="Filter speaking events"><button class="filter" type="button" data-filter="universities" aria-pressed="false">Universities</button><button class="filter" type="button" data-filter="medical" aria-pressed="false">Medical Conferences &amp; Events</button><button class="filter" type="button" data-filter="mental" aria-pressed="false">Mental Health &amp; Wellness</button><button class="filter" type="button" data-filter="special" aria-pressed="false">Corporate &amp; Special Events</button><button class="filter" type="button" data-filter="all" aria-pressed="true">All Events</button></div><p class="event-count" role="status" aria-live="polite">22 speaking engagements</p><div class="events-grid" id="events-grid"><article class="event-card" data-category="medical"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: Muslim Tech Fest"><span class="event-front"><img class="event-photo" src="../assets/generated/personal-growth.jpg" alt="Madiha leading the Health Tech Workshop at Muslim Tech Fest Bosnia 2026" loading="lazy" decoding="async" style="object-position:40% 50%"><span class="event-body"><span class="date-badge">17 October 2026 | Bosnia</span><span class="event-title">Muslim Tech Fest</span></span></span><span class="event-details"><span class="event-topic">MedTech Workshop</span><span class="event-description">Interactive workshop on using technology solutions to improve healthcare within Muslim communities.</span></span></button></article><article class="event-card" data-category="special"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: Musly Club Private Dinner"><span class="event-front"><img class="event-photo" src="../assets/generated/writing.jpg" alt="Musly Club Private Dinner with Madiha Rasheed" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="event-body"><span class="date-badge">8 October 2026 | London</span><span class="event-title">Musly Club Private Dinner</span></span></span><span class="event-details"><span class="event-topic">In conversation with Madiha Rasheed</span><span class="event-description">An intimate conversation with Musly Club members on personal development, authentic building, and living without compromise.</span></span></button></article><article class="event-card" data-category="universities"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: Aston University, Mental Health"><span class="event-front"><img class="event-photo" src="../assets/generated/entrepreneurship.jpg" alt="Mental Health · Aston University" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="event-body"><span class="date-badge">6 October 2026 | Aston University</span><span class="event-title">Aston University</span></span></span><span class="event-details"><span class="event-topic">Mental Health</span><span class="event-description">Teaching students how to take care of their mental health with principles from Islamic psychology and the works of Ibn al-Qayyim and Imam al-Ghazali</span></span></button></article><article class="event-card" data-category="universities"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: University of Aberdeen, Building a Strong Muslim Mindset"><span class="event-front"><img class="event-photo" src="../assets/generated/faith.jpg" alt="University of Aberdeen" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="event-body"><span class="date-badge">1 October 2026 | University of Aberdeen</span><span class="event-title">University of Aberdeen</span></span></span><span class="event-details"><span class="event-topic">Building a Strong Muslim Mindset</span><span class="event-description">Teaching principles from Islamic psychology on how to build a strong mindset as a young student</span></span></button></article><article class="event-card" data-category="special"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: Personal Branding Masterclass"><span class="event-front"><img class="event-photo" src="../assets/generated/personal-growth.jpg" alt="Personal Branding Masterclass · London" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="event-body"><span class="date-badge">7 August 2026 | Hulm Club, London</span><span class="event-title">Personal Branding Masterclass</span></span></span><span class="event-details"><span class="event-topic">Personal Branding Masterclass</span><span class="event-description">Launch event for the Personal Branding Masterclass, featuring insights on building authentic personal brands in the digital age.</span></span></button></article><article class="event-card" data-category="mental"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: Muslim Mental Health Summit"><span class="event-front"><img class="event-photo" src="../assets/generated/newsletter-banner.jpg" alt="Muslim Mental Health Summit · London" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="event-body"><span class="date-badge">18 July 2026 | London</span><span class="event-title">Muslim Mental Health Summit</span></span></span><span class="event-details"><span class="event-topic">Technology Solutions Workshop</span><span class="event-description">Interactive workshop on leveraging technology to improve mental health access and support within Muslim communities.</span></span></button></article><article class="event-card" data-category="mental"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: Sirr App Launch Event, Ibn Sina Sanctuary"><span class="event-front"><img class="event-photo" src="../assets/generated/education.jpg" alt="Sirr launch · Ibn Sina Sanctuary" loading="lazy" decoding="async" style="object-position:50% 10%"><span class="event-body"><span class="date-badge">7 June 2026 | London</span><span class="event-title">Sirr App Launch Event, Ibn Sina Sanctuary</span></span></span><span class="event-details"><span class="event-topic">Mental Health Panel Discussion</span><span class="event-description">Panel discussion at the launch of Sirr, a mental health app focused on Islamic psychology and therapy.</span></span></button></article><article class="event-card" data-category="medical"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: MedNex Conference
+London Medical School Research Conference (LMSRC)"><span class="event-front"><img class="event-photo" src="../assets/generated/writing.jpg" alt="MedNex Conference · London" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="event-body"><span class="date-badge">17 April 2026</span><span class="event-title">MedNex Conference<br>London Medical School Research Conference (LMSRC)</span></span></span><span class="event-details"><span class="event-topic">The Modern Doctor as a Content Creator (Panel)</span><span class="event-description">Exploration of the evolving role of doctors in the digital age, content creation, and being professional online</span></span></button></article><article class="event-card" data-category="medical"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: King&#x27;s Clinical &amp; Academic Research Society (CARS)"><span class="event-front"><img class="event-photo" src="../assets/generated/entrepreneurship.jpg" alt="AMBOSS Tutorial" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="event-body"><span class="date-badge">11 April 2026</span><span class="event-title">King&#x27;s Clinical &amp; Academic Research Society (CARS)</span></span></span><span class="event-details"><span class="event-topic">AMBOSS Tutorial</span><span class="event-description">Product demonstration and educational session on AMBOSS learning platform for medical students</span></span></button></article><article class="event-card" data-category="medical"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: Social Media Summit, Kings College London &amp; Anglia Ruskin University"><span class="event-front"><img class="event-photo" src="../assets/generated/faith.jpg" alt="Social Media Summit · London" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="event-body"><span class="date-badge">28 March 2026</span><span class="event-title">Social Media Summit, Kings College London &amp; Anglia Ruskin University</span></span></span><span class="event-details"><span class="event-topic">Social Media in Medicine (Panel)</span><span class="event-description">Panel discussion on Building and scaling a professional, authentic personal brand as a medical professional</span></span></button></article><article class="event-card" data-category="medical"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: GEM Summit (Globally Empowered Muslim Summit)"><span class="event-front"><img class="event-photo" src="../assets/generated/newsletter-banner.jpg" alt="GEM Summit · Doha, Qatar" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="event-body"><span class="date-badge">31 January 2026 | Doha, Qatar</span><span class="event-title">GEM Summit (Globally Empowered Muslim Summit)</span></span></span><span class="event-details"><span class="event-topic">Strengthening the Next Generation: Protecting the Mind Through the Body</span><span class="event-description">International Keynote Address on Mental Health, Wellbeing, and Building Resilience Across Generations.</span></span></button></article><article class="event-card" data-category="universities"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: Altrincham Girls Grammar School charity dinner"><span class="event-front"><img class="event-photo" src="../assets/generated/personal-growth.jpg" alt="Altrincham Grammar School · Charity Dinner" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="event-body"><span class="date-badge">23 November 2025</span><span class="event-title">Altrincham Girls Grammar School charity dinner</span></span></span><span class="event-details"><span class="event-topic">Keynote Speaker</span><span class="event-description">Keynote address at a charity dinner supporting school initiatives and community development.</span></span></button></article><article class="event-card" data-category="universities"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: Aston University"><span class="event-front"><img class="event-photo" src="../assets/generated/newsletter-banner.jpg" alt="Rewired · Aston University" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="event-body"><span class="date-badge">18 November 2025</span><span class="event-title">Aston University</span></span></span><span class="event-details"><span class="event-topic">Rewired: Overcoming Addiction in a Digital World</span><span class="event-description">Workshop on mental health challenges in the digital age, social media addiction, and strategies for healthy screen usage</span></span></button></article><article class="event-card" data-category="medical"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: Medology Keynote"><span class="event-front"><img class="event-photo" src="../assets/generated/education.jpg" alt="Medology Keynote" loading="lazy" decoding="async" style="object-position:65% 10%"><span class="event-body"><span class="date-badge">15 November 2025</span><span class="event-title">Medology Keynote</span></span></span><span class="event-details"><span class="event-topic">Lessons from an Unconventional Journey into Medicine</span><span class="event-description">A compelling narrative of becoming a doctor while building a million-person global audience. Lessons on unconventional paths to success.</span></span></button></article><article class="event-card" data-category="universities"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: University of Leicester"><span class="event-front"><img class="event-photo" src="../assets/generated/writing.jpg" alt="Speaking engagement" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="event-body"><span class="date-badge">12 November 2025</span><span class="event-title">University of Leicester</span></span></span><span class="event-details"><span class="event-topic">Thriving as a Young Professional</span><span class="event-description">Interactive session on building a successful career foundation while maintaining work-life balance.</span></span></button></article><article class="event-card" data-category="universities"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: University of Liverpool"><span class="event-front"><img class="event-photo" src="../assets/generated/entrepreneurship.jpg" alt="University of Liverpool" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="event-body"><span class="date-badge">4 November 2025</span><span class="event-title">University of Liverpool</span></span></span><span class="event-details"><span class="event-topic">Thriving as a Young Professional</span><span class="event-description">Interactive session on building a successful career foundation while maintaining work-life balance.</span></span></button></article><article class="event-card" data-category="universities"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: University of Nottingham"><span class="event-front"><img class="event-photo" src="../assets/generated/faith.jpg" alt="University of Nottingham" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="event-body"><span class="date-badge">23 October 2025</span><span class="event-title">University of Nottingham</span></span></span><span class="event-details"><span class="event-topic">Thriving as a Young Professional</span><span class="event-description">Interactive session on building a successful career foundation while maintaining work-life balance.</span></span></button></article><article class="event-card" data-category="universities"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: Swansea University"><span class="event-front"><img class="event-photo" src="../assets/generated/personal-growth.jpg" alt="Swansea University" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="event-body"><span class="date-badge">15 October 2025</span><span class="event-title">Swansea University</span></span></span><span class="event-details"><span class="event-topic">Behind the Stethoscope</span><span class="event-description">Advice on applying to medical school for aspiring doctors, covering the entire application journey.</span></span></button></article><article class="event-card" data-category="universities"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: University of Sunderland"><span class="event-front"><img class="event-photo" src="../assets/generated/newsletter-banner.jpg" alt="University of Sunderland" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="event-body"><span class="date-badge">25 September 2025</span><span class="event-title">University of Sunderland</span></span></span><span class="event-details"><span class="event-topic">Surviving and Succeeding: Balancing Faith While at University</span><span class="event-description">A discussion on maintaining faith practice, personal values, and academic success during university years.</span></span></button></article><article class="event-card" data-category="universities"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: Newcastle University"><span class="event-front"><img class="event-photo" src="../assets/generated/education.jpg" alt="Newcastle University" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="event-body"><span class="date-badge">16 September 2025</span><span class="event-title">Newcastle University</span></span></span><span class="event-details"><span class="event-topic">Thriving as a Young Professional</span><span class="event-description">Interactive session on building a successful career foundation while maintaining work-life balance.</span></span></button></article><article class="event-card" data-category="universities"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: York University Ball"><span class="event-front"><img class="event-photo" src="../assets/generated/writing.jpg" alt="Speaking engagement" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="event-body"><span class="date-badge">22 April 2025</span><span class="event-title">York University Ball</span></span></span><span class="event-details"><span class="event-topic">Keynote Speaker</span><span class="event-description">Inspiring students on personal development as a young adult.</span></span></button></article><article class="event-card" data-category="universities"><button class="event-toggle" type="button" aria-expanded="false" aria-label="Details: University of Glasgow"><span class="event-front"><img class="event-photo" src="../assets/generated/entrepreneurship.jpg" alt="Muslim Medics Gala · Glasgow" loading="lazy" decoding="async" style="object-position:0% 50%"><span class="event-body"><span class="date-badge">09 March 2024</span><span class="event-title">University of Glasgow</span></span></span><span class="event-details"><span class="event-topic">Muslim Medics Gala</span><span class="event-description">Panellist at the annual Muslim Medics Gala celebrating medical excellence and community.</span></span></button></article></div><button class="btn show-more" type="button" aria-controls="events-grid" hidden>Show more</button></div></section><section class="section cream"><div class="container"><div class="section-header reveal"><h2>How it works</h2></div><div class="faq-list"><details class="faq-item"><summary>What is in a pre-event consultation?</summary><div class="faq-answer"><p>This is a chance to share the event goals, audience and needs so I can tailor my delivery to your event and audience in the best way possible. It&#x27;s also a chance for us to get to know each other ahead of booking.</p></div></details><details class="faq-item"><summary>How do you deliver your talks?</summary><div class="faq-answer"><p>I have a variety of formats: keynote speech, panel talks, interactive workshop, academic teaching, Q&amp;A session, or a custom format is available. I have experience across the board.</p></div></details><details class="faq-item"><summary>Can you help with advertising events?</summary><div class="faq-answer"><p>Pre-event advertising across social media platforms is available subject to availability and time of year. If you wish to do so please try to reach out at least 1 month prior to event dates.</p></div></details><details class="faq-item"><summary>Can you cross-post event content?</summary><div class="faq-answer"><p>Follow-up content creation and collaborative posting featuring key event moments are available, these can be arranged ahead of events with the production team.</p></div></details><details class="faq-item"><summary>How much do you charge for speaking?</summary><div class="faq-answer"><p>Speaking fees depend on the type of event, time of year and format. Get in touch and we can discuss costs.</p></div></details></div></div></section><svg class="wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C360 110 720 0 1080 45 S1320 95 1440 60 V100 H0Z" fill="#FAF8F3"/></svg><section class="section" id="booking"><div class="container"><div class="reveal"><h2>Book me to speak</h2><p>I'm available for speaking engagements year-round. Tell me about your event, your audience and how I can help.</p><a class="btn" href="../speakerform/index.html">Send Speaking Inquiry</a></div></div></section></main><footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-logo">Madiha Rasheed</div>
+      <div class="footer-copyright">© 2026. All rights reserved.</div>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/madiha-rasheed-39660b290/" target="_blank" rel="noopener" class="social-icon" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zm7 0h3.83v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.32h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96v5.7h-4v-12z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-section">
+        <h3>More</h3>
+        <ul>
+          <li><a href="../about/index.html">About</a></li>
+          <li><a href="mailto:miss.madiharasheed@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Free Content</h3>
+        <ul>
+          <li><a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription">Newsletter</a></li>
+          <li><a href="../articles/index.html">Articles</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer><script data-cfasync="false" src="../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const toggle = document.querySelector('.nav-toggle');
+const menu = document.querySelector('.nav-links');
+toggle.setAttribute('aria-expanded','false');
+toggle.addEventListener('click', () => { const open = menu.classList.toggle('mobile-open'); toggle.setAttribute('aria-expanded',String(open)); });
+function closeDropdowns() { document.querySelectorAll('.nav-item').forEach(item => { item.classList.remove('open'); item.querySelector('button').setAttribute('aria-expanded','false'); }); }
+document.querySelectorAll('.nav-trigger').forEach(button => button.addEventListener('click', event => { event.stopPropagation(); const item = button.closest('.nav-item'); const wasOpen = item.classList.contains('open'); closeDropdowns(); if (!wasOpen) { item.classList.add('open'); button.setAttribute('aria-expanded','true'); } }));
+document.addEventListener('click',closeDropdowns);
+document.addEventListener('keydown',event => { if(event.key==='Escape') { closeDropdowns(); menu.classList.remove('mobile-open'); toggle.setAttribute('aria-expanded','false'); } });
+
+
+const filters = document.querySelectorAll('.filter');
+const cards = [...document.querySelectorAll('.event-card')];
+const more = document.querySelector('.show-more');
+let category = 'all', limit = 3;
+function renderEvents() {
+ const matching = cards.filter(card => category === 'all' || card.dataset.category === category);
+ cards.forEach(card => { card.hidden = !matching.slice(0,limit).includes(card); });
+ more.hidden = limit >= matching.length;
+ document.querySelector('.event-count').textContent = `Showing ${Math.min(limit,matching.length)} of ${matching.length} speaking engagements`;
+}
+filters.forEach(button => button.addEventListener('click', () => {
+ category = button.dataset.filter; limit = 3;
+ filters.forEach(other => other.setAttribute('aria-pressed',String(other === button)));
+ cards.forEach(card => card.querySelector('.event-toggle').setAttribute('aria-expanded','false'));
+ renderEvents();
+}));
+more.addEventListener('click', () => {
+ const matching = cards.filter(card => category === 'all' || card.dataset.category === category);
+ const next = matching[limit]; limit += 3; renderEvents();
+ if(next) next.querySelector('.event-toggle').focus({preventScroll:true});
+});
+document.querySelectorAll('.event-toggle').forEach(button => {
+ button.addEventListener('click', () => button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded') !== 'true')));
+ button.addEventListener('keydown', event => { if(event.key === 'Escape') button.setAttribute('aria-expanded','false'); });
+});
+renderEvents();
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+ const observer = new IntersectionObserver(entries => entries.forEach(entry => { if(entry.isIntersecting) { entry.target.classList.remove('pending'); observer.unobserve(entry.target); } }), {rootMargin:'0px 0px -6% 0px'});
+ document.querySelectorAll('.reveal').forEach(el => { el.classList.add('pending'); observer.observe(el); });
+}
+
+if (location.protocol === 'file:') {
+ const root = new URL('../',location.href);
+ document.querySelectorAll('a[href^="/"]').forEach(a => { const p=a.getAttribute('href'); const paths={'/about/':'about/index.html','/speaker/':'speaker/index.html'}; if(paths[p]) a.href=new URL(paths[p],root); else if(p.startsWith('../index.html')) a.href=new URL(p.slice(1),root); });
+}
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"33a21088b60c40adab962601084dde46","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+<!-- Mirrored from https://doctordaanish.com/speaker/ by HTTrack Website Copier/3.x [XR&CO], Sun, 20 Dec 2026 08:59:01 GMT -->
+</html>

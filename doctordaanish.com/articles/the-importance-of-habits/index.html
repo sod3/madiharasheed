@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Mirrored from https://doctordaanish.com/articles/the-importance-of-habits/ by HTTrack Website Copier/3.x [XR&CO], Sun, 20 Dec 2026 08:59:24 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>The Importance Of Habits | Madiha Rasheed</title>
+<meta name="description" content="&quot;We are what we repeatedly do. Excellence, then, is not an act, but a habit&quot; - Aristotle">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>  :root {
+    --burgundy: #4A235A;
+    --burgundy-dark: #2E1437;
+    --off-white: #FAF8F3;
+    --off-white-alt: #F2EBDD;
+    --near-black: #292929;
+    --gold: #C2A46D;
+    --gold-bright: #E4C787;
+    --taupe: #D8D0C5;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  /* ---- Nav ---- */
+  nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(20px, 5vw, 80px);
+    background: var(--off-white);
+    border-bottom: 1px solid var(--taupe);
+  }
+  .logo {
+    font-family: 'Newsreader', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--near-black);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 36px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    color: var(--near-black);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links .cta-link {
+    color: var(--off-white);
+    font-weight: 600;
+    background: var(--burgundy);
+    border: 1px solid var(--burgundy);
+    border-radius: 999px;
+    padding: 9px 18px;
+    opacity: 1;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .nav-links .cta-link:hover {
+    background: var(--burgundy-dark);
+    color: var(--off-white);
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+
+  /* ---- Nav dropdowns ---- */
+  .nav-item {
+    position: relative;
+  }
+  .nav-item > .nav-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--near-black);
+    opacity: 0.85;
+    cursor: pointer;
+    padding: 0;
+  }
+  .nav-item:hover > .nav-trigger,
+  .nav-item.open > .nav-trigger { opacity: 1; }
+  .nav-trigger .chevron {
+    width: 9px;
+    height: 9px;
+    transition: transform 0.2s ease;
+  }
+  .nav-item.open .chevron,
+  .nav-item:hover .chevron {
+    transform: rotate(180deg);
+  }
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background: var(--off-white);
+    border: 1px solid var(--taupe);
+    border-radius: 12px;
+    min-width: 240px;
+    padding: 8px;
+    box-shadow: 0 16px 32px rgba(41, 41, 41, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    z-index: 60;
+  }
+  .nav-item:hover .dropdown,
+  .nav-item.open .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  .dropdown a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 1;
+    transition: background 0.15s ease;
+  }
+  .dropdown a:hover { background: var(--taupe); opacity: 1; }
+  .dropdown a .item-sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.65;
+    margin-top: 2px;
+  }
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--near-black);
+    margin: 5px 0;
+    transition: 0.25s ease;
+  }
+
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--off-white); color: var(--near-black); font-family: 'Plus Jakarta Sans', sans-serif; }
+a { color: var(--burgundy); text-underline-offset: 4px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 5px; }
+.nav-links a[aria-current="page"] { color: var(--burgundy); opacity: 1; text-decoration: underline; }
+.about-hero { background: var(--off-white-alt); padding: clamp(40px,6vw,88px) clamp(24px,6vw,80px) 0; }
+.about-hero-inner { max-width: 1180px; margin: auto; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: clamp(32px,6vw,88px); }
+h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-weight: 500; line-height: 1.06; letter-spacing: -.035em; margin: 0 0 24px; }
+.hero-summary { font-size: clamp(16px,1.4vw,18px); line-height: 1.85; opacity: .8; max-width: 58ch; }
+.photo-placeholder { background: #e8e8e8; color: #626262; border-radius: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center; }
+.photo-placeholder small { font-size: 12px; }
+.hero-photo { aspect-ratio: 4 / 5; width: 100%; max-width: 360px; justify-self: end; }
+.about-wave { display: block; width: 100%; height: clamp(48px,7vw,100px); background: var(--off-white-alt); }
+.timeline { max-width: 1100px; margin: auto; padding: clamp(40px,6vw,80px) clamp(24px,6vw,64px); }
+.timeline-list { list-style: none; padding: 0; margin: 0; }
+.timeline-entry { position: relative; border-left: 1px solid var(--taupe); padding: 0 0 clamp(56px,7vw,96px) clamp(24px,4vw,52px); }
+.timeline-entry::before { content: ''; position: absolute; width: 11px; height: 11px; background: var(--gold); border-radius: 50%; left: -6px; top: 8px; box-shadow: 0 0 0 6px var(--off-white); }
+.timeline-entry h2 { font-family: 'Plus Jakarta Sans',sans-serif; font-size: 19px; font-weight: 700; color: var(--gold); margin: 0 0 24px; }
+.entry-content { display: flex; align-items: flex-start; gap: clamp(24px,4vw,48px); }
+.entry-content p { flex: 1; margin: 0; font-size: 16px; line-height: 1.9; color: rgb(41 41 41 / .85); }
+.timeline-photo { width: 400px; max-width: 45%; aspect-ratio: 4 / 3; flex-shrink: 0; }
+.closing { margin: 0 auto; max-width: 760px; padding: 16px 0 40px; font-size: 18px; line-height: 1.9; }
+.closing p { margin: 0 0 24px; }
+.closing .signature { font-family: "Caveat", cursive; font-size: clamp(44px, 5vw, 60px); font-weight: 500; line-height: 1.2; color: var(--burgundy); margin-top: 32px; }
+@media (max-width:920px) {
+  nav { flex-wrap: wrap; gap: 16px; }
+  .nav-toggle { display: block; }
+  .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 20px; }
+  .nav-links.mobile-open { display: flex; }
+  .dropdown { position: static; transform: none; display: none; opacity: 1; visibility: visible; margin-top: 12px; min-width: 0; }
+  .nav-item.open .dropdown { display: block; transform: none; }
+  .nav-links .cta-link { display: inline-block; }
+  .entry-content { flex-direction: column; }
+  .timeline-photo { max-width: 100%; }
+}
+@media (max-width:720px) {
+  .about-hero-inner { grid-template-columns: 1fr; }
+  .hero-photo { grid-row: 1; justify-self: center; max-width: 260px; }
+  .timeline { padding-left: 28px; padding-right: 24px; }
+  .closing { font-size: 16px; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--near-black);
+    color: var(--off-white);
+    padding: clamp(56px, 8vh, 80px) clamp(24px, 6vw, 80px);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(48px, 8vw, 80px);
+    margin-bottom: clamp(48px, 6vh, 64px);
+  }
+  .footer-left { display: flex; flex-direction: column; gap: 32px; }
+  .footer-logo {
+    font-family: 'Newsreader', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--off-white);
+    margin: 0;
+  }
+  .footer-copyright { font-size: 13px; color: var(--off-white); opacity: 0.65; line-height: 1.5; }
+  .footer-socials { display: flex; gap: 20px; }
+  .social-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(250, 248, 243, 0.3);
+    color: var(--off-white); text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .social-icon:hover { background: rgba(250, 248, 243, 0.1); border-color: var(--gold); color: var(--gold); }
+  .social-icon svg { width: 20px; height: 20px; fill: currentColor; }
+  .social-icon svg[fill="none"] { fill: none; }
+  .footer-right { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 5vw, 56px); }
+  .footer-section h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--gold); margin: 0 0 16px; opacity: 0.9;
+  }
+  .footer-section ul { list-style: none; margin: 0; padding: 0; }
+  .footer-section li { margin-bottom: 12px; }
+  .footer-section a {
+    color: var(--off-white); text-decoration: none; font-size: 14px;
+    line-height: 1.6; opacity: 0.8; transition: opacity 0.2s ease, color 0.2s ease;
+  }
+  .footer-section a:hover { opacity: 1; color: var(--gold); }
+  @media (max-width: 920px) {
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-right { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    footer { padding: clamp(40px, 6vh, 56px) clamp(24px, 6vw, 80px); }
+    .footer-inner { gap: 32px; margin-bottom: 32px; }
+    .footer-right { grid-template-columns: 1fr; }
+  }
+
+/* Same gentle rise and easing as the homepage; visible without JavaScript. */
+.scroll-reveal { transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); transition-delay: var(--reveal-delay, 0ms); }
+.scroll-reveal.reveal-pending { opacity: 0; transform: translateY(26px); }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal, .scroll-reveal.reveal-pending { opacity: 1; transform: none; transition: none; }
+}
+
+.hero-photo { object-fit:cover; object-position:50% 65%; border-radius:18px; }
+.story-gallery { position:relative; border:0; padding:0; background:var(--off-white-alt); border-radius:16px; text-align:left; color:white; isolation:isolate; }
+.story-stack { cursor:pointer; box-shadow:6px 7px 0 var(--taupe),12px 14px 0 var(--off-white-alt); margin-bottom:14px; }
+.story-slide { display:block; position:absolute; inset:0; overflow:hidden; border-radius:16px; }
+.story-slide[hidden] { display:none; }
+.story-slide img { display:block; width:100%; height:100%; object-fit:cover; }
+.story-caption { position:absolute; bottom:0; left:0; right:0; padding:40px 45px 15px 16px; background:linear-gradient(transparent,rgba(0,0,0,.78)); font:500 12px/1.5 'Plus Jakarta Sans',sans-serif; }
+.story-counter { position:absolute; top:12px; right:12px; background:rgba(0,0,0,.6); border-radius:20px; padding:5px 9px; font-size:11px; }
+.story-next { position:absolute; right:15px; bottom:13px; width:16px; height:16px; line-height:0; }
+.story-next svg { display:block; width:100%; height:100%; }
+</style><link rel="stylesheet" href="../../assets/css/spacing574b.css?v=mobile-rhythm-4">
+<link rel="stylesheet" href="../../assets/css/componentscde4.css?v=hero-panels-2">
+
+<link rel="canonical" href="index.html">
+<link rel="stylesheet" href="../../assets/articles/articles.css">
+<link rel="icon" type="image/png" href="../../assets/branding/favicon.png">
+</head><body class="page-articles"><nav>
+  <a href="../../index.html#home" class="logo">Madiha Rasheed</a>
+  <ul class="nav-links">
+    <li><a href="../../index.html#home">Home</a></li>
+    <li><a href="../../about/index.html">About</a></li>
+    <li><a href="../../philosophy/index.html">My Philosophy</a></li>
+    <li class="nav-item">
+      <button class="nav-trigger" aria-expanded="false">Content
+        <svg class="chevron" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown">
+        <a href="../index.html">Articles</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <button class="nav-trigger" aria-expanded="false">
+        Work With Me
+        <svg class="chevron" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown">
+        <a href="../../speaker/index.html">Public Speaking<span class="item-sub">Book me for an event</span></a>
+      </div>
+    </li>
+    <li><a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription" class="cta-link">Subscribe to Newsletter</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav><main class="article-reader"><a class="articles-back" href="../index.html">All articles</a><article><header><h1>The Importance Of Habits</h1><p class="article-meta">Madiha Rasheed · 10 min read</p></header><div class="article-cover"><img src="../../assets/articles/the-importance-of-habits.png" alt="" loading="lazy" decoding="async"></div><div class="article-prose"><blockquote>
+<p>"We are what we repeatedly do. Excellence, then, is not an act, but a habit" - Aristotle
+</p>
+</blockquote>
+<p>If you want to be <strong>excellent</strong>, you <em>need</em> to build good habits. </p>
+<p>You are a result of your habits. </p>
+<p>Humans are very <strong>habitual</strong>. We do the <strong>same</strong> things <strong>repeatedly</strong> and follow <strong>patterns</strong> more often than we think. Do you have a <strong>certain phrase</strong> that you say a lot? A <strong>specific greeting</strong> you always use with friends or family? Those are <strong>habits.</strong> They are <strong>deeply embedded</strong> in our actions from a young age.</p>
+<p><em>Babies suck on their thumbs</em> - <strong>Habit</strong>.</p>
+<p><em>Nail biting</em> - <strong>Habit</strong>.</p>
+<p><em>Waking up and check your phone</em> - <strong>Habit</strong>.</p>
+<p>To live an effective life, you want to <strong>build good habits</strong> like <em>eating healthy, exercising</em> and <em>being productive</em>, whilst <strong>breaking bad habits</strong> like <em>procrastination, impatience</em> and so on.</p>
+<p>Habits can work <strong><em>for us</em></strong> or <em><strong>against us</strong>.</em> </p>
+<h2>Gravity</h2>
+<blockquote>
+<p>Habits are powerful factors in our lives. Because they are consistent, often unconscious patterns, they constantly, daily, express our character and produce our effectiveness...or ineffectiveness. - The 7 Habits Of Highly Effective People
+</p>
+</blockquote>
+<p>The following analogy makes a lot of sense. I read this in <strong>Stephen Covey's</strong> book <strong>'The 7 Habits Of Highly Effective People'.</strong> For short I'll call this <em>The 7H Book.</em></p>
+<p>Think back to the voyage of <strong>Apollo 11</strong>. The astronauts had to break out of the earth's <strong>gravitational pull.</strong> More energy was spent in the <strong>first few minutes of lift off</strong>, in the <strong>first few miles</strong> of their journey than was spent over the following days to travel <strong>half a million miles</strong>.</p>
+<p>Habits, like the earth, have <strong>tremendous gravity pull.</strong> Breaking them can require <strong>a lot of work</strong>, like the Apollo 11 needed a lot of energy.</p>
+<p>Breaking deeply embedded habitual tendencies such as <em>procrastination, impatience, criticalness</em> or <em>selfishness</em> that violate basic principles of <strong>human effectiveness</strong> involves <strong>more than a little willpower</strong> and a few minor changes in our lives.</p>
+<p>Once we <strong>break out</strong> of that gravity pull, our freedom takes on a <strong>whole new dimension.</strong></p>
+<h2>'Habits' Defined</h2>
+<p>In <em>The 7H Book,</em> Stephen defines a habit as the cross section of <strong><em>knowledge, skill</em></strong> and <strong><em>desire</em></strong>.</p>
+<p>Let's break this down.</p>
+<ul>
+<li><strong>Knowledge</strong> - the <strong><em>what</em>* to do and the </strong>why*<em>.</em></li>
+<li><strong>Skill</strong> - <em>the </em><em>how</em><em> to do it.</em></li>
+<li><strong>Desire</strong> - <em>the motivation, the </em><em>want</em><em> to do it.</em></li>
+</ul>
+<p>To build a habit successfully, you must do <strong>all three</strong>.</p>
+<p><img alt="" decoding="async" loading="lazy" src="../../assets/articles/e157a5a10a9cd81d.png"/></p>
+<p><em>The image above is from page 56 of the The 7H Book (25th Anniversary Edition).</em></p>
+<h3>Lacking Parts</h3>
+<blockquote>
+<p>Creating a habit requires work in all three dimensions.
+</p>
+</blockquote>
+<p><strong>Lack of Knowledge</strong></p>
+<p>Listening is a key part of being a good communicator, but many people don't <strong>know</strong> it's importance.</p>
+<p>They may have the <strong><em>desire</em></strong> and <strong><em>skill</em></strong> to be a better communicator, but without the <strong><em>knowledge</em></strong> they won't think to build the habit of listening.</p>
+<p><strong>Lack of Skill</strong></p>
+<p>Maybe you <strong>know</strong> you should listen <strong><em>(knowledge)</em></strong>, and you might <strong>want</strong> to listen <strong><em>(desire)</em></strong>, but you may not know <strong>how</strong> to listen, so it is impossible to do so without knowing <strong>how <em>(skill).</em></strong></p>
+<p><strong><em>Lack of Desire</em></strong></p>
+<p>I'm sure we are all <strong>aware</strong> that exercise is good for us (<strong><em>knowledge)</em></strong> and we know <strong>how</strong> to do it (<strong><em>skill),</em></strong> but without the <strong>want (<em>desire)</em></strong> to do so, it won't happen.</p>
+<h2>Take Action</h2>
+<blockquote>
+<p>“Any man who reads too much and uses his brain too little falls into lazy habits of thinking” - Albert Einstein
+</p>
+</blockquote>
+<p>It makes a lot of sense in theory but as usual with <strong>any life advice I share</strong>, knowing this <em>won't</em> make a difference. It's all about the <strong>action you take.</strong></p>
+<p>In order to make that easy for you, I've made this little manual for forming habits. Below I have filled it in using <strong>exercise</strong> as an example.</p>
+<h3>Exercise</h3>
+<blockquote>
+<p>Knowledge</p>
+<ul>
+<li><em><strong>What is the habit:</strong> Exercising regularly.</em></li>
+<li><em><strong>Why do I want this habit:</strong> To improve my physical and mental health.</em></li>
+</ul>
+<p>Skill</p>
+<ul>
+<li><em><strong>How do I do it:</strong> Use a workout plan that I can follow consistently and correct form (do things properly) when exercising.</em></li>
+</ul>
+<p>Desire</p>
+<ul>
+<li><em><strong>Why do I want to do it:</strong> I want to look more toned.</em></li>
+</ul>
+</blockquote>
+<p>Filling this manual out for different habits can show you <strong>exactly where</strong> you are <strong>lacking</strong> in building a habit.</p>
+<p>Creating habits can be a <strong>painful process</strong>. We tend to <strong>dislike change</strong>. When you have a habit <strong>deeply embedded</strong> into your life, something that has been that way <strong>since childhood</strong>, changing that requires motivation by a higher purpose, by the willingness to subordinate what you think you want now for what you want later.</p>
+<h2>Resistance</h2>
+<blockquote>
+<p>Habits can be learned and unlearned.
+</p>
+</blockquote>
+<p><strong>Resistance</strong> is the <strong>barrier</strong> between <em>you</em> and <em>getting things done</em>.</p>
+<p><strong>More resistance</strong> makes it <strong>harder</strong> to get things done.</p>
+<h3>Good Habits</h3>
+<p><strong>Good habits</strong> that are hard to build often have <strong>a lot of resistance</strong>, which makes them harder to stick to.</p>
+<p>It takes relatively <strong>more effort</strong> to <em>get dressed and drive to the gym</em>, than to <em>watch Netflix</em> all day.</p>
+<h3>Bad Habits</h3>
+<p><strong>Bad habits</strong> have very <strong>little resistance</strong>, which is why we can fall into an endless pit of procrastination with such <strong>ease</strong>.</p>
+<p>It is very <strong>easy</strong> to <em>unlock your phone and watch random YouTube videos for hours</em> on end, compared to <em>writing an essay</em>, for example.</p>
+<p>Something I found useful in <strong>building new habits</strong> was trying to <strong>reduce</strong> and <strong>increase resistance</strong> where necessary.</p>
+<h3>Adding Resistance - Breaking A Bad Habit</h3>
+<p><em>Scrolling through social media apps</em> is a <strong>bad habit</strong> of mine, so to <strong>increase the resistance</strong> to this habit, I did the following:</p>
+<ul>
+<li>I <strong>removed</strong> social media apps from my home screen (iPhone users, move them to the last page of the home screen)</li>
+<li>I <strong>turned off</strong> all social media app notifications (except WhatsApp)</li>
+</ul>
+<p>Now, the only time I go on the apps is when I can be bothered to find them amongst my giant library of apps.</p>
+<p>Having notifications off means that whenever I <em>do</em> check them, I usually just <strong>respond to any messages</strong> rather than <strong>aimlessly scrolling</strong>. Sometimes I unlock my phone and I see the empty home screen and think <em>Ah I moved the social media apps for a reason,</em> so I just lock my phone and carry on with my day.</p>
+<p>When I <strong>added this resistance</strong>, I started noticing how often I unlock my phone in a day for no reason whatsoever. I was waiting in a queue at the post office recently and I reached for my phone almost instinctively. I noticed of course, that I was just doing this to <strong>escape the few minutes of silence with my own mind</strong>, but I put my phone away and did the opposite.</p>
+<p>I waited in line. No phone. Just me, my parcel and my thoughts.</p>
+<p>I know what you're thinking, what a <em>psychopath</em>, right?</p>
+<p>When you build resistance to a bad habit like this, over time you will <strong>naturally disengage with it.</strong> On that note, you can also <strong>change the level of resistance.</strong></p>
+<p>I know some people <em>delete the apps</em> and only access them on the internet when on a laptop/computer. Others have a <strong>designated hour of the day</strong> where they can <strong>check social media</strong> to their heart's content.</p>
+<p>Just <strong>find something that works for you.</strong> Experiment with it.</p>
+<h3>Removing Resistance - Building A Good Habit</h3>
+<p><em>Reading before bed</em> is a <strong>good habit</strong> that I want to do more of. Usually when I get in bed I can <strong>easily get distracted</strong> by my phone or laptop and completely forget I was meant to read in the first place, so I do the following:</p>
+<ul>
+<li>I leave my book or kindle on my bed in <strong>plain sight.</strong></li>
+<li>I leave my phone and my laptop <strong>on my desk</strong>, a few metres <strong>away from my bed.</strong></li>
+</ul>
+<p>Now, when I get into bed, if my phone is in my hand, <strong>I see the book</strong> and it <strong>reminds me</strong> to leave my phone elsewhere <em>before</em> I lie down and get lost in the digital world. Since my book is there, I pick it up and follow my 2 page rule:</p>
+<blockquote>
+<p>You have to read a minimum of 2 pages. No less. After 2 pages, if you feel like reading more, feel free to carry on.
+</p>
+</blockquote>
+<p>Fortunately, this rule <strong>reduces the resistance</strong> to start, because by the time I'm 2 pages in I usually want to carry on reading. In the odd circumstance that I <em>don't feel like reading</em> on, I choose a different book - this is one of the benefits of <strong>reading multiple books at once</strong>. If you juggle multiple Netflix series at once, try it with books too.</p>
+<p>The idea with <strong>good habits</strong> is to make it as <strong>easy as possible</strong> to do them. If you want to workout in the morning, <strong>set out your gym clothes</strong> and water bottle before you sleep, ready for when you wake up. <strong>Make a playlist</strong> to get you moving. <strong>Find a workout partner</strong> to hold you <strong>accountable</strong>.</p>
+<p><strong>Every habit</strong> comes with <strong>resistance.</strong> The trick is <strong>increasing</strong> or <strong>decreasing</strong> that resistance to make the occurrence of that habit <strong>more</strong> or <strong>less</strong> likely.</p>
+<h3>Reverse Psychology</h3>
+<p>There are habits like <strong>exercising and studying</strong> which reap <strong>benefits and reward</strong> at the <strong>end</strong> of the habit. Most people would agree that on days when they don't necessarily feel like working out, once they complete the workout they <strong>leave the gym</strong> in a <strong>better head space</strong> having done the workout.</p>
+<p>So how do you combat that <strong>negative mindset</strong> before doing the habit? I use <strong>feedback</strong> in a <strong>reverse psychology fashion</strong>.</p>
+<p>When I leave the gym and I feel good, sometimes I <em>record a little video</em> for myself, or I write a <em>short journal entry</em> of how good I feel. So next time I'm lacking the <strong>desire</strong> to do something, I look back on how it <strong>made me feel</strong> last time. <em>That</em> can help spark the <strong>desire</strong> in you.</p>
+<p>I have plenty of little <strong>motivational reminder</strong>s for <em>studying, working out, getting up early</em> on my phone. The way I see it, how can I <em>not</em> take my own advice from these little videos and journal entries?</p>
+<p>If that doesn't work, just <strong>suck it up and do it anyway</strong>. You'll be doing your future self a favour.</p>
+<h2>Productive procrastination</h2>
+<p>Let's be honest we all <strong>procrastinate</strong> to an extent. Some more than others but it is a <strong>universal battle</strong> we all face at some point. <strong>Productive procrastination</strong> is something I like to do to justify <em>not doing the main task at hand</em>.</p>
+<p>This is when you <strong>side track</strong> from the <strong>main task</strong> at hand to attend to another task, which although is of <strong>less importance</strong>, it’s still <strong>being productive</strong>. I think this is an acceptable level of procrastination so long as the main task is returned to after completing the side task.</p>
+<p>It's like taking a break when writing an essay to clean your room. (I'm guilty of this). Both tasks are productive but <em>really</em> I'm just procrastinating, productively.</p>
+<p>If you 're going to procrastinate, at least do something productive, right?</p>
+<h2>Get Up And Go</h2>
+<p>This is a little piece of advice that I use. I keep a white board in my room. Sometimes I write a quick To-Do list on there. To motivate myself to do the things on there, in big letters I write:</p>
+<h3><strong>G.U.A.G (Get Up And Go)</strong></h3>
+<p>It's quite self explanatory but, I just literally get up and go. If you move quick you won't give your brain enough time to talk yourself out of it. It's not fool proof but it has definitely worked for me, so maybe it can work for you too. When you want to build a habit, this is a good method to break out of the <strong>gravity pull</strong> of a habit.</p>
+<h2>The 5 Second Rule</h2>
+<p>This is Mel Robbins' idea for being productive, tackling anxiety and much more. Mel has done a lot of research and reading around how and why this works. I think this method can be used to get some activation energy when starting a habit.</p>
+<p>I can't do it justice in this little paragraph so here are some sources:</p>
+<ul>
+<li>Her book 'The 5 Second Rule'</li>
+<li>This video (Skip to 03:18 for the main part) - <strong>WATCH THIS FIRST.</strong></li>
+<li>This video (Skip to 02:20 for the main part)</li>
+<li>Her TedTalk</li>
+</ul>
+<h3>In short:</h3>
+<p>When you need to get something done you <strong>IMMEDIATELY</strong> count from 5 down to 0 in your head or out loud, then you do whatever the task is.</p>
+<p>5, 4, 3, 2, 1, GO. Zero hesitation.</p>
+<p>I haven't read the book, so I won't say anything more, but her videos explain it quite nicely. It works.</p>
+<h2>Key Points</h2>
+<ul>
+<li>We are defined by our habits, good or bad.</li>
+<li>Aim to increase good habits and decrease bad habits.</li>
+<li>A habit is successfully formed when you have the <strong><em>knowledge, skill</em></strong> and <strong><em>desire</em></strong> for it.</li>
+<li>Habits have resistance. Reduce and increase resistance where necessary to <strong>make life easy.</strong></li>
+<li>Use methods like <strong><em>The 5 Second Rule, G.U.A.G</em></strong> and <strong><em>Productive Procrastination (There are plenty more out there).</em></strong></li>
+</ul></div></article><a class="articles-back article-bottom" href="../index.html">Back to all articles</a></main><footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-logo">Madiha Rasheed</div>
+      <div class="footer-copyright">© 2026. All rights reserved.</div>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/madiha-rasheed-39660b290/" target="_blank" rel="noopener" class="social-icon" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zm7 0h3.83v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.32h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96v5.7h-4v-12z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-section">
+        <h3>More</h3>
+        <ul>
+          <li><a href="../../about/index.html">About</a></li>
+          <li><a href="mailto:miss.madiharasheed@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Free Content</h3>
+        <ul>
+          <li><a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription">Newsletter</a></li>
+          <li><a href="../index.html">Articles</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer><script data-cfasync="false" src="../../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="../../assets/toolkit/navigation.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"33a21088b60c40adab962601084dde46","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+<!-- Mirrored from https://doctordaanish.com/articles/the-importance-of-habits/ by HTTrack Website Copier/3.x [XR&CO], Sun, 20 Dec 2026 08:59:24 GMT -->
+</html>

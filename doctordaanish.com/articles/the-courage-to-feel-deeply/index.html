@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Mirrored from https://doctordaanish.com/articles/the-courage-to-feel-deeply/ by HTTrack Website Copier/3.x [XR&CO], Sun, 20 Dec 2026 08:59:43 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>The courage to feel deeply | Madiha Rasheed</title>
+<meta name="description" content="If I can normalise the expression of emotion for one person today, then I consider this a success.">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>  :root {
+    --burgundy: #4A235A;
+    --burgundy-dark: #2E1437;
+    --off-white: #FAF8F3;
+    --off-white-alt: #F2EBDD;
+    --near-black: #292929;
+    --gold: #C2A46D;
+    --gold-bright: #E4C787;
+    --taupe: #D8D0C5;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  /* ---- Nav ---- */
+  nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(20px, 5vw, 80px);
+    background: var(--off-white);
+    border-bottom: 1px solid var(--taupe);
+  }
+  .logo {
+    font-family: 'Newsreader', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--near-black);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 36px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    color: var(--near-black);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links .cta-link {
+    color: var(--off-white);
+    font-weight: 600;
+    background: var(--burgundy);
+    border: 1px solid var(--burgundy);
+    border-radius: 999px;
+    padding: 9px 18px;
+    opacity: 1;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .nav-links .cta-link:hover {
+    background: var(--burgundy-dark);
+    color: var(--off-white);
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+
+  /* ---- Nav dropdowns ---- */
+  .nav-item {
+    position: relative;
+  }
+  .nav-item > .nav-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--near-black);
+    opacity: 0.85;
+    cursor: pointer;
+    padding: 0;
+  }
+  .nav-item:hover > .nav-trigger,
+  .nav-item.open > .nav-trigger { opacity: 1; }
+  .nav-trigger .chevron {
+    width: 9px;
+    height: 9px;
+    transition: transform 0.2s ease;
+  }
+  .nav-item.open .chevron,
+  .nav-item:hover .chevron {
+    transform: rotate(180deg);
+  }
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background: var(--off-white);
+    border: 1px solid var(--taupe);
+    border-radius: 12px;
+    min-width: 240px;
+    padding: 8px;
+    box-shadow: 0 16px 32px rgba(41, 41, 41, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    z-index: 60;
+  }
+  .nav-item:hover .dropdown,
+  .nav-item.open .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  .dropdown a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 1;
+    transition: background 0.15s ease;
+  }
+  .dropdown a:hover { background: var(--taupe); opacity: 1; }
+  .dropdown a .item-sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.65;
+    margin-top: 2px;
+  }
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--near-black);
+    margin: 5px 0;
+    transition: 0.25s ease;
+  }
+
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--off-white); color: var(--near-black); font-family: 'Plus Jakarta Sans', sans-serif; }
+a { color: var(--burgundy); text-underline-offset: 4px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 5px; }
+.nav-links a[aria-current="page"] { color: var(--burgundy); opacity: 1; text-decoration: underline; }
+.about-hero { background: var(--off-white-alt); padding: clamp(40px,6vw,88px) clamp(24px,6vw,80px) 0; }
+.about-hero-inner { max-width: 1180px; margin: auto; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: clamp(32px,6vw,88px); }
+h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-weight: 500; line-height: 1.06; letter-spacing: -.035em; margin: 0 0 24px; }
+.hero-summary { font-size: clamp(16px,1.4vw,18px); line-height: 1.85; opacity: .8; max-width: 58ch; }
+.photo-placeholder { background: #e8e8e8; color: #626262; border-radius: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center; }
+.photo-placeholder small { font-size: 12px; }
+.hero-photo { aspect-ratio: 4 / 5; width: 100%; max-width: 360px; justify-self: end; }
+.about-wave { display: block; width: 100%; height: clamp(48px,7vw,100px); background: var(--off-white-alt); }
+.timeline { max-width: 1100px; margin: auto; padding: clamp(40px,6vw,80px) clamp(24px,6vw,64px); }
+.timeline-list { list-style: none; padding: 0; margin: 0; }
+.timeline-entry { position: relative; border-left: 1px solid var(--taupe); padding: 0 0 clamp(56px,7vw,96px) clamp(24px,4vw,52px); }
+.timeline-entry::before { content: ''; position: absolute; width: 11px; height: 11px; background: var(--gold); border-radius: 50%; left: -6px; top: 8px; box-shadow: 0 0 0 6px var(--off-white); }
+.timeline-entry h2 { font-family: 'Plus Jakarta Sans',sans-serif; font-size: 19px; font-weight: 700; color: var(--gold); margin: 0 0 24px; }
+.entry-content { display: flex; align-items: flex-start; gap: clamp(24px,4vw,48px); }
+.entry-content p { flex: 1; margin: 0; font-size: 16px; line-height: 1.9; color: rgb(41 41 41 / .85); }
+.timeline-photo { width: 400px; max-width: 45%; aspect-ratio: 4 / 3; flex-shrink: 0; }
+.closing { margin: 0 auto; max-width: 760px; padding: 16px 0 40px; font-size: 18px; line-height: 1.9; }
+.closing p { margin: 0 0 24px; }
+.closing .signature { font-family: "Caveat", cursive; font-size: clamp(44px, 5vw, 60px); font-weight: 500; line-height: 1.2; color: var(--burgundy); margin-top: 32px; }
+@media (max-width:920px) {
+  nav { flex-wrap: wrap; gap: 16px; }
+  .nav-toggle { display: block; }
+  .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 20px; }
+  .nav-links.mobile-open { display: flex; }
+  .dropdown { position: static; transform: none; display: none; opacity: 1; visibility: visible; margin-top: 12px; min-width: 0; }
+  .nav-item.open .dropdown { display: block; transform: none; }
+  .nav-links .cta-link { display: inline-block; }
+  .entry-content { flex-direction: column; }
+  .timeline-photo { max-width: 100%; }
+}
+@media (max-width:720px) {
+  .about-hero-inner { grid-template-columns: 1fr; }
+  .hero-photo { grid-row: 1; justify-self: center; max-width: 260px; }
+  .timeline { padding-left: 28px; padding-right: 24px; }
+  .closing { font-size: 16px; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--near-black);
+    color: var(--off-white);
+    padding: clamp(56px, 8vh, 80px) clamp(24px, 6vw, 80px);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(48px, 8vw, 80px);
+    margin-bottom: clamp(48px, 6vh, 64px);
+  }
+  .footer-left { display: flex; flex-direction: column; gap: 32px; }
+  .footer-logo {
+    font-family: 'Newsreader', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--off-white);
+    margin: 0;
+  }
+  .footer-copyright { font-size: 13px; color: var(--off-white); opacity: 0.65; line-height: 1.5; }
+  .footer-socials { display: flex; gap: 20px; }
+  .social-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(250, 248, 243, 0.3);
+    color: var(--off-white); text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .social-icon:hover { background: rgba(250, 248, 243, 0.1); border-color: var(--gold); color: var(--gold); }
+  .social-icon svg { width: 20px; height: 20px; fill: currentColor; }
+  .social-icon svg[fill="none"] { fill: none; }
+  .footer-right { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 5vw, 56px); }
+  .footer-section h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--gold); margin: 0 0 16px; opacity: 0.9;
+  }
+  .footer-section ul { list-style: none; margin: 0; padding: 0; }
+  .footer-section li { margin-bottom: 12px; }
+  .footer-section a {
+    color: var(--off-white); text-decoration: none; font-size: 14px;
+    line-height: 1.6; opacity: 0.8; transition: opacity 0.2s ease, color 0.2s ease;
+  }
+  .footer-section a:hover { opacity: 1; color: var(--gold); }
+  @media (max-width: 920px) {
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-right { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    footer { padding: clamp(40px, 6vh, 56px) clamp(24px, 6vw, 80px); }
+    .footer-inner { gap: 32px; margin-bottom: 32px; }
+    .footer-right { grid-template-columns: 1fr; }
+  }
+
+/* Same gentle rise and easing as the homepage; visible without JavaScript. */
+.scroll-reveal { transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); transition-delay: var(--reveal-delay, 0ms); }
+.scroll-reveal.reveal-pending { opacity: 0; transform: translateY(26px); }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal, .scroll-reveal.reveal-pending { opacity: 1; transform: none; transition: none; }
+}
+
+.hero-photo { object-fit:cover; object-position:50% 65%; border-radius:18px; }
+.story-gallery { position:relative; border:0; padding:0; background:var(--off-white-alt); border-radius:16px; text-align:left; color:white; isolation:isolate; }
+.story-stack { cursor:pointer; box-shadow:6px 7px 0 var(--taupe),12px 14px 0 var(--off-white-alt); margin-bottom:14px; }
+.story-slide { display:block; position:absolute; inset:0; overflow:hidden; border-radius:16px; }
+.story-slide[hidden] { display:none; }
+.story-slide img { display:block; width:100%; height:100%; object-fit:cover; }
+.story-caption { position:absolute; bottom:0; left:0; right:0; padding:40px 45px 15px 16px; background:linear-gradient(transparent,rgba(0,0,0,.78)); font:500 12px/1.5 'Plus Jakarta Sans',sans-serif; }
+.story-counter { position:absolute; top:12px; right:12px; background:rgba(0,0,0,.6); border-radius:20px; padding:5px 9px; font-size:11px; }
+.story-next { position:absolute; right:15px; bottom:13px; width:16px; height:16px; line-height:0; }
+.story-next svg { display:block; width:100%; height:100%; }
+</style><link rel="stylesheet" href="../../assets/css/spacing574b.css?v=mobile-rhythm-4">
+<link rel="stylesheet" href="../../assets/css/componentscde4.css?v=hero-panels-2">
+
+<link rel="canonical" href="index.html">
+<link rel="stylesheet" href="../../assets/articles/articles.css">
+<link rel="icon" type="image/png" href="../../assets/branding/favicon.png">
+</head><body class="page-articles"><nav>
+  <a href="../../index.html#home" class="logo">Madiha Rasheed</a>
+  <ul class="nav-links">
+    <li><a href="../../index.html#home">Home</a></li>
+    <li><a href="../../about/index.html">About</a></li>
+    <li><a href="../../philosophy/index.html">My Philosophy</a></li>
+    <li class="nav-item">
+      <button class="nav-trigger" aria-expanded="false">Content
+        <svg class="chevron" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown">
+        <a href="../index.html">Articles</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <button class="nav-trigger" aria-expanded="false">
+        Work With Me
+        <svg class="chevron" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown">
+        <a href="../../speaker/index.html">Public Speaking<span class="item-sub">Book me for an event</span></a>
+      </div>
+    </li>
+    <li><a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription" class="cta-link">Subscribe to Newsletter</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav><main class="article-reader"><a class="articles-back" href="../index.html">All articles</a><article><header><h1>The courage to feel deeply</h1><p class="article-meta">Madiha Rasheed · 8 min read</p></header><div class="article-cover"><img src="../../assets/articles/3add0f000327d52b.jpg" alt="" loading="lazy" decoding="async"></div><div class="article-prose"><p><strong>If I can normalise the expression of emotion for one person today, then I consider this a success.</strong></p><figure><a href="../../../substackcdn.com/image/fetch/%24s_%21tIzp%21%2cf_auto%2cq_auto_good%2cfl_progressive_steep/https_/substack-post-media.s3.amazonaws.com/public/images/c5236738-5e37-46f2-b5d2-459d5c741dd5_1672x941.jpg"><img alt="" decoding="async" loading="lazy" src="../../assets/articles/37745ef722062a57.jpg"/></a><figcaption>Me touching grass. I missed doing photography for the thumbnails on these posts.</figcaption></figure><p>If you’ve ever had the immense pleasure of attending one of my talks, you’ve likely seen me tear up on stage while the organisers run to bring me a box of tissues. If you haven’t, <strong><a href="https://www.instagram.com/p/DSpXI9PCB0U/">here’s a clip</a></strong> (no more FOMO). </p><p>Growing up, I’ve always been an emotional kid. I was incredibly curious about human behaviour and emotions. It led me down a path of observation, reading and deep reflection. Having studied Medicine, knowing the world of Psychiatry and Psychology I’ve learnt a thing or two on this topic. </p><p>My conclusion is that we live in a world deprived of feeling deeply. Life is all about surface-level, fleeting emotions. Everything is constantly changing — seldom do we take the time to sit with an emotion to understand its deepest roots in our psyche.</p><p>Here’s what I want to share with you today:</p><ol><li><p>Why I’m comfortable with being openly emotional (evidently)</p></li><li><p>What it has taught me about life</p></li><li><p>How you can learn to feel deeply</p></li></ol><hr/><h4><strong>Why I’m comfortable with crying (and why you should be too)</strong></h4><p>Think back to when you last cried with laughter. ROFL, stomach pain, silent smiling because you ran out of breath from the pure joy of laughter, with tears streaming down your cheeks.</p><p>In that instance, how do people respond?</p><p>A: “Hey! Stop laughing!”</p><p>B: <em><strong>*Laughs with you*</strong></em></p><p>It’s always B.</p><p>It’s widely accepted to cry out of joy and laughter, almost encouraged. In sadness, however, crying is seen as a shameful act. The most common response to a person crying out of sadness is, “don’t cry.”</p><p>Isn’t that odd?</p><p>Both joy and sadness are emotions on opposite sides of the spectrum; both, in extreme, result in tears, but one is acceptable while the other is framed as <strong>weakness</strong>.</p><p>I get it, nobody likes to see a loved one cry, so the premise of saying <em>‘don’t cry’</em> is out of compassion and love. But the underlying message is teaching us on a societal level that expressing sadness is not good for you. That it should be hidden, not expressed. The phrase ‘lump in the throat’ comes from the act of holding it in when you feel the need to cry. Granted it should be with the right people and in the right space, but why are we naturally inclined to hide and suppress negative emotions?</p><p>Did you know that crying is a physiological response to heightened stress that actually reduces stress? Think back to your last cry (I know that every single one of you has btw), once you expressed it, let it out, what were you left with?</p><p>Externally? Puffy eyes. Red cheeks. A wet beard (sorry girls). But internally? A sense of relief. A weight lifted off the shoulders. A level of clarity. </p><p>We often reflect deeply right at the <em>end</em> of the cry.</p><p>Emotional tears contain higher levels of cortisol (the stress hormone), so crying is a <strong>literal</strong> release of stress. The reason you can think clearly after crying is that you’ve just unloaded a lot of stress. Crying is <em>part</em> of the emotional processing that needs to happen, among other things I’ll get into. </p><p>So next time you’re feeling it, don’t be shy to let it out. It is a natural and healthy part of emotional processing, and it would be silly to think you can go your whole life without feeling sorrow, sadness or grief at some point.</p><hr/><h4>What it taught me</h4><p>Crying is an indication of deep emotions — when I’m giving a lecture or speaking to a close one, if I find myself getting tearful, it shows me the parts of my life that matter most. Although I am emotional, it still takes a lot to make me cry (I’m not a crybaby lol). It’s a phenomenal method to understand yourself better. </p><p>Let me share some examples of the last few times I cried: </p><ol><li><p>On my last flight home (I almost always cry on planes because I sit in deep thought) — on this occasion it was out of gratitude about my life right now. </p></li></ol><ol start="2"><li><p>Today in conversation with my mom — I could see the tears in her eyes too, but they only welled up a little. It was a nice conversation about the last decade of my life and how things have changed. </p></li><li><p>During prayer last weekend — I have a friend who is teaching me how to connect with prayer, and it really levelled up my connection, but I cried out of guilt that I’d wasted so many prayers without that connection (خشوع). </p></li></ol><p>Whether it’s joy, sadness, grief or pain, I like to sit with each emotion and feel it deeply. I almost invite it in and take a seat with it. I know that might sound weird or even like self-harm, but it’s quite the opposite. When you address and face your emotions head-on, you’re able to deal with them much better. </p><p>If you knew me personally, you’d know I’m extremely calm and rarely lose my temper. I have near complete control of my emotional state most of the time, not because I’m a robot, but quite the opposite. I feel deeply, and I understand my body. I know what each emotion feels like physically, where it starts and how it manifests. I have learnt to observe and take charge of my emotions, rather than let them dictate my next move. </p><p>I don’t act on impulse, nor on emotion. I act with logic while acknowledging the emotions simultaneously. A sweet combination where you’re not stoic, but you’re not an emotional wreck. Let me just add that I’m not perfect. I do falter, but I know how to take care of my internal state to a decent standard. </p><p>This is a skill set that I’ve learnt from feeling deeply. Sitting with emotions, journaling, reflecting and revisiting those reflections in later occurrences. I guess you’d call this emotional intelligence to an extent, but I just call it studying your internal self. It’s one of those really important things in life that they don’t teach you in school. </p><hr/><h4>So, how can I do the same? </h4><p>Good question. </p><p>The answer is simple, but it’s not easy. Let me break it down into digestible steps in true Madiha fashion. I love a good list. </p><ol><li><p>Spend more time in silence with your emotions. Just like a child on a hill watching the clouds float by, you need to spend time watching your internal state. Walking in nature is a good space to do this. </p></li><li><p>Write about your emotions while in heightened states — more importantly, <em>revisit </em>these entries later on when you’re back at baseline. That’s where you reflect again on what you think about your emotions from the third-person perspective. </p></li><li><p>Speak less, move slower, think longer before you do anything. Try to be more intentional with every aspect of living. You’ll surprise yourself how many actions are driven by fleeting emotions. </p></li><li><p>Talk about your emotions in great detail. Describe how you feel, then where you feel it. Talk about what it feels like and how it’s impacting your thoughts, behaviours and movement. Emotions are a full-body experience, so don’t be shy. </p></li></ol><p>In other words, I want you to treat your emotions like friends. When they knock on the door, answer and let them in. Make a cup of tea, sit with them, have a long chat and try to understand why they stopped by. Learn to live with them inside the house without letting them call the shots. Above all, remember that there is no such thing as a bad emotion, but only bad reactions. What defines a person is not what they feel but what they do with that feeling. A short-tempered person cannot control anger — the issue is not the anger, but how it’s dealt with and what happens after: </p><p><em>An outburst or a timeout?</em> </p><p>I’ve been actively journaling, walking in nature, reading books, writing and expressing myself for over a decade (that makes me sound old but let’s pretend I’m still 21). All I have learnt is that this is an ongoing learning process. Just as you begin to figure yourself out, <em>you change.</em> And you keep changing through life due to experience, people, location and environment over time. </p><p>The art of knowing oneself is a never-ending pursuit, but it will open up healthy relationships, accountability and understanding. Over time, you will find more resilience, better management of difficulty and a healthier avoidance of deep sadness. You will reach a point where you can pinpoint <strong>when </strong>and <strong>where </strong>something switched inside you, insha’Allah, allowing you to save yourself before you hit crisis. </p><p>Today’s post was started on a plane journey and finished in my bedroom, very much a stream of consciousness post that I’m oh so tempted to just post without even proofreading. I’ll read once more tomorrow before this goes live, but I just want to share one final message to the loyal reader who has stayed this far:</p><p>Being stoic is glorified in society. It’s seen as the epitome of self-development (probably because of the red pill movement), but in my experience, those who feel deeply and express themselves no matter which end of the spectrum they’re feeling, live better lives.</p><blockquote><p>“What an empty life it would be to not feel deeply. Vulnerability is the price we pay for a life rich in emotion.”</p></blockquote><hr/></div><p class="article-source">Originally published on <a href="https://daanishmahmood.substack.com/p/the-courage-to-feel-deeply" target="_blank" rel="noopener">Substack</a>.</p></article><a class="articles-back article-bottom" href="../index.html">Back to all articles</a></main><footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-logo">Madiha Rasheed</div>
+      <div class="footer-copyright">© 2026. All rights reserved.</div>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/madiha-rasheed-39660b290/" target="_blank" rel="noopener" class="social-icon" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zm7 0h3.83v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.32h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96v5.7h-4v-12z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-section">
+        <h3>More</h3>
+        <ul>
+          <li><a href="../../about/index.html">About</a></li>
+          <li><a href="mailto:miss.madiharasheed@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Free Content</h3>
+        <ul>
+          <li><a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription">Newsletter</a></li>
+          <li><a href="../index.html">Articles</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer><script data-cfasync="false" src="../../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="../../assets/toolkit/navigation.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"33a21088b60c40adab962601084dde46","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+<!-- Mirrored from https://doctordaanish.com/articles/the-courage-to-feel-deeply/ by HTTrack Website Copier/3.x [XR&CO], Sun, 20 Dec 2026 08:59:43 GMT -->
+</html>

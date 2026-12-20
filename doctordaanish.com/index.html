@@ -1,0 +1,2860 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from https://doctordaanish.com/ by HTTrack Website Copier/3.x [XR&CO], Sun, 20 Dec 2026 08:58:02 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madiha Rasheed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #4A235A;
+    --burgundy-dark: #2E1437;
+    --off-white: #FAF8F3;
+    --off-white-alt: #F2EBDD;
+    --near-black: #292929;
+    --gold: #C2A46D;
+    --gold-bright: #E4C787;
+    --taupe: #D8D0C5;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  /* ---- Global scroll-reveal system ---- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--off-white);
+    color: var(--near-black);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ---- Nav ---- */
+  nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(20px, 5vw, 80px);
+    background: var(--off-white);
+    border-bottom: 1px solid var(--taupe);
+  }
+  .logo {
+    font-family: 'Newsreader', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--near-black);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 36px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    color: var(--near-black);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links .cta-link {
+    color: var(--off-white);
+    font-weight: 600;
+    background: var(--burgundy);
+    border: 1px solid var(--burgundy);
+    border-radius: 999px;
+    padding: 9px 18px;
+    opacity: 1;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .nav-links .cta-link:hover {
+    background: var(--burgundy-dark);
+    color: var(--off-white);
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+
+  /* ---- Nav dropdowns ---- */
+  .nav-item {
+    position: relative;
+  }
+  .nav-item > .nav-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--near-black);
+    opacity: 0.85;
+    cursor: pointer;
+    padding: 0;
+  }
+  .nav-item:hover > .nav-trigger,
+  .nav-item.open > .nav-trigger { opacity: 1; }
+  .nav-trigger .chevron {
+    width: 9px;
+    height: 9px;
+    transition: transform 0.2s ease;
+  }
+  .nav-item.open .chevron,
+  .nav-item:hover .chevron {
+    transform: rotate(180deg);
+  }
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background: var(--off-white);
+    border: 1px solid var(--taupe);
+    border-radius: 12px;
+    min-width: 240px;
+    padding: 8px;
+    box-shadow: 0 16px 32px rgba(41, 41, 41, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    z-index: 60;
+  }
+  .nav-item:hover .dropdown,
+  .nav-item.open .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  .dropdown a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 1;
+    transition: background 0.15s ease;
+  }
+  .dropdown a:hover { background: var(--taupe); opacity: 1; }
+  .dropdown a .item-sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.65;
+    margin-top: 2px;
+  }
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--near-black);
+    margin: 5px 0;
+    transition: 0.25s ease;
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 92vh;
+    min-height: 560px;
+    overflow: hidden;
+  }
+  .wave-divider {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 90px;
+    z-index: 3;
+    line-height: 0;
+  }
+  .wave-divider svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  @media (max-width: 720px) {
+    .wave-divider { height: 50px; }
+  }
+  .hero video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(41,41,41,0.55) 0%, rgba(41,41,41,0.4) 35%, rgba(46, 20, 55,0.82) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 clamp(24px, 6vw, 80px) clamp(56px, 9vh, 110px);
+    max-width: 980px;
+  }
+  .hero-eyebrow {
+    color: var(--gold-bright);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin: 0 0 16px;
+    opacity: 1;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.35);
+  }
+  .hero h1 {
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-size: clamp(44px, 7.5vw, 88px);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--off-white);
+    margin: 0 0 10px;
+  }
+  .hero p.subhead {
+    font-size: clamp(17px, 2vw, 21px);
+    line-height: 1.5;
+    color: var(--off-white);
+    opacity: 0.92;
+    max-width: 560px;
+    margin: 0 0 24px;
+    font-weight: 400;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 17px 34px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--near-black);
+    border: 1px solid var(--gold);
+  }
+  .btn-primary:hover {
+    background: var(--gold-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(194, 164, 109, 0.45);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--off-white);
+    border: 1px solid rgba(250, 248, 243, 0.55);
+  }
+  .btn-secondary:hover {
+    background: rgba(250, 248, 243, 0.12);
+    transform: translateY(-2px);
+  }
+  .hero-socials {
+    display: flex;
+    gap: 20px;
+  }
+  .hero-socials a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(250, 248, 243, 0.4);
+    color: var(--off-white);
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .hero-socials a:hover {
+    background: rgba(250, 248, 243, 0.15);
+    border-color: rgba(250, 248, 243, 0.7);
+  }
+  .hero-socials svg { width: 18px; height: 18px; fill: currentColor; }
+  .hero-socials a[aria-label="Instagram"] svg { fill: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .hero-socials a { transition: none; }
+  }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .hero { height: 100vh; min-height: 640px; }
+    .hero-content { padding-bottom: 64px; }
+  }
+
+  /* Touch devices: hover doesn't apply, dropdown opens via .open class on tap */
+  @media (hover: none) {
+    .nav-item:hover .dropdown { opacity: 0; visibility: hidden; transform: translateX(-50%) translateY(6px); }
+    .nav-item:hover .chevron { transform: none; }
+    .nav-item.open .dropdown { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    .nav-item.open .chevron { transform: rotate(180deg); }
+  }
+
+  /* ---- Credibility strip ---- */
+  .credibility {
+    width: 100%;
+    background: var(--off-white-alt);
+    padding: clamp(16px, 2.5vh, 28px) clamp(24px, 6vw, 80px) clamp(96px, 12vh, 128px);
+    position: relative;
+    overflow: hidden;
+  }
+  .credibility-row {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: stretch;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 0;
+    text-align: left;
+    padding: 0 28px;
+    border-left: 1px solid var(--taupe);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .stat.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .stat:nth-child(1) { transition-delay: 0s; }
+  .stat:nth-child(2) { transition-delay: 0.12s; }
+  .stat:nth-child(3) { transition-delay: 0.24s; }
+  .stat:nth-child(4) { transition-delay: 0.36s; }
+  @media (prefers-reduced-motion: reduce) {
+    .stat { opacity: 1; transform: none; transition: none; }
+  }
+  .stat:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+  .stat-value {
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-size: clamp(26px, 3vw, 36px);
+    color: var(--near-black);
+    line-height: 1.1;
+  }
+  .stat-label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--near-black);
+    opacity: 0.6;
+    line-height: 1.3;
+  }
+  @media (max-width: 720px) {
+    .credibility-row { flex-wrap: wrap; gap: 28px 0; }
+    .stat { flex: 1 1 46%; border-left: none; padding: 0 16px 0 0; }
+    .stat:nth-child(odd) { padding-left: 0; }
+  }
+
+  /* ---- How can I help you (pinned crossfade) ---- */
+  .help {
+    position: relative;
+    background: var(--off-white);
+    padding: clamp(56px, 9vh, 96px) 0 0;
+  }
+  .help-sticky {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+  }
+  .help-header {
+    text-align: center;
+    margin-bottom: clamp(24px, 4vh, 44px);
+    padding: 0 clamp(24px, 6vw, 80px);
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .help-header.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .help-header h2 {
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: clamp(30px, 4.2vw, 48px);
+    line-height: 1.25;
+    color: var(--near-black);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .help-header h2 em {
+    font-style: italic;
+    font-weight: 700;
+    position: relative;
+    color: var(--near-black);
+    display: inline-block;
+  }
+  .help-header .circle-mark {
+    position: absolute;
+    left: -12%;
+    top: -70%;
+    width: 164%;
+    height: 220%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .help-header h2 em .word-text {
+    position: relative;
+    z-index: 1;
+  }
+  .help-header .circle-mark path {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-dasharray: 280;
+    stroke-dashoffset: 280;
+    transition: stroke-dashoffset 1.3s ease 0.35s;
+  }
+  .help-header.in-view .circle-mark path {
+    stroke-dashoffset: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .help-header { opacity: 1; transform: none; transition: none; }
+    .help-header .circle-mark path { stroke-dashoffset: 0; transition: none; }
+  }
+  /* ---- Testimonial strip ---- */
+  .testimonial-strip {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin-top: clamp(40px, 6vh, 64px);
+    margin-bottom: clamp(16px, 2.5vh, 28px);
+    cursor: grab;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black 6%, black 94%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, black 6%, black 94%, transparent 100%);
+  }
+  .testimonial-strip.dragging {
+    cursor: grabbing;
+  }
+  .testimonial-track {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    width: max-content;
+    will-change: transform;
+  }
+  .testimonial-card {
+    flex: 0 0 280px;
+    background: var(--off-white-alt);
+    border: 1px solid var(--taupe);
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-sizing: border-box;
+    user-select: none;
+  }
+  .testimonial-card p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--near-black);
+    margin: 0;
+  }
+  .testimonial-card .testimonial-author {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--burgundy);
+  }
+  .testimonial-card .testimonial-course {
+    font-weight: 400;
+    color: var(--near-black);
+    opacity: 0.55;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .testimonial-strip {
+      overflow-x: auto;
+      cursor: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+  @media (max-width: 720px) {
+    .testimonial-card { flex-basis: 240px; }
+  }
+
+  .help-carousel {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+  }
+  .carousel-prev { left: clamp(12px, 3vw, 40px); }
+  .carousel-next { right: clamp(12px, 3vw, 40px); }
+  .carousel-viewport {
+    overflow: hidden;
+    width: 100%;
+    -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.5) 0%, black 14%, black 86%, rgba(0,0,0,0.5) 100%);
+    mask-image: linear-gradient(to right, rgba(0,0,0,0.5) 0%, black 14%, black 86%, rgba(0,0,0,0.5) 100%);
+  }
+  .carousel-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+    will-change: transform;
+  }
+  .carousel-track.no-anim {
+    transition: none;
+  }
+  .carousel-card {
+    flex: 0 0 min(460px, 60vw);
+    background: var(--off-white-alt);
+    border: 1px solid var(--taupe);
+    border-radius: 28px;
+    padding: clamp(20px, 3vw, 32px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    box-sizing: border-box;
+    opacity: 0.35;
+    filter: blur(2.5px);
+    transform: scale(0.9);
+    transition: opacity 0.4s ease, transform 0.4s ease, filter 0.4s ease;
+  }
+  .carousel-card.active {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+  .carousel-card .help-tag {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--burgundy);
+  }
+  .carousel-card h3 {
+    font-family: 'Newsreader', serif;
+    font-weight: 600;
+    font-size: clamp(24px, 2.8vw, 30px);
+    line-height: 1.2;
+    color: var(--near-black);
+    margin: 0;
+  }
+  .carousel-card .card-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--near-black);
+  }
+  .carousel-card .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .carousel-card p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--near-black);
+    opacity: 0.75;
+    margin: 0;
+  }
+  .carousel-card .btn {
+    margin-top: 4px;
+    padding: 13px 28px;
+    font-size: 14.5px;
+    background: var(--burgundy);
+    color: var(--off-white);
+    border: 1px solid var(--burgundy);
+  }
+  .carousel-card .btn:hover {
+    background: var(--burgundy-dark);
+  }
+  .carousel-arrow {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--off-white);
+    border: 1px solid var(--taupe);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .carousel-arrow:hover {
+    background: var(--burgundy);
+    transform: scale(1.05);
+  }
+  .carousel-arrow:hover svg { stroke: var(--off-white); }
+  .carousel-arrow svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--near-black);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.2s ease;
+  }
+
+  @media (max-width: 720px) {
+    .carousel-card { flex: 0 0 78vw; }
+    .carousel-arrow { width: 40px; height: 40px; }
+  }
+
+  /* ---- Diagonal divider into the logos strip ---- */
+  .diagonal-divider {
+    position: relative;
+    width: 100%;
+    height: 90px;
+    margin-top: -1px;
+    background: linear-gradient(180deg, var(--off-white) 0%, var(--off-white-alt) 100%);
+  }
+  @media (max-width: 720px) {
+    .diagonal-divider { height: 56px; }
+  }
+
+  /* ---- Logos strip ---- */
+  .logos {
+    width: 100%;
+    background: var(--off-white);
+    padding: clamp(12px, 2vh, 20px) 0 clamp(56px, 8vh, 88px);
+    margin-top: -1px;
+  }
+  .logos-label {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--near-black);
+    opacity: 0.55;
+    margin: 0 0 clamp(28px, 4vh, 40px);
+  }
+  .logos-strip {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black 8%, black 92%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, black 8%, black 92%, transparent 100%);
+  }
+  .logos-track {
+    display: flex;
+    align-items: center;
+    gap: clamp(40px, 6vw, 72px);
+    width: max-content;
+    animation: logos-marquee 38s linear infinite;
+  }
+  .logos-strip:hover .logos-track {
+    animation-play-state: paused;
+  }
+  @keyframes logos-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .logo-item {
+    flex: 0 0 auto;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    opacity: 0.85;
+    transition: opacity 0.25s ease;
+  }
+  .logo-item:hover {
+    opacity: 1;
+  }
+  .logo-item img {
+    height: 100%;
+    width: auto;
+    max-width: 170px;
+    object-fit: contain;
+    display: block;
+  }
+  .logo-item img[alt="Tarteel AI"] {
+    transform: translateY(-4px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logos-strip { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .logos-track { animation: none; }
+  }
+  @media (max-width: 720px) {
+    .logo-item { height: 42px; }
+  }
+
+  /* ---- Public speaking (Work With Me) ---- */
+  .speaking {
+    width: 100%;
+    background: var(--off-white-alt);
+    padding: clamp(32px, 5vh, 56px) clamp(24px, 6vw, 80px) 0;
+  }
+  .speaking-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(280px, 440px) 1fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+  .speaking-gallery {
+    position: relative;
+  }
+  .speaking-photo-viewport {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    margin: 20px;
+  }
+  .speaking-photo {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--near-black);
+    box-shadow: 0 18px 40px rgba(41, 41, 41, 0.22);
+    transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.5s ease;
+  }
+  .speaking-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  /* Stack positions: front card straight, cards behind peek out at slightly
+     uneven angles and offsets, like a loosely fanned deck of photos */
+  .speaking-photo.stack-0 { transform: none; z-index: 10; opacity: 1; }
+  .speaking-photo.stack-1 { transform: rotate(-6deg) translate(20px, 18px); z-index: 9; opacity: 1; }
+  .speaking-photo.stack-2 { transform: rotate(5deg) translate(-18px, 24px); z-index: 8; opacity: 1; }
+  .speaking-photo.stack-3 { transform: rotate(-4deg) translate(24px, 30px); z-index: 7; opacity: 0.85; }
+  .speaking-photo.stack-hidden { transform: rotate(3deg) translate(-14px, 34px); z-index: 1; opacity: 0; }
+  .speaking-photo-viewport {
+    cursor: pointer;
+  }
+  @keyframes speaking-shake-hint {
+    0%, 100% { transform: none; }
+    20% { transform: rotate(-3deg) translate(-3px, 1px); }
+    40% { transform: rotate(2.5deg) translate(3px, -1px); }
+    60% { transform: rotate(-2deg) translate(-2px, 1px); }
+    80% { transform: rotate(1.5deg) translate(2px, 0); }
+  }
+  .speaking-photo-viewport.shake-hint .stack-0 {
+    animation: speaking-shake-hint 0.6s ease-in-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .speaking-photo-viewport.shake-hint .stack-0 { animation: none; }
+  }
+  .speaking-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .speaking-content h2 {
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-size: clamp(30px, 4.2vw, 48px);
+    line-height: 1.25;
+    color: var(--near-black);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .speaking-content p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--near-black);
+    opacity: 0.8;
+    margin: 0;
+    max-width: 52ch;
+  }
+  .speaking-content .btn {
+    margin-top: 8px;
+  }
+  @media (max-width: 800px) {
+    .speaking-inner {
+      grid-template-columns: 1fr;
+    }
+    .speaking-gallery {
+      max-width: 360px;
+      margin: 0 auto;
+    }
+  }
+  .speaking-fade {
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    margin-left: -50vw;
+    height: clamp(120px, 14vh, 180px);
+    background: linear-gradient(180deg, var(--off-white-alt) 0%, var(--off-white) 100%);
+  }
+  @media (max-width: 720px) {
+    .speaking-fade { height: 90px; }
+  }
+
+  /* ---- In Their Words (audience feedback) ---- */
+  .feedback {
+    width: 100%;
+    background: var(--off-white);
+    padding: clamp(20px, 3vh, 32px) clamp(24px, 6vw, 80px) 0;
+  }
+  .feedback-header {
+    max-width: 640px;
+    margin: 0 auto clamp(24px, 3.5vh, 36px);
+    text-align: center;
+  }
+  .feedback-eyebrow {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    opacity: 0.85;
+    margin: 0 0 12px;
+  }
+  .feedback-sub {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--near-black);
+    opacity: 0.65;
+    margin: 0;
+  }
+  .feedback-strip {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    cursor: grab;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black 4%, black 96%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, black 4%, black 96%, transparent 100%);
+  }
+  .feedback-strip.dragging {
+    cursor: grabbing;
+  }
+  .feedback-track {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    will-change: transform;
+  }
+  .feedback-card {
+    flex: 0 0 240px;
+    background: var(--off-white-alt);
+    border: 1px solid var(--taupe);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 6px 18px rgba(41, 41, 41, 0.05);
+    user-select: none;
+  }
+  .feedback-mark {
+    font-family: 'Newsreader', serif;
+    font-size: 30px;
+    line-height: 1;
+    color: var(--gold);
+    opacity: 0.8;
+  }
+  .feedback-card p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--near-black);
+    margin: 0;
+  }
+  .feedback-attr {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--near-black);
+    opacity: 0.5;
+    margin-top: 4px;
+  }
+  @media (max-width: 1000px) {
+    .feedback-card { flex-basis: 220px; }
+  }
+  @media (max-width: 720px) {
+    .feedback-card { flex-basis: 78vw; }
+  }
+
+  .feedback-fade {
+    position: relative;
+    width: 100vw;
+    left: 50%;
+    margin-left: -50vw;
+    height: clamp(90px, 12vh, 140px);
+    background: linear-gradient(180deg, var(--off-white) 0%, var(--off-white-alt) 100%);
+  }
+  @media (max-width: 720px) {
+    .feedback-fade { height: 70px; }
+  }
+
+  /* ---- Newsletter ---- */
+  .newsletter {
+    width: 100%;
+    background: var(--off-white-alt);
+    padding: clamp(56px, 9vh, 96px) clamp(24px, 6vw, 80px) 0;
+  }
+  .newsletter-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 28px;
+  }
+  .newsletter-heading {
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-size: clamp(30px, 4.2vw, 48px);
+    line-height: 1.25;
+    color: var(--near-black);
+    letter-spacing: -0.01em;
+    margin: 0;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .newsletter-info {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+  }
+  .newsletter-info-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--taupe);
+    background: var(--off-white);
+    color: var(--near-black);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: help;
+    padding: 0;
+    opacity: 0.75;
+    transition: opacity 0.2s ease, background 0.2s ease;
+  }
+  .newsletter-info-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+  .newsletter-info-icon:hover,
+  .newsletter-info.open .newsletter-info-icon {
+    opacity: 1;
+    background: var(--burgundy);
+    color: var(--off-white);
+    border-color: var(--burgundy);
+  }
+  .insight-em {
+    font-style: italic;
+    margin-right: 0.12em;
+  }
+  .newsletter-info-tooltip {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    width: min(300px, 80vw);
+    background: var(--off-white);
+    border: 1px solid var(--taupe);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: 0 16px 36px rgba(41, 41, 41, 0.16);
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .newsletter-info-tooltip strong {
+    font-family: 'Newsreader', serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--near-black);
+  }
+  .newsletter-info-tooltip span {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--near-black);
+    opacity: 0.8;
+    font-weight: 400;
+  }
+  .newsletter-info:hover .newsletter-info-tooltip,
+  .newsletter-info.open .newsletter-info-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  @media (max-width: 720px) {
+    .newsletter-info-tooltip { left: auto; right: -12px; transform: translateY(6px); }
+    .newsletter-info.open .newsletter-info-tooltip,
+    .newsletter-info:hover .newsletter-info-tooltip { transform: translateY(0); }
+  }
+  .newsletter-banner {
+    position: relative;
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(41, 41, 41, 0.18);
+    cursor: pointer;
+  }
+  .newsletter-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: filter 0.35s ease;
+  }
+  .newsletter-banner img.crack-distort {
+    filter: brightness(1.045) contrast(1.03) saturate(1.05);
+  }
+  .crack-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .crack-overlay.active {
+    opacity: 1;
+  }
+  .crack-line-main {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.3);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .crack-line-highlight {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.62);
+    stroke-width: 0.45;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .crack-line-ring {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.22);
+    stroke-width: 0.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .crack-shard {
+    fill: rgba(255, 255, 255, 0.05);
+    stroke: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .crack-shard.show {
+    opacity: 1;
+  }
+  .crack-impact {
+    fill: rgba(255, 255, 255, 0.5);
+  }
+  .newsletter-tagline {
+    font-size: clamp(16px, 2vw, 19px);
+    line-height: 1.6;
+    color: var(--near-black);
+    opacity: 0.8;
+    margin: 0;
+    max-width: 56ch;
+  }
+  .newsletter-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: clamp(48px, 7vw, 88px);
+  }
+  .newsletter-btn {
+    background: var(--burgundy);
+    color: var(--off-white);
+    border: 1px solid var(--burgundy);
+  }
+  .newsletter-btn:hover {
+    background: var(--burgundy-dark);
+  }
+  .newsletter-count {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--near-black);
+    opacity: 0.55;
+  }
+  .newsletter-fade {
+    display: none;
+  }
+
+  /* ---- Toolkit teaser ("Psst... want to know what I use?") ---- */
+  /* Compact by design: total height matches the newsletter heading-to-image
+     footprint above, no scroll-jacking or pinning, just a one-time reveal
+     as it enters view, like the rest of the site's sections. */
+  .toolkit-surround {
+    background: var(--off-white-alt);
+  }
+  .toolkit-teaser {
+    position: relative;
+    width: 100%;
+    background: #0b0b0d;
+    border-radius: clamp(32px, 5.5vw, 112px) clamp(32px, 5.5vw, 112px) 0 0;
+    padding: clamp(40px, 6vh, 56px) clamp(24px, 6vw, 80px);
+    overflow: hidden;
+  }
+  .toolkit-icons {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.9s ease;
+  }
+  .toolkit-icons.in-view {
+    opacity: 0.4;
+  }
+  .toolkit-icon {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    border-radius: 9px;
+    filter: saturate(0.75) brightness(0.92);
+    animation: toolkit-orbit 34s ease-in-out infinite;
+  }
+  .ti-1 { top: 12%; left: 10%; width: 28px; height: 28px; animation-duration: 24s; }
+  .ti-2 { top: 70%; left: 16%; width: 34px; height: 34px; animation-duration: 32s; animation-delay: -4s; }
+  .ti-3 { top: 16%; left: 84%; width: 32px; height: 32px; animation-duration: 30s; animation-delay: -12s; }
+  .ti-4 { top: 74%; left: 82%; width: 28px; height: 28px; animation-duration: 26s; animation-delay: -8s; }
+  .ti-5 { top: 8%; left: 46%; width: 26px; height: 26px; animation-duration: 34s; animation-delay: -18s; }
+  .ti-6 { top: 84%; left: 48%; width: 30px; height: 30px; animation-duration: 27s; animation-delay: -6s; }
+  .ti-7 { top: 44%; left: 4%; width: 24px; height: 24px; animation-duration: 31s; animation-delay: -14s; }
+  .ti-8 { top: 48%; left: 94%; width: 26px; height: 26px; animation-duration: 29s; animation-delay: -20s; }
+  /* Hide the image surrounds while preserving the original logo artwork. */
+  .toolkit-icon.ti-5 {
+    clip-path: inset(16% round 20%);
+    scale: 1.47;
+  }
+  .toolkit-icon.ti-7 {
+    border-radius: 0;
+    clip-path: polygon(8% 12%, 12% 10%, 67% 6%, 72% 7%, 91% 21%, 93% 24%, 93% 85%, 92% 89%, 89% 91%, 23% 96%, 19% 94%, 9% 80%, 7.5% 75%, 7.5% 16%);
+  }
+  @keyframes toolkit-orbit {
+    0%   { transform: translate(0, 0); }
+    25%  { transform: translate(9px, -12px); }
+    50%  { transform: translate(2px, -20px); }
+    75%  { transform: translate(-9px, -10px); }
+    100% { transform: translate(0, 0); }
+  }
+  .toolkit-star {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--off-white);
+    animation: toolkit-twinkle ease-in-out infinite;
+  }
+  @keyframes toolkit-twinkle {
+    0%, 100% { opacity: 0.12; }
+    50% { opacity: 0.65; }
+  }
+  .toolkit-teaser-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .toolkit-heading {
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-size: clamp(26px, 4.6vw, 44px);
+    line-height: 1.25;
+    color: var(--off-white);
+    margin: 0;
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+    transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+  .psst-dance span {
+    display: inline-block;
+    animation: toolkit-psst-bounce 5s ease-in-out infinite;
+  }
+  .psst-dance span:nth-child(1) { animation-delay: 0s; }
+  .psst-dance span:nth-child(2) { animation-delay: 0.1s; }
+  .psst-dance span:nth-child(3) { animation-delay: 0.2s; }
+  .psst-dance span:nth-child(4) { animation-delay: 0.3s; }
+  .psst-dance span:nth-child(5) { animation-delay: 0.4s; }
+  @keyframes toolkit-psst-bounce {
+    0%   { transform: translateY(0); }
+    4%   { transform: translateY(-7px); }
+    8%   { transform: translateY(0); }
+    100% { transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .psst-dance span { animation: none; }
+  }
+  .toolkit-sub {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(14px, 1.6vw, 16px);
+    line-height: 1.6;
+    color: var(--off-white);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.7s ease 100ms, transform 0.7s ease 100ms;
+    margin: 0;
+    white-space: nowrap;
+  }
+  @media (max-width: 760px) {
+    .toolkit-sub {
+      white-space: normal;
+      max-width: 46ch;
+    }
+  }
+  .toolkit-cta {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--off-white);
+    text-decoration: none;
+    border: 1px solid rgba(250, 248, 243, 0.35);
+    border-radius: 999px;
+    padding: 11px 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.7s ease 200ms, transform 0.7s ease 200ms, background 0.25s ease, border-color 0.25s ease;
+  }
+  .toolkit-cta:hover {
+    background: rgba(250, 248, 243, 0.08);
+    border-color: rgba(250, 248, 243, 0.6);
+  }
+  .toolkit-heading.in-view,
+  .toolkit-sub.in-view,
+  .toolkit-cta.in-view {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .toolkit-icon { animation: none; }
+    .toolkit-star { animation: none; opacity: 0.3; }
+    .toolkit-heading, .toolkit-sub, .toolkit-cta { transition: none; }
+  }
+  @media (max-width: 720px) {
+    .ti-5, .ti-6, .ti-7 { display: none; }
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--near-black);
+    color: var(--off-white);
+    padding: clamp(56px, 8vh, 80px) clamp(24px, 6vw, 80px);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(48px, 8vw, 80px);
+    margin-bottom: clamp(48px, 6vh, 64px);
+  }
+  .footer-left { display: flex; flex-direction: column; gap: 32px; }
+  .footer-logo {
+    font-family: 'Newsreader', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--off-white);
+    margin: 0;
+  }
+  .footer-copyright { font-size: 13px; color: var(--off-white); opacity: 0.65; line-height: 1.5; }
+  .footer-socials { display: flex; gap: 20px; }
+  .social-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(250, 248, 243, 0.3);
+    color: var(--off-white); text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .social-icon:hover { background: rgba(250, 248, 243, 0.1); border-color: var(--gold); color: var(--gold); }
+  .social-icon svg { width: 20px; height: 20px; fill: currentColor; }
+  .social-icon svg[fill="none"] { fill: none; }
+  .footer-right { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 5vw, 56px); }
+  .footer-section h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--gold); margin: 0 0 16px; opacity: 0.9;
+  }
+  .footer-section ul { list-style: none; margin: 0; padding: 0; }
+  .footer-section li { margin-bottom: 12px; }
+  .footer-section a {
+    color: var(--off-white); text-decoration: none; font-size: 14px;
+    line-height: 1.6; opacity: 0.8; transition: opacity 0.2s ease, color 0.2s ease;
+  }
+  .footer-section a:hover { opacity: 1; color: var(--gold); }
+  @media (max-width: 920px) {
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-right { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    footer { padding: clamp(40px, 6vh, 56px) clamp(24px, 6vw, 80px); }
+    .footer-inner { gap: 32px; margin-bottom: 32px; }
+    .footer-right { grid-template-columns: 1fr; }
+  }
+</style>
+<link rel="stylesheet" href="assets/css/spacingf770.css?v=home-spacing-7">
+<link rel="stylesheet" href="assets/home/offers051e.css?v=coming-soon-stamp">
+<link rel="stylesheet" href="assets/home/mentorship.css">
+<link rel="stylesheet" href="assets/home/speaking-quote.css">
+<script src="assets/home/offers051e.js?v=coming-soon-stamp" defer></script>
+<link rel="stylesheet" href="assets/css/componentscde4.css?v=hero-panels-2">
+<style>
+@media (max-width: 920px) {
+  nav { flex-wrap: wrap; gap: 16px; }
+  nav .nav-toggle { display: block; }
+  nav .nav-links { display: none; order: 3; width: 100%; flex-direction: column; align-items: stretch; gap: 20px; max-height: 75vh; overflow-y: auto; padding: 8px 0 16px; }
+  nav .nav-links.mobile-open { display: flex; }
+  nav .nav-item .dropdown { position: static; transform: none; display: none; opacity: 1; visibility: visible; margin-top: 12px; min-width: 0; }
+  nav .nav-item.open .dropdown { display: block; transform: none; opacity: 1; visibility: visible; }
+  nav .nav-links .cta-link { display: inline-block; }
+}
+
+/* ---- Certificates & Achievements ---- */
+.certificates {
+  position: relative;
+  padding: clamp(72px, 9vw, 120px) clamp(20px, 5vw, 80px);
+  background: var(--off-white-alt);
+  border-top: 1px solid rgba(194, 164, 109, 0.28);
+  border-bottom: 1px solid rgba(194, 164, 109, 0.28);
+}
+.certificates-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.certificates-header {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto clamp(42px, 6vw, 64px);
+}
+.certificates-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  margin-bottom: 14px;
+}
+.certificates-eyebrow::before,
+.certificates-eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+.certificates-header h2 {
+  font-family: 'Newsreader', serif;
+  font-weight: 500;
+  font-size: clamp(32px, 4.4vw, 50px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--near-black);
+  margin: 0 0 14px;
+}
+.certificates-sub {
+  font-size: clamp(15px, 1.5vw, 17px);
+  line-height: 1.6;
+  color: rgba(41, 41, 41, 0.78);
+  margin: 0;
+}
+.cert-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+}
+.cert-card {
+  flex: 0 1 calc(33.333% - 19px);
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid var(--taupe);
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(46, 20, 55, 0.05);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease;
+}
+.cert-card:hover,
+.cert-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 44px rgba(46, 20, 55, 0.12);
+  border-color: var(--gold);
+  outline: none;
+}
+.cert-media {
+  position: relative;
+  aspect-ratio: 1.43 / 1;
+  background: #FAF8F3;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(216, 208, 197, 0.65);
+}
+.cert-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cert-card:hover .cert-media img,
+.cert-card:focus-visible .cert-media img {
+  transform: scale(1.04);
+}
+.cert-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(46, 20, 55, 0.42);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.cert-card:hover .cert-overlay,
+.cert-card:focus-visible .cert-overlay {
+  opacity: 1;
+}
+.cert-zoom-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(250, 248, 243, 0.96);
+  color: var(--burgundy-dark);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transform: translateY(8px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cert-card:hover .cert-zoom-pill,
+.cert-card:focus-visible .cert-zoom-pill {
+  transform: translateY(0);
+}
+.cert-zoom-pill svg {
+  width: 15px;
+  height: 15px;
+}
+.cert-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.cert-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9A7B45;
+}
+.cert-body h3 {
+  font-family: 'Newsreader', serif;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--near-black);
+  margin: 2px 0 4px;
+}
+.cert-body p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(41, 41, 41, 0.76);
+  margin: 0;
+}
+
+/* ---- Certificates & Achievements Marquee (replaces Worked with) ---- */
+.logos-certs {
+  padding: clamp(24px, 4vh, 44px) 0 clamp(58px, 8vh, 92px);
+}
+.logos-certs .logos-label {
+  font-family: 'Newsreader', serif;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--near-black);
+  opacity: 1;
+  margin: 0 0 8px;
+}
+.logos-certs-sub {
+  text-align: center;
+  font-size: clamp(13.5px, 1.4vw, 15px);
+  color: rgba(41, 41, 41, 0.72);
+  margin: 0 0 clamp(28px, 4vh, 40px);
+  padding: 0 20px;
+}
+.logos-certs .logos-strip {
+  padding: 12px 0 18px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, black 6%, black 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, black 6%, black 94%, transparent 100%);
+}
+.logos-certs .logos-track {
+  gap: clamp(22px, 3vw, 34px);
+  animation: logos-marquee 34s linear infinite;
+}
+.cert-marquee-item {
+  flex: 0 0 auto;
+  width: clamp(230px, 24vw, 310px);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: #FFFFFF;
+  border: 1px solid var(--taupe);
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(46, 20, 55, 0.06);
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.32s ease;
+}
+.cert-marquee-item:hover,
+.cert-marquee-item:focus-visible {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 38px rgba(46, 20, 55, 0.14);
+  border-color: var(--gold);
+  outline: none;
+}
+.cert-marquee-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.43 / 1;
+  background: #FAF8F3;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(216, 208, 197, 0.6);
+}
+.cert-marquee-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cert-marquee-item:hover .cert-marquee-media img,
+.cert-marquee-item:focus-visible .cert-marquee-media img {
+  transform: scale(1.04);
+}
+.cert-marquee-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(46, 20, 55, 0.38);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+.cert-marquee-item:hover .cert-marquee-overlay,
+.cert-marquee-item:focus-visible .cert-marquee-overlay {
+  opacity: 1;
+}
+.cert-marquee-meta {
+  padding: 12px 15px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cert-marquee-meta strong {
+  font-family: 'Newsreader', serif;
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--near-black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cert-marquee-meta span {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #9A7B45;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 720px) {
+  .cert-marquee-item { width: 235px; }
+  .cert-marquee-meta { padding: 10px 12px 11px; }
+  .cert-marquee-meta strong { font-size: 15px; }
+  .logos-certs .logos-strip {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black 4%, black 96%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, black 4%, black 96%, transparent 100%);
+  }
+}
+
+/* Lightbox modal */
+.cert-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 40px);
+  background: rgba(24, 10, 13, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.cert-lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+.cert-lightbox-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--off-white);
+  border: 1px solid rgba(194, 164, 109, 0.45);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+  transform: translateY(18px) scale(0.96);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cert-lightbox.is-open .cert-lightbox-dialog {
+  transform: translateY(0) scale(1);
+}
+.cert-lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--taupe);
+  background: rgba(250, 248, 243, 0.94);
+  color: var(--near-black);
+  font-size: 22px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.cert-lightbox-close:hover {
+  background: var(--burgundy);
+  color: var(--off-white);
+  border-color: var(--burgundy);
+  transform: scale(1.06);
+}
+.cert-lightbox-stage {
+  position: relative;
+  background: #160B1C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 28px);
+  min-height: 220px;
+}
+.cert-lightbox-stage img {
+  max-width: 100%;
+  max-height: 62vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+.cert-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 248, 243, 0.3);
+  background: rgba(46, 20, 55, 0.78);
+  color: var(--off-white);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.cert-lightbox-nav:hover {
+  background: var(--burgundy);
+  border-color: var(--gold);
+  transform: translateY(-50%) scale(1.06);
+}
+.cert-lightbox-prev { left: 14px; }
+.cert-lightbox-next { right: 14px; }
+.cert-lightbox-caption {
+  padding: 20px 26px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+}
+.cert-lightbox-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9A7B45;
+}
+.cert-lightbox-caption h3 {
+  font-family: 'Newsreader', serif;
+  font-weight: 500;
+  font-size: clamp(21px, 2.6vw, 26px);
+  color: var(--near-black);
+  margin: 0;
+}
+.cert-lightbox-caption p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(41, 41, 41, 0.8);
+  margin: 0;
+}
+body.cert-modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 980px) {
+  .cert-card { flex: 0 1 calc(50% - 14px); }
+}
+@media (max-width: 640px) {
+  .cert-grid { gap: 20px; }
+  .cert-card { flex: 0 1 100%; }
+  .cert-body { padding: 18px; }
+  .cert-lightbox-nav { width: 36px; height: 36px; font-size: 16px; }
+  .cert-lightbox-prev { left: 8px; }
+  .cert-lightbox-next { right: 8px; }
+  .cert-lightbox-caption { padding: 16px 18px 18px; }
+}
+</style>
+<script src="assets/toolkit/navigation.js" defer></script>
+<link rel="icon" type="image/png" href="assets/branding/favicon.png">
+</head>
+<body class="site-spacing page-home">
+
+<nav>
+  <a href="#home" class="logo">Madiha Rasheed</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="about/index.html">About</a></li>
+    <li><a href="philosophy/index.html">My Philosophy</a></li>
+    <li class="nav-item">
+      <button class="nav-trigger" aria-expanded="false">Content
+        <svg class="chevron" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown">
+        <a href="articles/index.html">Articles</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <button class="nav-trigger" aria-expanded="false">
+        Work With Me
+        <svg class="chevron" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown">
+        <a href="speaker/index.html">Public Speaking<span class="item-sub">Book me for an event</span></a>
+      </div>
+    </li>
+    <li><a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription" class="cta-link">Subscribe to Newsletter</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="hero" id="home">
+  <video autoplay loop muted playsinline>
+    <source src="assets/hero-writing-desktop-v3.webm" type="video/webm">
+  </video>
+  <div class="hero-content">
+    <h1 class="reveal">Madiha Rasheed</h1>
+    <p class="subhead reveal" style="transition-delay:100ms">I believe in Faith, Growth and Community altogether. I&#x27;m a storyteller who aspires to nurture souls through heartfelt words and meaningful stories. And, I believe in embracing our imperfection to be the best version of ourselves.</p>
+    <div class="hero-actions reveal" style="transition-delay:200ms">
+      <a href="#work-with-me" class="btn btn-primary">Work with me</a>
+      <a href="about/index.html" class="btn btn-secondary">My story</a>
+    </div>
+    <div class="hero-socials reveal" style="transition-delay:300ms">
+      <a href="https://www.linkedin.com/in/madiha-rasheed-39660b290/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zm7 0h3.83v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.32h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96v5.7h-4v-12z"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,64 C 240,110 480,10 720,48 C 960,86 1200,20 1440,56 L1440,120 L0,120 Z" fill="rgba(74, 35, 90,0.35)"/>
+      <path d="M0,84 C 260,40 500,110 760,72 C 1000,38 1220,96 1440,78 L1440,120 L0,120 Z" fill="var(--off-white-alt)"/>
+    </svg>
+  </div>
+</section>
+<section class="credibility" id="credibility">
+  <div class="credibility-row">
+    <div class="stat">
+      <span class="stat-value" data-count-to="4000">0</span>
+      <span class="stat-label">TCF Merit Scholar Pool</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" data-count-to="10">0</span>
+      <span class="stat-label">Startups &amp; Ventures</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">3+ Years</span>
+      <span class="stat-label">Entrepreneurship</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value">Education</span>
+      <span class="stat-label">BBA (Hons), Iqra University</span>
+    </div>
+  </div>
+  <div class="wave-divider wave-divider-2" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,40 C 360,110 700,10 1040,58 C 1220,84 1340,44 1440,40 L1440,120 L0,120 Z" fill="rgba(74, 35, 90,0.22)"/>
+      <path d="M0,58 C 380,120 660,30 1000,74 C 1180,98 1320,60 1440,58 L1440,120 L0,120 Z" fill="var(--off-white)"/>
+    </svg>
+  </div>
+</section>
+<section class="logos logos-certs" id="certificates" aria-labelledby="certificates-marquee-title">
+  <p class="logos-label reveal" id="certificates-marquee-title">Certificates &amp; Achievements</p>
+  <p class="logos-certs-sub reveal" style="transition-delay:60ms">Click any certificate to view it in full size</p>
+  <div class="logos-strip reveal" style="transition-delay:120ms">
+    <div class="logos-track">
+      <button type="button" class="cert-marquee-item"
+        data-cert-index="0"
+        data-cert-src="assets/certificates/ecp-certificate.jpg"
+        data-cert-title="ECP Certificate, Enterprise Challenge Pakistan"
+        data-cert-issuer="Prince's Trust International &amp; SEED Ventures"
+        data-cert-date="Feb 2024"
+        data-cert-desc="Certificate of Participation awarded to Madiha Rasheed for active participation in Enterprise Challenge Pakistan, 2023 to 2024, Pakistan's largest entrepreneurship challenge for young people."
+        aria-label="View full certificate: ECP Certificate, Enterprise Challenge Pakistan">
+        <div class="cert-marquee-media">
+          <img src="assets/certificates/ecp-certificate.jpg" alt="Enterprise Challenge Pakistan Certificate awarded to Madiha Rasheed" loading="lazy">
+          <div class="cert-marquee-overlay" aria-hidden="true">
+            <span class="cert-zoom-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              View Full Size
+            </span>
+          </div>
+        </div>
+        <div class="cert-marquee-meta">
+          <strong>ECP Certificate</strong>
+          <span>SEED Ventures &amp; PTI · Feb 2024</span>
+        </div>
+      </button>
+
+      <button type="button" class="cert-marquee-item"
+        data-cert-index="1"
+        data-cert-src="assets/certificates/wrp-certificate.jpg"
+        data-cert-title="WRP Certificate, Work Readiness Program"
+        data-cert-issuer="CIRCLE Women Association"
+        data-cert-date="May 2025"
+        data-cert-desc="Certificate of Appreciation proudly presented to Madiha Rasheed by CIRCLE Women Association for her active role as a CIRCLE Ambassador in managing the WRP Training Cohort, Karachi (26 to 30 May 2025)."
+        aria-label="View full certificate: WRP Certificate, Work Readiness Program">
+        <div class="cert-marquee-media">
+          <img src="assets/certificates/wrp-certificate.jpg" alt="CIRCLE WRP Certificate of Appreciation awarded to Madiha Rasheed" loading="lazy">
+          <div class="cert-marquee-overlay" aria-hidden="true">
+            <span class="cert-zoom-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              View Full Size
+            </span>
+          </div>
+        </div>
+        <div class="cert-marquee-meta">
+          <strong>WRP Certificate</strong>
+          <span>CIRCLE Women Assoc. · May 2025</span>
+        </div>
+      </button>
+
+      <button type="button" class="cert-marquee-item"
+        data-cert-index="2"
+        data-cert-src="assets/certificates/tcp-certificate.jpg"
+        data-cert-title="The Capstone Program, Cohort 1"
+        data-cert-issuer="The Capstone Program"
+        data-cert-date="Cohort 1"
+        data-cert-desc="Certificate of Completion awarded to Madiha Rasheed for successfully completing and actively contributing to Cohort 1 of The Capstone Program, recognizing dedication, professional growth, and impactful participation."
+        aria-label="View full certificate: The Capstone Program, Cohort 1">
+        <div class="cert-marquee-media">
+          <img src="assets/certificates/tcp-certificate.jpg" alt="The Capstone Program Certificate of Completion awarded to Madiha Rasheed" loading="lazy">
+          <div class="cert-marquee-overlay" aria-hidden="true">
+            <span class="cert-zoom-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              View Full Size
+            </span>
+          </div>
+        </div>
+        <div class="cert-marquee-meta">
+          <strong>Certificate, TCP</strong>
+          <span>The Capstone Program · Cohort 1</span>
+        </div>
+      </button>
+
+      <button type="button" class="cert-marquee-item"
+        data-cert-index="3"
+        data-cert-src="assets/certificates/nano-influencer-certificate.jpg"
+        data-cert-title="Nano Influencer Training Certificate"
+        data-cert-issuer="CIRCLE Women Association · Nano Influencer Academy"
+        data-cert-date="2025"
+        data-cert-desc="Completed a three-day professional training program conducted by CIRCLE Women Association, focusing on content creation, storytelling, and purposeful digital influence."
+        aria-label="View full certificate: Nano Influencer Training Certificate">
+        <div class="cert-marquee-media">
+          <img src="assets/certificates/nano-influencer-certificate.jpg" alt="Nano Influencer Training Academy Certificate awarded to Madiha Rasheed" loading="lazy">
+          <div class="cert-marquee-overlay" aria-hidden="true">
+            <span class="cert-zoom-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              View Full Size
+            </span>
+          </div>
+        </div>
+        <div class="cert-marquee-meta">
+          <strong>Nano Influencer Training</strong>
+          <span>CIRCLE Women Assoc. · 2025</span>
+        </div>
+      </button>
+
+      <button type="button" class="cert-marquee-item"
+        data-cert-index="4"
+        data-cert-src="assets/certificates/manzl-mentee-certificate.jpg"
+        data-cert-title="Mentee Certificate, MANZL"
+        data-cert-issuer="Manzl Mentorship Program"
+        data-cert-date="Cohort 10"
+        data-cert-desc="Selected as a mentee in the Manzl Mentorship Program, completing Manzl's English Communication Curriculum, Cohort 10. Engaged in structured mentorship focused on leadership, communication, career planning, and professional growth."
+        aria-label="View full certificate: Mentee Certificate, MANZL">
+        <div class="cert-marquee-media">
+          <img src="assets/certificates/manzl-mentee-certificate.jpg" alt="MANZL Mentee Certificate of Appreciation awarded to Madiha Rasheed" loading="lazy">
+          <div class="cert-marquee-overlay" aria-hidden="true">
+            <span class="cert-zoom-pill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              View Full Size
+            </span>
+          </div>
+        </div>
+        <div class="cert-marquee-meta">
+          <strong>Mentee Certificate</strong>
+          <span>Manzl Mentorship · Cohort 10</span>
+        </div>
+      </button>
+    </div>
+  </div>
+</section>
+<section class="help" id="help">
+  <div class="help-sticky">
+    <div class="help-header">
+      <h2>How can I help <em><span class="word-text">you</span><svg class="circle-mark" viewBox="0 0 100 60" aria-hidden="true"><path d="M62,6 C86,9 98,24 92,40 C86,55 58,60 36,56 C15,52 2,39 8,24 C13,11 28,5 42,7 C48,8 53,9.5 58,12"/></svg></em>?</h2>
+    </div>
+
+    <div class="offers-carousel" role="region" aria-roledescription="carousel" aria-label="Online classes">
+      <div class="offers-scene" tabindex="0" aria-label="Use left and right arrow keys to explore offers">
+        <button type="button" class="offers-arrow offers-prev" aria-label="Previous offer">&#8592;</button>
+        <div class="offers-tiles"></div>
+        <button type="button" class="offers-arrow offers-next" aria-label="Next offer">&#8594;</button>
+      </div>
+      <div class="offers-detail" aria-live="polite" aria-atomic="true">
+        <span class="offers-status" hidden>Coming Soon</span>
+        <p class="offers-description"></p>
+        <a class="btn btn-primary offers-cta"></a>
+        <p class="offers-position"></p>
+      </div>
+    </div>
+    <script type="application/json" id="offers-data">[{"title": "Course on \u201cPersonal Growth\u201d", "image": "assets/generated/personal-growth.jpg", "description": "The lasting change begins when an individual focus on their inner selves by strengthening their belief system and making decisions that align with their values. Designed for those who aspire to inspire the world and become the best versions of themselves.", "url": "mailto:miss.madiharasheed@gmail.com?subject=Join%20Personal%20Growth%20Course", "cta": "Join Course"}, {"title": "Art of Being an Entrepreneur", "image": "assets/generated/entrepreneurship.jpg", "description": "Entrepreneurship is my expertise. It's my hub. Having started my own businesses and worked with 10+ startups, I would love to teach you this \"art of being an entrepreneur\".", "url": "mailto:miss.madiharasheed@gmail.com?subject=Entrepreneurship%20Course", "cta": "Join my upcoming course", "status": "Coming Soon"}, {"title": "Women's Community (Only Females)", "image": "assets/generated/faith.jpg", "description": "A woman who invests in the education, character, and future of generations is a nation builder. For girls, I have created a community of being stronger to build next generations.", "url": "mailto:miss.madiharasheed@gmail.com?subject=Join%20Women%27s%20Community", "cta": "Join Community Now"}]</script>
+    <noscript><p style="text-align:center">Enable JavaScript to browse the offers, or scroll down to explore.</p></noscript>
+
+    <div class="testimonial-strip reveal">
+      <div class="testimonial-track">
+        <div class="testimonial-card">
+          <p>"Learning about mindset, how to organise ideas and the 'secrets' page was really valuable."</p>
+          <span class="testimonial-author">Manizha</span>
+        </div>
+        <div class="testimonial-card">
+          <p>"Added things I'd never even thought of, despite being an active Anki user on and off for a year or two."</p>
+          <span class="testimonial-author">Zaid</span>
+        </div>
+        <div class="testimonial-card">
+          <p>"I learnt how important active learning, question banks, revision cycles and time management are in exam preparation."</p>
+          <span class="testimonial-author">Aabidha <span class="testimonial-course">| UKMLA Strategy Webinar</span></span>
+        </div>
+        <div class="testimonial-card">
+          <p>"I really valued the importance of having a system, something like a Notion template or platform."</p>
+          <span class="testimonial-author">Ibrahim</span>
+        </div>
+        <div class="testimonial-card">
+          <p>"This was the best study webinar I've attended for med school. Really needed it."</p>
+          <span class="testimonial-author">Dania</span>
+        </div>
+        <div class="testimonial-card">
+          <p>"One of the best sessions on how to study, especially the prompt for using AI."</p>
+          <span class="testimonial-author">Amani <span class="testimonial-course">| UKMLA Strategy Webinar</span></span>
+        </div>
+        <div class="testimonial-card">
+          <p>"The best part was the content creation engine, and the part about tonality and cadence when speaking."</p>
+          <span class="testimonial-author">Hassan</span>
+        </div>
+        <div class="testimonial-card">
+          <p>"Very well organised and broken down into understandable parts, an in-depth, comprehensive explanation of Anki."</p>
+          <span class="testimonial-author">Javeria</span>
+        </div>
+        <div class="testimonial-card">
+          <p>"My favourite part was definitely the factors about sleep and lifestyle."</p>
+          <span class="testimonial-author">Ibrahim <span class="testimonial-course">| UKMLA Strategy Webinar</span></span>
+        </div>
+        <div class="testimonial-card">
+          <p>"The session was informative and clear but never too formal. Definitely worth the time at the end for Q&A."</p>
+          <span class="testimonial-author">Shehzad</span>
+        </div>
+        <div class="testimonial-card">
+          <p>"The Q&A section was so helpful, I often feel behind, so your insight really helped."</p>
+          <span class="testimonial-author">Rumana</span>
+        </div>
+        <div class="testimonial-card">
+          <p>"The Content Creation Engine was the best part! Allahumma barik, very strong."</p>
+          <span class="testimonial-author">Farhad</span>
+        </div>
+        <div class="testimonial-card">
+          <p>"The step-by-step walkthrough was helpful. As someone who's used Anki before, it ironed out mistakes and clarified things like tagging."</p>
+          <span class="testimonial-author">Angeline</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="diagonal-divider" aria-hidden="true"></div>
+</section>
+
+<section class="speaking" id="work-with-me">
+  <div class="speaking-inner">
+    <div class="speaking-gallery reveal">
+      <div class="speaking-photo-viewport">
+        <div class="speaking-photo" data-index="0"><img src="assets/generated/education.jpg" alt="Curated stack of burgundy and cream hardcover books representing education" width="1200" height="1500"></div>
+        <div class="speaking-photo" data-index="1"><img src="assets/generated/writing.jpg" alt="Cream journal with burgundy and gold fountain pen representing writing and storytelling"></div>
+        <div class="speaking-photo" data-index="2"><img src="assets/generated/entrepreneurship.jpg" alt="Burgundy leather portfolio and brass compass representing entrepreneurship"></div>
+        <div class="speaking-photo" data-index="3"><img src="assets/generated/faith.jpg" alt="Sunlit cream limestone archway with gold lantern representing faith and serenity"></div>
+        <div class="speaking-photo" data-index="4"><img src="assets/generated/personal-growth.jpg" alt="Olive branches, gold hourglass, and burgundy candle representing personal growth"></div>
+        <div class="speaking-photo" data-index="5"><img src="assets/generated/newsletter-banner.jpg" alt="Cream cotton stationery sealed with burgundy wax stamps representing weekly reflections"></div>
+        <div class="speaking-photo" data-index="6"><img src="assets/generated/education.jpg" alt="Education and lifelong learning aesthetic"></div>
+        <div class="speaking-photo" data-index="7"><img src="assets/generated/writing.jpg" alt="Writing and storytelling aesthetic"></div>
+        <div class="speaking-photo" data-index="8"><img src="assets/generated/entrepreneurship.jpg" alt="Entrepreneurship and vision aesthetic"></div>
+        <div class="speaking-photo" data-index="9"><img src="assets/generated/faith.jpg" alt="Faith and community aesthetic"></div>
+        <div class="speaking-photo" data-index="10"><img src="assets/generated/personal-growth.jpg" alt="Personal growth and reflection aesthetic"></div>
+        <div class="speaking-photo" data-index="11"><img src="assets/generated/newsletter-banner.jpg" alt="Weekly letters and reflections aesthetic"></div>
+        <div class="speaking-photo" data-index="12"><img src="assets/generated/education.jpg" alt="Scholarly burgundy, cream, and gold aesthetic"></div>
+      </div>
+    </div>
+
+    <div class="speaking-content">
+      <h2 class="reveal">Public Speaking</h2>
+      <figure class="home-speaking-quote">
+        <blockquote>“What really stood out to me was her ability to take heartfelt stories and entrepreneurial lessons and share them in a way that everyone could easily understand and relate to. She had the audience genuinely engaged throughout her talk, which is something I always appreciate in a speaker.”</blockquote>
+        <figcaption><strong>Naadirah</strong><span>Founder &amp; CEO, Olive Tree Events</span></figcaption>
+      </figure>
+      <p class="reveal" style="transition-delay:120ms">Madiha Rasheed is a Writer, an Educator &amp; an Entrepreneur who believes in Faith, Growth and Community altogether. Drawing on her journey from TCF School to GU-Tech, Iqra University, and working with 10+ startups, she shares heartfelt stories and practical lessons on personal growth and entrepreneurship.</p>
+      <a href="speaker/index.html" class="btn btn-primary reveal" style="transition-delay:240ms">Book Me to Speak</a>
+    </div>
+  </div>
+  <div class="speaking-fade" aria-hidden="true"></div>
+</section>
+
+
+<div class="cert-lightbox" id="cert-lightbox" role="dialog" aria-modal="true" aria-labelledby="cert-lightbox-title" aria-hidden="true">
+  <div class="cert-lightbox-dialog">
+    <button type="button" class="cert-lightbox-close" id="cert-lightbox-close" aria-label="Close preview">&times;</button>
+    <div class="cert-lightbox-stage">
+      <button type="button" class="cert-lightbox-nav cert-lightbox-prev" id="cert-lightbox-prev" aria-label="Previous certificate">&#8592;</button>
+      <img id="cert-lightbox-img" src="" alt="">
+      <button type="button" class="cert-lightbox-nav cert-lightbox-next" id="cert-lightbox-next" aria-label="Next certificate">&#8594;</button>
+    </div>
+    <div class="cert-lightbox-caption">
+      <div class="cert-lightbox-meta">
+        <span id="cert-lightbox-issuer"></span>
+        <span id="cert-lightbox-counter">1 / 5</span>
+      </div>
+      <h3 id="cert-lightbox-title"></h3>
+      <p id="cert-lightbox-desc"></p>
+    </div>
+  </div>
+</div>
+
+<section class="newsletter" id="newsletter">
+  <div class="newsletter-inner">
+    <h2 class="newsletter-heading reveal">
+      Newsletter
+      <span class="newsletter-info">
+        <button class="newsletter-info-icon" aria-label="Why Insight?" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6"/>
+            <path d="M10 22h4"/>
+            <path d="M12 2a6 6 0 0 0-4 10.5c.6.55 1 1.3 1 2.1V16h6v-1.4c0-.8.4-1.55 1-2.1A6 6 0 0 0 12 2z"/>
+          </svg>
+        </button>
+        <span class="newsletter-info-tooltip">
+          <strong>Why Reflections?</strong>
+          <span><span class="insight-em">Reflections</span> is a weekly letter to take a pause, reflect, and help you become the best version of yourself, written by Madiha Rasheed.</span>
+        </span>
+      </span>
+    </h2>
+    <div class="newsletter-banner reveal">
+      <img src="assets/generated/newsletter-banner.jpg" alt="Weekly Reflections newsletter stationery sealed with burgundy wax stamps">
+      <svg class="crack-overlay" aria-hidden="true"></svg>
+    </div>
+    <p class="newsletter-tagline reveal" style="transition-delay:100ms">In 2026, I started writing reflections, a weekly letter to take a pause, reflect, and help you become the best version of yourself. Subscribe to the newsletter here for weekly reflections.</p>
+    <div class="newsletter-cta reveal" style="transition-delay:200ms">
+      <a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription" class="btn btn-primary newsletter-btn">Subscribe via Email</a>
+    </div>
+  </div>
+  <div class="newsletter-fade" aria-hidden="true"></div>
+</section>
+
+<script>
+  // Global scroll-reveal: elements marked .reveal rise up and fade in once,
+  // the first time they cross into the viewport. Staggering between related
+  // elements is set per-element via inline transition-delay in the markup.
+  (function () {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.reveal');
+    if (!items.length) return;
+    if (reduceMotion) {
+      items.forEach(function (el) { el.classList.add('in-view'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+    items.forEach(function (el) { observer.observe(el); });
+  })();
+
+  // Rise-in reveal for "How can I help you" header + circle draw-on
+  (function () {
+    var header = document.querySelector('.help-header');
+    if (!header) return;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      header.classList.add('in-view');
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    observer.observe(header);
+  })();
+
+  // Rise-in reveal for credibility stat blocks
+  (function () {
+    var stats = document.querySelectorAll('.stat');
+    if (!stats.length) return;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      stats.forEach(function (el) { el.classList.add('in-view'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    stats.forEach(function (el) { observer.observe(el); });
+  })();
+
+  // Scroll-triggered count-up for credibility stats, abbreviated through K/M
+  (function () {
+    var counters = document.querySelectorAll('[data-count-to]');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function formatAbbrev(n, isFinal, suffix) {
+      var out;
+      if (n >= 1000000) {
+        var m = n / 1000000;
+        out = (m % 1 === 0 ? m.toFixed(0) : m.toFixed(1)) + 'M';
+      } else if (n >= 1000) {
+        out = Math.round(n / 1000) + 'K';
+      } else {
+        out = String(Math.round(n));
+      }
+      return isFinal ? out + (suffix || '+') : out;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        observer.unobserve(el);
+        var target = parseFloat(el.getAttribute('data-count-to'));
+        var suffix = el.getAttribute('data-suffix');
+        if (reduceMotion) {
+          el.textContent = formatAbbrev(target, true, suffix);
+          return;
+        }
+        var duration = 2000;
+        var start = null;
+        function step(timestamp) {
+          if (!start) start = timestamp;
+          var progress = Math.min((timestamp - start) / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          var value = eased * target;
+          el.textContent = formatAbbrev(value, progress >= 1, suffix);
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { observer.observe(el); });
+  })();
+
+  // Duplicate logo items for a seamless marquee loop (skip for reduced motion)
+  (function () {
+    var track = document.querySelector('.logos-track');
+    if (!track) return;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+    var originalItems = Array.prototype.slice.call(track.children);
+    originalItems.forEach(function (item) {
+      var clone = item.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+  })();
+
+  // Reusable continuous, draggable auto-scroll marquee (used for the course
+  // testimonials and the audience feedback quotes)
+  function createDraggableMarquee(stripSelector, trackSelector, speed) {
+    var strip = document.querySelector(stripSelector);
+    var track = document.querySelector(trackSelector);
+    if (!strip || !track) return;
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Duplicate the cards once so translating by half the track width loops seamlessly
+    var originalCards = Array.prototype.slice.call(track.children);
+    originalCards.forEach(function (card) {
+      var clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    });
+
+    if (reduceMotion) {
+      strip.style.overflowX = 'auto';
+      strip.style.cursor = 'auto';
+      return;
+    }
+
+    var position = 0;
+    var paused = false;
+    var dragging = false;
+    var startX = 0;
+    var startPosition = 0;
+    var halfWidth = 0;
+
+    function measure() {
+      halfWidth = track.scrollWidth / 2;
+    }
+    measure();
+    window.addEventListener('resize', measure);
+
+    function wrap() {
+      if (halfWidth <= 0) return;
+      while (position <= -halfWidth) position += halfWidth;
+      while (position > 0) position -= halfWidth;
+    }
+
+    function frame() {
+      if (!paused && !dragging) {
+        position -= speed;
+        wrap();
+        track.style.transform = 'translateX(' + position + 'px)';
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    strip.addEventListener('mouseenter', function () { paused = true; });
+    strip.addEventListener('mouseleave', function () { if (!dragging) paused = false; });
+
+    function onPointerDown(clientX) {
+      dragging = true;
+      paused = true;
+      startX = clientX;
+      startPosition = position;
+      strip.classList.add('dragging');
+    }
+    function onPointerMove(clientX) {
+      if (!dragging) return;
+      position = startPosition + (clientX - startX);
+      wrap();
+      track.style.transform = 'translateX(' + position + 'px)';
+    }
+    function onPointerUp() {
+      if (!dragging) return;
+      dragging = false;
+      strip.classList.remove('dragging');
+      // gently resume automatic movement shortly after release
+      setTimeout(function () { paused = false; }, 400);
+    }
+
+    strip.addEventListener('mousedown', function (e) { onPointerDown(e.clientX); e.preventDefault(); });
+    window.addEventListener('mousemove', function (e) { onPointerMove(e.clientX); });
+    window.addEventListener('mouseup', onPointerUp);
+
+    strip.addEventListener('touchstart', function (e) { onPointerDown(e.touches[0].clientX); }, { passive: true });
+    strip.addEventListener('touchmove', function (e) { onPointerMove(e.touches[0].clientX); }, { passive: true });
+    strip.addEventListener('touchend', onPointerUp);
+  }
+
+  createDraggableMarquee('.testimonial-strip', '.testimonial-track', 0.5);
+
+
+  // "Why Insight?" tooltip: hover works natively via CSS on desktop; this
+  // adds tap-to-toggle support for touch devices, closing on an outside tap
+  (function () {
+    var info = document.querySelector('.newsletter-info');
+    var icon = document.querySelector('.newsletter-info-icon');
+    if (!info || !icon) return;
+    icon.addEventListener('click', function (e) {
+      e.stopPropagation();
+      info.classList.toggle('open');
+    });
+    document.addEventListener('click', function () {
+      info.classList.remove('open');
+    });
+  })();
+  // Toolkit teaser: a simple one-time reveal as the section enters view,
+  // matching the rest of the site (no scroll-jacking, no pinning)
+  (function () {
+    var section = document.querySelector('.toolkit-teaser');
+    var heading = document.querySelector('.toolkit-heading');
+    var icons = document.querySelector('.toolkit-icons');
+    var sub = document.querySelector('.toolkit-sub');
+    var cta = document.querySelector('.toolkit-cta');
+    if (!section || !heading || !icons || !sub || !cta) return;
+
+    // scatter a quiet field of tiny twinkling stars behind the app icons
+    var starCount = 22;
+    for (var s = 0; s < starCount; s++) {
+      var star = document.createElement('span');
+      star.className = 'toolkit-star';
+      var size = 1 + Math.random() * 1.6;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.top = (Math.random() * 100).toFixed(1) + '%';
+      star.style.left = (Math.random() * 100).toFixed(1) + '%';
+      star.style.animationDuration = (2.5 + Math.random() * 3.5).toFixed(1) + 's';
+      star.style.animationDelay = (Math.random() * 4).toFixed(1) + 's';
+      icons.appendChild(star);
+    }
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
+      [heading, sub, cta, icons].forEach(function (el) { el.classList.add('in-view'); });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          [heading, sub, cta, icons].forEach(function (el) { el.classList.add('in-view'); });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    observer.observe(section);
+  })();
+
+
+
+
+  // Hidden cracked-glass easter egg on the newsletter banner, click/tap only.
+  // Cracks accumulate permanently (until page reload) so repeated clicks can
+  // gradually shatter the whole banner into an irregular web of glass shards.
+  (function () {
+    var banner = document.querySelector('.newsletter-banner');
+    var svg = banner ? banner.querySelector('.crack-overlay') : null;
+    var img = banner ? banner.querySelector('img') : null;
+    if (!banner || !svg || !img) return;
+
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var svgNS = 'http://www.w3.org/2000/svg';
+    var sized = false;
+    var distortTimer = null;
+    var allPoints = []; // persists across clicks so new shatters can merge into old ones
+
+    function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+
+    // Reuse a nearby existing point instead of creating a new one, so cracks
+    // that pass close to each other actually fuse into a single line, the
+    // way real fractures in one sheet of glass do.
+    function point(x, y, mergeRadius) {
+      for (var i = 0; i < allPoints.length; i++) {
+        if (dist(allPoints[i], { x: x, y: y }) < mergeRadius) return allPoints[i];
+      }
+      var p = { x: x, y: y };
+      allPoints.push(p);
+      return p;
+    }
+
+    function jaggedSegment(from, angle, length, segments, mergeRadius, drawnPaths, cls) {
+      var pts = [from];
+      var a = angle, cur = from;
+      var segLen = length / segments;
+      for (var i = 0; i < segments; i++) {
+        a += (Math.random() - 0.5) * 0.7;
+        var nx = cur.x + Math.cos(a) * segLen * (0.75 + Math.random() * 0.5);
+        var ny = cur.y + Math.sin(a) * segLen * (0.75 + Math.random() * 0.5);
+        var np = point(nx, ny, mergeRadius);
+        var d = 'M' + cur.x.toFixed(1) + ',' + cur.y.toFixed(1) + ' L' + np.x.toFixed(1) + ',' + np.y.toFixed(1);
+        var el = document.createElementNS(svgNS, 'path');
+        el.setAttribute('d', d);
+        el.setAttribute('class', cls);
+        drawnPaths.push(el);
+        pts.push(np);
+        cur = np;
+        if (np !== pts[pts.length - 2] && dist(np, { x: nx, y: ny }) > 1) {
+          // snapped to an existing point: fracture has fused with another crack, stop here
+          break;
+        }
+      }
+      return pts;
+    }
+
+    function shatter(clickX, clickY) {
+      if (reduceMotion) return; // a static, non-animated discovery for reduced-motion users
+
+      if (!sized) {
+        var rect = banner.getBoundingClientRect();
+        svg.setAttribute('viewBox', '0 0 ' + rect.width + ' ' + rect.height);
+        sized = true;
+      }
+      var vb = svg.viewBox.baseVal;
+      var w = vb.width, h = vb.height;
+      var minDim = Math.min(w, h);
+      var mergeRadius = minDim * 0.018;
+
+      var origin = point(clickX, clickY, 2);
+      var frag = document.createDocumentFragment();
+      var drawnPaths = [];
+      var branchTips = [];
+
+      // Primary fractures: irregular angles and lengths, not evenly spaced,
+      // real glass never breaks into a perfectly even star
+      var branchCount = 13 + Math.floor(Math.random() * 8);
+      var angles = [];
+      for (var i = 0; i < branchCount; i++) angles.push(Math.random() * Math.PI * 2);
+      angles.sort(function (a, b) { return a - b; });
+
+      angles.forEach(function (angle) {
+        var length = minDim * (0.12 + Math.random() * 0.55);
+        var segs = 4 + Math.floor(Math.random() * 4);
+        var pts = jaggedSegment(origin, angle, length, segs, mergeRadius, drawnPaths, 'crack-line-main');
+        // duplicate as a faint highlight glint along the same path
+        pts.forEach(function (p, idx) {
+          if (idx === 0) return;
+          var prev = pts[idx - 1];
+          var glint = document.createElementNS(svgNS, 'path');
+          glint.setAttribute('d', 'M' + prev.x.toFixed(1) + ',' + prev.y.toFixed(1) + ' L' + p.x.toFixed(1) + ',' + p.y.toFixed(1));
+          glint.setAttribute('class', 'crack-line-highlight');
+          drawnPaths.push(glint);
+        });
+        branchTips.push(pts[pts.length - 1]);
+        // occasional secondary offshoot partway along, real fractures branch unevenly
+        if (pts.length > 2 && Math.random() < 0.5) {
+          var forkFrom = pts[1 + Math.floor(Math.random() * (pts.length - 2))];
+          var forkAngle = angle + (Math.random() < 0.5 ? 1 : -1) * (0.6 + Math.random() * 0.7);
+          var forkPts = jaggedSegment(forkFrom, forkAngle, length * (0.3 + Math.random() * 0.4), 2 + Math.floor(Math.random() * 2), mergeRadius, drawnPaths, 'crack-line-ring');
+          branchTips.push(forkPts[forkPts.length - 1]);
+        }
+      });
+
+      // Cross-links: connect nearby points that belong to different fractures,
+      // this is what turns separate spokes into a single fused mesh, and where
+      // two cracks pass close together they will actually snap to one line
+      var candidates = allPoints.slice(-90); // keep it cheap, only consider recent local points
+      var linksMade = 0;
+      for (var a1 = 0; a1 < candidates.length && linksMade < 26; a1++) {
+        for (var b1 = a1 + 1; b1 < candidates.length && linksMade < 26; b1++) {
+          var pa = candidates[a1], pb = candidates[b1];
+          var d = dist(pa, pb);
+          if (d > mergeRadius * 1.4 && d < minDim * 0.16 && Math.random() < 0.16) {
+            var mx = (pa.x + pb.x) / 2 + (Math.random() - 0.5) * minDim * 0.03;
+            var my = (pa.y + pb.y) / 2 + (Math.random() - 0.5) * minDim * 0.03;
+            var el = document.createElementNS(svgNS, 'path');
+            el.setAttribute('d', 'M' + pa.x.toFixed(1) + ',' + pa.y.toFixed(1) +
+              ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + pb.x.toFixed(1) + ',' + pb.y.toFixed(1));
+            el.setAttribute('class', 'crack-line-ring');
+            drawnPaths.push(el);
+            linksMade++;
+          }
+        }
+      }
+
+      // Fine hairline cracks right at the impact point, dense and short,
+      // matching the cluster of tiny fractures seen at the centre of real breaks
+      var hairlines = 7 + Math.floor(Math.random() * 6);
+      for (var hcount = 0; hcount < hairlines; hcount++) {
+        var ha = Math.random() * Math.PI * 2;
+        var hlen = minDim * (0.015 + Math.random() * 0.035);
+        var hx = origin.x + Math.cos(ha) * hlen;
+        var hy = origin.y + Math.sin(ha) * hlen;
+        var el = document.createElementNS(svgNS, 'path');
+        el.setAttribute('d', 'M' + origin.x.toFixed(1) + ',' + origin.y.toFixed(1) + ' L' + hx.toFixed(1) + ',' + hy.toFixed(1));
+        el.setAttribute('class', 'crack-line-main');
+        drawnPaths.push(el);
+      }
+
+      // A handful of faint faceted fills near the impact, small triangles
+      // between the origin and two neighbouring branch points
+      var shardEls = [];
+      for (var s = 0; s < branchTips.length - 1; s++) {
+        if (Math.random() < 0.3 && dist(branchTips[s], branchTips[s + 1]) < minDim * 0.3) {
+          var poly = document.createElementNS(svgNS, 'polygon');
+          poly.setAttribute('points', [origin, branchTips[s], branchTips[s + 1]]
+            .map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' '));
+          poly.setAttribute('class', 'crack-shard');
+          frag.appendChild(poly);
+          shardEls.push(poly);
+        }
+      }
+
+      var impact = document.createElementNS(svgNS, 'circle');
+      impact.setAttribute('cx', origin.x);
+      impact.setAttribute('cy', origin.y);
+      impact.setAttribute('r', 2.4);
+      impact.setAttribute('class', 'crack-impact');
+      frag.appendChild(impact);
+
+      drawnPaths.forEach(function (p) { frag.appendChild(p); });
+      svg.appendChild(frag);
+      svg.classList.add('active');
+
+      requestAnimationFrame(function () {
+        shardEls.forEach(function (el) { el.classList.add('show'); });
+      });
+
+      drawnPaths.forEach(function (path, idx) {
+        var len = path.getTotalLength();
+        path.style.strokeDasharray = len;
+        path.style.strokeDashoffset = len;
+        path.style.transition = 'stroke-dashoffset ' + (0.28 + Math.random() * 0.2) + 's ease-out ' + (idx * 6) + 'ms';
+      });
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          drawnPaths.forEach(function (path) { path.style.strokeDashoffset = 0; });
+        });
+      });
+
+      img.classList.add('crack-distort');
+      clearTimeout(distortTimer);
+      distortTimer = setTimeout(function () { img.classList.remove('crack-distort'); }, 450);
+    }
+
+    banner.addEventListener('click', function (e) {
+      var rect = banner.getBoundingClientRect();
+      shatter(e.clientX - rect.left, e.clientY - rect.top);
+    });
+  })();
+
+
+
+  // Stacked-deck photo gallery for the speaking section
+  (function () {
+    var section = document.querySelector('.speaking');
+    if (!section) return;
+    var slides = section.querySelectorAll('.speaking-photo');
+    var viewport = section.querySelector('.speaking-photo-viewport');
+    var total = slides.length;
+    if (!total || !viewport) return;
+
+    var front = 0;
+    var visibleDepth = 3; // how many cards peek behind the front one
+
+    function render() {
+      slides.forEach(function (el) {
+        var i = +el.getAttribute('data-index');
+        var offset = (i - front + total) % total;
+        el.classList.remove('stack-0', 'stack-1', 'stack-2', 'stack-3', 'stack-hidden');
+        el.classList.add(offset <= visibleDepth ? 'stack-' + offset : 'stack-hidden');
+      });
+    }
+    function goTo(i) {
+      front = ((i % total) + total) % total;
+      render();
+    }
+
+    // Click anywhere on the stack to bring the next photo forward
+    viewport.addEventListener('click', function () { goTo(front + 1); });
+
+    var startX = null;
+    viewport.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    viewport.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var diff = e.changedTouches[0].clientX - startX;
+      if (Math.abs(diff) > 8) { goTo(front + 1); } // any deliberate swipe also advances
+      startX = null;
+    }, { passive: true });
+
+    render();
+
+    // Give the stack a quick shake the first time it scrolls into view,
+    // as a hint that it's clickable, then never repeat it
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+      var hasShaken = false;
+      var shakeObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !hasShaken) {
+            hasShaken = true;
+            viewport.classList.add('shake-hint');
+            setTimeout(function () { viewport.classList.remove('shake-hint'); }, 700);
+            shakeObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.4 });
+      shakeObserver.observe(viewport);
+    }
+  })();
+
+</script>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-logo">Madiha Rasheed</div>
+      <div class="footer-copyright">© 2026. All rights reserved.</div>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/madiha-rasheed-39660b290/" target="_blank" rel="noopener" class="social-icon" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zm7 0h3.83v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.32h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96v5.7h-4v-12z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-section">
+        <h3>More</h3>
+        <ul>
+          <li><a href="about/index.html">About</a></li>
+          <li><a href="mailto:miss.madiharasheed@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Free Content</h3>
+        <ul>
+          <li><a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription">Newsletter</a></li>
+          <li><a href="articles/index.html">Articles</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Direct file previews need explicit files rather than domain-root routes.
+  if (window.location.protocol === 'file:') {
+    const siteRoot = new URL('./', window.location.href);
+    document.querySelectorAll('a[href^="/"]').forEach(link => {
+      const path = link.getAttribute('href');
+      if (path === 'about/index.html') {
+        link.href = new URL('about/index.html', siteRoot).href;
+      } else if (path.startsWith('speaker/index.html')) {
+        link.href = new URL('speaker/index.html' + path.slice('/speaker/'.length), siteRoot).href;
+      } else if (path.startsWith('index.html')) {
+        link.href = new URL(path.slice(1), siteRoot).href;
+      }
+    });
+  }
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"33a21088b60c40adab962601084dde46","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>
+  (function () {
+    const track = document.querySelector('#certificates .logos-track');
+    const lightbox = document.getElementById('cert-lightbox');
+    if (!track || !lightbox) return;
+
+    // Collect unique certificates by data-cert-index (excluding marquee clones)
+    const uniqueCards = [];
+    const seen = new Set();
+    track.querySelectorAll('.cert-marquee-item').forEach(function (btn) {
+      const idx = parseInt(btn.dataset.certIndex, 10);
+      if (!seen.has(idx)) {
+        seen.add(idx);
+        uniqueCards[idx] = btn;
+      }
+    });
+    if (!uniqueCards.length) return;
+
+    const imgEl = document.getElementById('cert-lightbox-img');
+    const titleEl = document.getElementById('cert-lightbox-title');
+    const issuerEl = document.getElementById('cert-lightbox-issuer');
+    const descEl = document.getElementById('cert-lightbox-desc');
+    const counterEl = document.getElementById('cert-lightbox-counter');
+    const closeBtn = document.getElementById('cert-lightbox-close');
+    const prevBtn = document.getElementById('cert-lightbox-prev');
+    const nextBtn = document.getElementById('cert-lightbox-next');
+
+    let currentIndex = 0;
+
+    function render(index) {
+      currentIndex = (index + uniqueCards.length) % uniqueCards.length;
+      const card = uniqueCards[currentIndex];
+      imgEl.src = card.dataset.certSrc;
+      imgEl.alt = card.dataset.certTitle;
+      titleEl.textContent = card.dataset.certTitle;
+      issuerEl.textContent = card.dataset.certIssuer + ' · ' + card.dataset.certDate;
+      descEl.textContent = card.dataset.certDesc;
+      counterEl.textContent = (currentIndex + 1) + ' / ' + uniqueCards.length;
+    }
+
+    function open(index) {
+      render(index);
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('cert-modal-open');
+      closeBtn.focus();
+    }
+
+    function close() {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('cert-modal-open');
+    }
+
+    // Event delegation so both original and cloned marquee cards work
+    track.addEventListener('click', function (e) {
+      const btn = e.target.closest('.cert-marquee-item');
+      if (!btn) return;
+      open(parseInt(btn.dataset.certIndex, 10) || 0);
+    });
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', function () { render(currentIndex - 1); });
+    nextBtn.addEventListener('click', function () { render(currentIndex + 1); });
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') render(currentIndex - 1);
+      else if (e.key === 'ArrowRight') render(currentIndex + 1);
+    });
+  })();
+</script>
+</body>
+
+<!-- Mirrored from https://doctordaanish.com/ by HTTrack Website Copier/3.x [XR&CO], Sun, 20 Dec 2026 08:58:16 GMT -->
+</html>

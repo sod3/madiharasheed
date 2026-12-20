@@ -1,0 +1,13 @@
+.speaking-hero-frame { position:relative; overflow:hidden; border-radius:24px; aspect-ratio:4/5; }
+.page-speaking .speaking-hero-frame .speaker-hero-photo { position:absolute; width:160%; max-width:none; height:160%; left:-60%; top:-25%; object-fit:cover; object-position:50% 100%; border-radius:0; }
+@media(max-width:767px) {
+ .page-speaking .speaking-hero .hero-grid { display:flex; flex-direction:column; align-items:stretch; gap:24px; }
+ .speaking-hero-copy { display:contents; }
+ .page-speaking .speaking-hero h1 { order:0; margin:0; }
+ .speaking-hero-frame { order:1; width:100%; max-width:440px; margin:0 auto; }
+ .page-speaking .speaking-hero .hero-copy { order:2; margin:0; }
+ .speaking-hero .btn { order:3; align-self:flex-start; }
+}
+@media(min-width:768px) {
+ .page-speaking .speaking-hero-frame .speaker-hero-photo { top:-10%; }
+}

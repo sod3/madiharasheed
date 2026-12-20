@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Mirrored from https://doctordaanish.com/articles/burnout/ by HTTrack Website Copier/3.x [XR&CO], Sun, 20 Dec 2026 08:59:43 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Burnout | Madiha Rasheed</title>
+<meta name="description" content="My intention is to show how to take a step back from the hustle to give yourself some time and space to rest.">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>  :root {
+    --burgundy: #4A235A;
+    --burgundy-dark: #2E1437;
+    --off-white: #FAF8F3;
+    --off-white-alt: #F2EBDD;
+    --near-black: #292929;
+    --gold: #C2A46D;
+    --gold-bright: #E4C787;
+    --taupe: #D8D0C5;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  /* ---- Nav ---- */
+  nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(20px, 5vw, 80px);
+    background: var(--off-white);
+    border-bottom: 1px solid var(--taupe);
+  }
+  .logo {
+    font-family: 'Newsreader', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--near-black);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 36px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    color: var(--near-black);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links .cta-link {
+    color: var(--off-white);
+    font-weight: 600;
+    background: var(--burgundy);
+    border: 1px solid var(--burgundy);
+    border-radius: 999px;
+    padding: 9px 18px;
+    opacity: 1;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .nav-links .cta-link:hover {
+    background: var(--burgundy-dark);
+    color: var(--off-white);
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+
+  /* ---- Nav dropdowns ---- */
+  .nav-item {
+    position: relative;
+  }
+  .nav-item > .nav-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--near-black);
+    opacity: 0.85;
+    cursor: pointer;
+    padding: 0;
+  }
+  .nav-item:hover > .nav-trigger,
+  .nav-item.open > .nav-trigger { opacity: 1; }
+  .nav-trigger .chevron {
+    width: 9px;
+    height: 9px;
+    transition: transform 0.2s ease;
+  }
+  .nav-item.open .chevron,
+  .nav-item:hover .chevron {
+    transform: rotate(180deg);
+  }
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background: var(--off-white);
+    border: 1px solid var(--taupe);
+    border-radius: 12px;
+    min-width: 240px;
+    padding: 8px;
+    box-shadow: 0 16px 32px rgba(41, 41, 41, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    z-index: 60;
+  }
+  .nav-item:hover .dropdown,
+  .nav-item.open .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  .dropdown a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 1;
+    transition: background 0.15s ease;
+  }
+  .dropdown a:hover { background: var(--taupe); opacity: 1; }
+  .dropdown a .item-sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.65;
+    margin-top: 2px;
+  }
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--near-black);
+    margin: 5px 0;
+    transition: 0.25s ease;
+  }
+
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--off-white); color: var(--near-black); font-family: 'Plus Jakarta Sans', sans-serif; }
+a { color: var(--burgundy); text-underline-offset: 4px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 5px; }
+.nav-links a[aria-current="page"] { color: var(--burgundy); opacity: 1; text-decoration: underline; }
+.about-hero { background: var(--off-white-alt); padding: clamp(40px,6vw,88px) clamp(24px,6vw,80px) 0; }
+.about-hero-inner { max-width: 1180px; margin: auto; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: clamp(32px,6vw,88px); }
+h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-weight: 500; line-height: 1.06; letter-spacing: -.035em; margin: 0 0 24px; }
+.hero-summary { font-size: clamp(16px,1.4vw,18px); line-height: 1.85; opacity: .8; max-width: 58ch; }
+.photo-placeholder { background: #e8e8e8; color: #626262; border-radius: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center; }
+.photo-placeholder small { font-size: 12px; }
+.hero-photo { aspect-ratio: 4 / 5; width: 100%; max-width: 360px; justify-self: end; }
+.about-wave { display: block; width: 100%; height: clamp(48px,7vw,100px); background: var(--off-white-alt); }
+.timeline { max-width: 1100px; margin: auto; padding: clamp(40px,6vw,80px) clamp(24px,6vw,64px); }
+.timeline-list { list-style: none; padding: 0; margin: 0; }
+.timeline-entry { position: relative; border-left: 1px solid var(--taupe); padding: 0 0 clamp(56px,7vw,96px) clamp(24px,4vw,52px); }
+.timeline-entry::before { content: ''; position: absolute; width: 11px; height: 11px; background: var(--gold); border-radius: 50%; left: -6px; top: 8px; box-shadow: 0 0 0 6px var(--off-white); }
+.timeline-entry h2 { font-family: 'Plus Jakarta Sans',sans-serif; font-size: 19px; font-weight: 700; color: var(--gold); margin: 0 0 24px; }
+.entry-content { display: flex; align-items: flex-start; gap: clamp(24px,4vw,48px); }
+.entry-content p { flex: 1; margin: 0; font-size: 16px; line-height: 1.9; color: rgb(41 41 41 / .85); }
+.timeline-photo { width: 400px; max-width: 45%; aspect-ratio: 4 / 3; flex-shrink: 0; }
+.closing { margin: 0 auto; max-width: 760px; padding: 16px 0 40px; font-size: 18px; line-height: 1.9; }
+.closing p { margin: 0 0 24px; }
+.closing .signature { font-family: "Caveat", cursive; font-size: clamp(44px, 5vw, 60px); font-weight: 500; line-height: 1.2; color: var(--burgundy); margin-top: 32px; }
+@media (max-width:920px) {
+  nav { flex-wrap: wrap; gap: 16px; }
+  .nav-toggle { display: block; }
+  .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 20px; }
+  .nav-links.mobile-open { display: flex; }
+  .dropdown { position: static; transform: none; display: none; opacity: 1; visibility: visible; margin-top: 12px; min-width: 0; }
+  .nav-item.open .dropdown { display: block; transform: none; }
+  .nav-links .cta-link { display: inline-block; }
+  .entry-content { flex-direction: column; }
+  .timeline-photo { max-width: 100%; }
+}
+@media (max-width:720px) {
+  .about-hero-inner { grid-template-columns: 1fr; }
+  .hero-photo { grid-row: 1; justify-self: center; max-width: 260px; }
+  .timeline { padding-left: 28px; padding-right: 24px; }
+  .closing { font-size: 16px; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--near-black);
+    color: var(--off-white);
+    padding: clamp(56px, 8vh, 80px) clamp(24px, 6vw, 80px);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(48px, 8vw, 80px);
+    margin-bottom: clamp(48px, 6vh, 64px);
+  }
+  .footer-left { display: flex; flex-direction: column; gap: 32px; }
+  .footer-logo {
+    font-family: 'Newsreader', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--off-white);
+    margin: 0;
+  }
+  .footer-copyright { font-size: 13px; color: var(--off-white); opacity: 0.65; line-height: 1.5; }
+  .footer-socials { display: flex; gap: 20px; }
+  .social-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(250, 248, 243, 0.3);
+    color: var(--off-white); text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .social-icon:hover { background: rgba(250, 248, 243, 0.1); border-color: var(--gold); color: var(--gold); }
+  .social-icon svg { width: 20px; height: 20px; fill: currentColor; }
+  .social-icon svg[fill="none"] { fill: none; }
+  .footer-right { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 5vw, 56px); }
+  .footer-section h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--gold); margin: 0 0 16px; opacity: 0.9;
+  }
+  .footer-section ul { list-style: none; margin: 0; padding: 0; }
+  .footer-section li { margin-bottom: 12px; }
+  .footer-section a {
+    color: var(--off-white); text-decoration: none; font-size: 14px;
+    line-height: 1.6; opacity: 0.8; transition: opacity 0.2s ease, color 0.2s ease;
+  }
+  .footer-section a:hover { opacity: 1; color: var(--gold); }
+  @media (max-width: 920px) {
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-right { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    footer { padding: clamp(40px, 6vh, 56px) clamp(24px, 6vw, 80px); }
+    .footer-inner { gap: 32px; margin-bottom: 32px; }
+    .footer-right { grid-template-columns: 1fr; }
+  }
+
+/* Same gentle rise and easing as the homepage; visible without JavaScript. */
+.scroll-reveal { transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); transition-delay: var(--reveal-delay, 0ms); }
+.scroll-reveal.reveal-pending { opacity: 0; transform: translateY(26px); }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal, .scroll-reveal.reveal-pending { opacity: 1; transform: none; transition: none; }
+}
+
+.hero-photo { object-fit:cover; object-position:50% 65%; border-radius:18px; }
+.story-gallery { position:relative; border:0; padding:0; background:var(--off-white-alt); border-radius:16px; text-align:left; color:white; isolation:isolate; }
+.story-stack { cursor:pointer; box-shadow:6px 7px 0 var(--taupe),12px 14px 0 var(--off-white-alt); margin-bottom:14px; }
+.story-slide { display:block; position:absolute; inset:0; overflow:hidden; border-radius:16px; }
+.story-slide[hidden] { display:none; }
+.story-slide img { display:block; width:100%; height:100%; object-fit:cover; }
+.story-caption { position:absolute; bottom:0; left:0; right:0; padding:40px 45px 15px 16px; background:linear-gradient(transparent,rgba(0,0,0,.78)); font:500 12px/1.5 'Plus Jakarta Sans',sans-serif; }
+.story-counter { position:absolute; top:12px; right:12px; background:rgba(0,0,0,.6); border-radius:20px; padding:5px 9px; font-size:11px; }
+.story-next { position:absolute; right:15px; bottom:13px; width:16px; height:16px; line-height:0; }
+.story-next svg { display:block; width:100%; height:100%; }
+</style><link rel="stylesheet" href="../../assets/css/spacing574b.css?v=mobile-rhythm-4">
+<link rel="stylesheet" href="../../assets/css/componentscde4.css?v=hero-panels-2">
+
+<link rel="canonical" href="index.html">
+<link rel="stylesheet" href="../../assets/articles/articles.css">
+<link rel="icon" type="image/png" href="../../assets/branding/favicon.png">
+</head><body class="page-articles"><nav>
+  <a href="../../index.html#home" class="logo">Madiha Rasheed</a>
+  <ul class="nav-links">
+    <li><a href="../../index.html#home">Home</a></li>
+    <li><a href="../../about/index.html">About</a></li>
+    <li><a href="../../philosophy/index.html">My Philosophy</a></li>
+    <li class="nav-item">
+      <button class="nav-trigger" aria-expanded="false">Content
+        <svg class="chevron" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown">
+        <a href="../index.html">Articles</a>
+      </div>
+    </li>
+    <li class="nav-item">
+      <button class="nav-trigger" aria-expanded="false">
+        Work With Me
+        <svg class="chevron" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown">
+        <a href="../../speaker/index.html">Public Speaking<span class="item-sub">Book me for an event</span></a>
+      </div>
+    </li>
+    <li><a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription" class="cta-link">Subscribe to Newsletter</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav><main class="article-reader"><a class="articles-back" href="../index.html">All articles</a><article><header><h1>Burnout</h1><p class="article-meta">Madiha Rasheed · 13 min read</p></header><div class="article-cover"><img src="../../assets/articles/f70aa43af922fc4e.jpg" alt="" loading="lazy" decoding="async"></div><div class="article-prose"><p><em>Photo taken by <a href="https://unsplash.com/@greystorm">Ian Espinosa.</a></em></p><h2>Intentions</h2><p>My intention is to show <em>how </em>to take a step back from <em>the hustle</em> to give yourself some time and space to rest. </p><ul><li><p>I'm going to talk about the two dominant brain modes and how understanding them can help giving your brain a rest. </p></li><li><p>I'll share some methods of winding down and taking a break from working too hard. </p></li><li><p>At the end I'll add a little insight that is sort of relevant.</p></li></ul><h2>Context</h2><p>The last week or so has been quite taxing for me. I started my <a href="https://www.youtube.com/channel/UCN2_aW-TV1qPF5tob6rw8Fw">YouTube channel</a> which I've been putting off for so long. I edited <a href="https://www.youtube.com/watch?v=RbdsJAMaeWI&amp;t=17s">my first video</a> which took FOREVER because I was so new to it. I redesigned <a href="http://daanish.co.uk/">my website</a> (it’s still a bit faulty, if there's a website expert reading this please <a href="https://www.instagram.com/daanish.dm/">reach out</a>) and I had this newsletter to write. </p><p>For the past 2 days I've been working on probably my biggest newsletter yet and if I wanted that finished for today, I'd probably have to spend all weekend editing it - I wanted to relax this weekend so I postponed it and chose this to write about <em>this </em>instead. </p><p>On top of all of this I started a new full body workout routine and started running again so my body is aching to say the least. ‘No pain no gain’ I guess. </p><p>Earlier this week I had an entire day in which I really didn't feel 'present'. I remember having dinner that day and I couldn't even remember the taste of what I'd eaten after.</p><p>I felt like a cassette player on fast forward all day long.</p><p>I was constantly doing something whether that be driving, running errands, taking notes, exercising, cooking etc. But throughout each activity my mind was racing thinking about <em>what's next</em>, which as a chronic overthinker, is not a good sign.</p><p>On Saturday (yesterday) I woke up with aching joints and not the best night's sleep and my first thought was 'I have so many things to do today'. </p><p>That got me thinking..<em>why am I being so hard on myself? Chill out man.</em> </p><p>So I decided to give myself the weekend off - to an extent. I still wrote this newsletter but this sort of feels like therapy and a lesson to myself so I’m not counting this as work.</p><h2>Step Back</h2><p>I think it's important to address the elephant in the room when it comes to working hard.</p><p>Amidst the hustle, the grind and the hard work, it's important to <strong>take breaks.</strong></p><p>I'm far from burnout. This week really wasn't <em>that</em> bad but if I carried on with things as they were, I don't think that would be a healthy way to live. I'm just glad I caught myself in my tracks.</p><p>I always bash the productivity drum and advocate for an organised life, but even the most productive and efficient individuals need to take a break sometimes. It's a lesson for everyone.</p><p>This message is for anyone who is feeling the effects of burnout:</p><p><strong>At times when life feels overwhelming, remember to take a step back from the chaos and find time for yourself.</strong> I know that's easier said than done because you may have children or a family who rely on you, so taking a break isn't always possible, but there is always a way out. Try to only do the obligatory things each day to let yourself rest. Take time out of each day to take care of your mind and body, even as little as 10 minutes can make the world of a difference.</p><p>In this post I'll try to share some actionable advice that you can use to take a step back yourself.</p><h2>Brain Modes</h2><p>I read a lot about psychology and different brain states, this is something valuable I read about that is sort of relevant here. Basically, there are 2 main brain states - <strong>Mind wandering</strong> mode and <strong>Stay-on-task</strong> mode.</p><p>I came across this in <a href="https://www.goodreads.com/book/show/18693669-the-organized-mind">The Organised Mind by Daniel Levitin.</a> Having an awareness and understanding of these 2 brain states will show you how to properly rest your brain - this will make a bit more sense shortly.</p><p>In the book, Daniel uses a lot of anatomical references like the <em>insula</em> and the <em>suprachiasmatic nucleus.</em> Don't worry I won't be using those words. This will be easy to follow. If you're into the psychology and science-type stuff then <a href="https://www.goodreads.com/book/show/18693669-the-organized-mind">check out his book,</a> it's a personal favourite of mine.</p><h2>Mind Wandering Mode</h2><blockquote><p>Have you ever sat in an airplane or train, just staring out the window with nothing to read, looking at nothing in particular? You might have found that the time passed very pleasantly, with no real memory of what exactly you were looking at, what you were thinking, or for that matter, how much time actually elapsed. You might have had a similar feeling the last time you sat by the ocean or a lake, letting your mind wander, and experiencing the relaxing feeling it induced. In this state, thoughts seem to move seamlessly from one to another, there’s a merging of ideas, visual images, and sounds, of past, present, and future. Thoughts turn inward—loosely connected, stream of consciousness thoughts so much like the night time dream state that we call them daydreams.</p></blockquote><p>Mind wandering mode has taken over when you find you’ve been reading several pages in a book without registering their content, or when you are driving on a long stretch of highway and suddenly realise you haven’t been paying attention to where you are and you missed your exit. It’s the same part that took over when you realised that you had your keys in your hand a minute ago but now you don’t know where they are. Where is your brain when this happens? It's resting.</p><blockquote><p>Daydreaming and mind-wandering, we now know, are a natural state of the brain. This accounts for why we feel so refreshed after it, and why vacations and naps can be so restorative. The tendency for this system to take over is so powerful that its discoverer, Marcus Raichle, named it the <strong>“default mode”</strong>. This mode is a <strong>resting brain state</strong>, when your brain is not engaged in a purposeful task, when you’re sitting on a sandy beach or relaxing in your easy chair with a single malt Scotch, and your mind wanders fluidly from topic to topic. It’s not just that you can’t hold on to any one thought from the rolling stream, it’s that <strong>no single thought is demanding a response.</strong></p></blockquote><p>When I said you need to take a step back and relax when you feel overwhelmed by work, what you need to do is <strong>induce the mind wandering mode</strong>, this let's your brain <em>actually</em> have a rest.</p><p><em>How can I do that?</em> Scroll down to <strong>Coping Mechanisms,</strong> where I list an array of relaxing activities. Hopefully you find something that works for you in there.</p><h2>Stay-on-task Mode</h2><blockquote><p>The mind-wandering mode stands in stark contrast to the state you’re in when you’re intensely focused on a task such as doing your taxes, writing a report, or navigating through an unfamiliar city. This stay-on-task mode is the other dominant mode of attention, and it is responsible for so many high-level things we do that researchers have named it <strong>“the central executive.” </strong>These two brain states form a kind of yin-yang: When one is active, the other is not.</p></blockquote><p>Have you ever laid down for a nap or tried to sleep at night, but you can't seem to relax because your mind won't shut up? That's because your mind is in stay-on-task mode. You're focused on work or the next day. You're worried about an upcoming meeting or deadline. What you need to do is learn to make a shift from <strong>stay-on-task mode</strong> to <strong>mind wandering mode</strong>.</p><p>Now you have a good understanding of these 2 brain modes, you will be more aware of when they arise. Try to notice them and find out what makes <em>your</em> mind wander. Then the next time you feel like resting your brain, you can take the right steps to make that happen.</p><h2>How to be present</h2><p>Time is made of 3 main parts; past, present and future. When you’re working hard it is easy to get worked up about the past whilst worrying about the future. What you need to do in this instance is <strong>be present. </strong>What is happening here and now is where you should focus attention, otherwise you will spend your whole life worrying about tomorrow and well..tomorrow isn’t guaranteed.</p><p>The opposite of being <strong>present </strong>is being <em><strong>absent</strong>.</em> When we are overworked, it's easy for us to become absent and live life on autopilot - doing daily activities like eating, brushing your teeth or tying your shoe lace, while not being aware of what you're doing. This happens when we're stressed or anxious, too busy thinking about past or future event that we forget to live in the present. </p><p>Have you ever accidentally thrown a fork in the bin instead of the sink? That's usually because you're not being present. This isn't exactly the best way to be living. It can be destructive in relationships too because you will be absent from conversations and that never ends well.</p><p>The best way to counteract this is to learn to be present, which is a lot easier than it sounds. You don't need to meditate in an isolated mountain for 10 years. You don't have to sit cross legged on the floor saying <em>ohmmmmm</em>.</p><p>Just follow these simple instructions below.</p><p>In fact, do it right now as you read this. At any point during the exercise, feel free to close your eyes if it helps you focus.</p><ol><li><p><em><strong>Sit down and get comfortable, you can lay down too but try not to fall asleep.</strong></em></p></li><li><p><em><strong>Take a deep breath in through your nose, followed by a deep breath out through your mouth.</strong></em></p></li><li><p><em><strong>Repeat that deep breath 5-10 times. Nice and slow. After a few repetitions, you can let your breathing go back to normal.</strong></em></p></li><li><p><em><strong>With your eyes open, keep a soft focus on your surroundings. Be aware of your surroundings without focusing on anything in particular. Just a soft. focus.</strong></em></p></li><li><p><em><strong>Feel the weight of your body on the surface beneath you. That feeling of gravity and the feeling of touch. Your clothes on your skin. Your feet on the floor. Just be aware of it.</strong></em></p></li><li><p><em><strong>Now think about what you can hear. Maybe the sound of cars driving past. People talking. Birds chirping. The wind. Really focus on any sound you can hear. Count how many things you can hear.</strong></em></p></li><li><p><em><strong>Now focus on what you can smell. Don't worry if you can't particularly smell anything, just be aware of scent if it arises.</strong></em></p></li><li><p><em><strong>Now back to your breath, repeat the 5-10 deep breaths we started with.</strong></em></p></li></ol><p>How did that feel?</p><p>That's very similar to what I do in mediation when I use the <a href="https://www.headspace.com/?utm_source=google&amp;utm_medium=cpc&amp;utm_campaign=917256451&amp;utm_content=51529951612&amp;utm_term=411021410531&amp;headspace&amp;gclid=Cj0KCQjwu8r4BRCzARIsAA21i_DnN9FrGKiR02Mxb64HP6hCd1rjq_JjrA6ERFiHgkqF66FEBk8RNa0aAr5xEALw_wcB">Headspace app</a>. What people don't know about meditation is that you don't have to be in a quiet, silent room to do it. You can follow that exact practice on the London underground, in a busy street, at a party, literally anywhere. Meditation is not about calming the environment, it's about calming the mind, which can be achieved in any circumstance. Sorry I'm getting side tracked again. BEING PRESENT. That's what I was talking about.</p><p>Being present is about living in the here and now. What does that <em>mean</em> exactly? It means checking in with your senses about what is happening right <strong>now.</strong> Notice how I took you through <strong>sight, touch, sound, scent</strong> and your <strong>breathing?</strong> That little exercise (meditation) forces you to focus on the here and now, making you present. While you're present, your mind won't be able to focus on the future so it will relieve you of stress and anxiety.</p><p>When we're burning out and busy with work, it is easy to be absent, rather than present. We might come home from work exhausted and not really <em>be there</em> when speaking with our loved ones. I know it can be hard when you have a rough day at work, but doing that exercise and checking in with your senses will make you present and can ease your mind and body.</p><h2>Coping Mechanisms</h2><p>Here is a list of coping mechanisms for burning out. I have included some links and I tried to find a variety of things so hopefully anyone in need of this can find their fix. If you want to rest from doing intense work, try to set time aside to try one of these.</p><ul><li><p><strong>Ask for help.</strong> Whether you're a student, employee or anything else. Ask your institution, your company or your loved ones for help. If you're struggling with your workload or just life in general, reach out. Just talking about your issues can begin to solve them. We can only accomplish so much on our own. This quote comes to mind:</p></li></ul><blockquote><p>A problem shared is a problem halved.</p></blockquote><ul><li><p><strong>Cleaning.</strong> <br/>I do this on a daily basis purely for the mental satisfaction.</p></li><li><p><strong>Cooking.</strong></p></li><li><p><strong>Do a puzzle (jigsaw).</strong> <br/>My sisters recently completed a 1,000 piece jigsaw, I gave it a go and it's an underrated activity. <a href="https://www.theworks.co.uk/c/toys-and-games/jigsaws">I've just ordered my own</a>!</p></li><li><p><strong>Doodle.</strong> <br/>Pen. Paper. Draw anything. Don't even draw just do random squiggles.</p></li><li><p><strong>Go for a run.</strong></p></li><li><p><strong>Listen to music.</strong></p></li><li><p><strong>Meditate.</strong> <br/>Headspace offers 10 free meditations - <a href="https://www.headspace.com/?utm_source=google&amp;utm_medium=cpc&amp;utm_campaign=917256451&amp;utm_content=51529951612&amp;utm_term=411021410531&amp;headspace&amp;gclid=Cj0KCQjw3s_4BRDPARIsAJsyoLPMmOa3wfEGVpUkTE4HNjVXmeM3yiAZhI-2_4mtyFccl8TJ0IMtlZYaAjoIEALw_wcB">sign up here</a> - <a href="https://support.spotify.com/uk/account_payment_help/subscription_options/headspace/">people with Spotify premium, sign up here to get Headspace premium for FREE.</a></p></li><li><p><strong>Mindful colouring.</strong> <br/>I bought an adult colouring book a year ago and whenever I colour in something, my brain almost switches off, it really is therapeutic and I don't understand why we all stop colouring after the age of 6. <a href="https://www.theworks.co.uk/c/books/childrens-books/activity-books">This is where I bought mine from.</a></p></li><li><p><strong>Read.</strong> <br/>Just make sure you're reading something you <em>want</em> to read. Getting lost in a book is the best feeling. Here is one of my favourite fiction books, it's a psychological thriller for anyone interested.</p></li><li><p><strong>Sing.</strong> <br/>You don't even have to be good, as long as it lets you relax.</p></li><li><p><strong>Take a walk (preferably outdoors)</strong></p></li><li><p><strong>Take a nap.</strong> <br/>When your phone is dying, you put it on charge. Do the same with your body. Have a nap and recharge.</p></li><li><p><strong>Video games.</strong> <br/>I haven't touched my PS4 in a while, but whenever I'm feeling a bit overwhelmed it does a good job of taking my mind off things. Also a good way to connect with distant friends.</p></li><li><p><strong>Watch cinematic videos.</strong> <br/>Since I got into videography I watch a lot of these videos. They're so satisfying to watch and keep you engaged the entire time. <a href="https://www.youtube.com/watch?v=z7yqtW4Isec">Here is my personal favourite.</a></p></li><li><p><strong>Yoga.</strong> <br/>This is good for the mind <em>and</em> body. <a href="https://www.youtube.com/watch?v=VaoV1PrYft4&amp;t=41s">Here is a good video for beginners</a> - I do this before most workouts.</p></li></ul><p>Ideally you want to find an activity that relaxes you. Then you just need to make the time for it each day, even as little as 10 minutes of a mindfulness activity a day can have a big impact.</p><h2>Making time</h2><p>This is a little insight from The Tim Ferris Show podcast's <a href="https://tim.blog/guest/hugh-jackman/">episode with Hugh Jackman</a> on how to make time for the things you love.</p><p>Every morning, Hugh Jackman and his wife wake up 30 minutes <em>before</em> their usual waking time. They make tea and bring it back to bed. They read a book together. For 15 minutes Hugh reads to his wife, then for the second 15 minutes she reads to him. This guarantees their quality time every day, regardless of how busy the day gets. I think this is a nice and simple way to make a little extra time for the things you love.</p><p>I don't have a wife so I use this same approach for some <em>me time</em> every morning, before I turn my phone on or speak to anyone. If you’re feeling a little overwhelmed, use this strategy to make time for a relaxing activity in the morning. Having a relaxed start to the day will set the tone for a good day. </p><h4><strong>If you made it this far, thank you for taking the time out of your day to read this. I appreciate it more than I can put into words :)</strong></h4><hr/></div><p class="article-source">Originally published on <a href="https://daanishmahmood.substack.com/p/burnout" target="_blank" rel="noopener">Substack</a>.</p></article><a class="articles-back article-bottom" href="../index.html">Back to all articles</a></main><footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-logo">Madiha Rasheed</div>
+      <div class="footer-copyright">© 2026. All rights reserved.</div>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/madiha-rasheed-39660b290/" target="_blank" rel="noopener" class="social-icon" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zm7 0h3.83v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.32h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96v5.7h-4v-12z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-section">
+        <h3>More</h3>
+        <ul>
+          <li><a href="../../about/index.html">About</a></li>
+          <li><a href="mailto:miss.madiharasheed@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Free Content</h3>
+        <ul>
+          <li><a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription">Newsletter</a></li>
+          <li><a href="../index.html">Articles</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer><script data-cfasync="false" src="../../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="../../assets/toolkit/navigation.js"></script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"33a21088b60c40adab962601084dde46","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+<!-- Mirrored from https://doctordaanish.com/articles/burnout/ by HTTrack Website Copier/3.x [XR&CO], Sun, 20 Dec 2026 08:59:43 GMT -->
+</html>

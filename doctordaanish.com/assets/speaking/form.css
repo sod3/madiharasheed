@@ -1,0 +1,4 @@
+.speaking-options { display:grid; gap:12px; }
+.application-wrap input[type="range"] { width:100%; padding:0; border:0; box-shadow:none; min-height:44px; accent-color:#4A235A; cursor:pointer; }
+#duration-value { display:block; margin-top:8px; color:#4A235A; font-weight:600; }
+.application-wrap input[type="date"] { min-width:0; width:100%; min-height:48px; }
