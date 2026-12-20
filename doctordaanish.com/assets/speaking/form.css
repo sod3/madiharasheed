@@ -2,3 +2,10 @@
 .application-wrap input[type="range"] { width:100%; padding:0; border:0; box-shadow:none; min-height:44px; accent-color:#4A235A; cursor:pointer; }
 #duration-value { display:block; margin-top:8px; color:#4A235A; font-weight:600; }
 .application-wrap input[type="date"] { min-width:0; width:100%; min-height:48px; }
+.budget-row { display:grid; grid-template-columns:minmax(0,1fr) 150px; gap:12px; align-items:stretch; }
+.budget-row input, .budget-row select { width:100%; min-width:0; }
+.form-setup-notice { margin:20px 0 16px; padding:14px 16px; border-radius:12px; background:rgba(74,35,90,0.06); border:1px solid rgba(194,164,109,0.5); color:#2E1437; font-size:13.5px; line-height:1.6; }
+.form-setup-notice strong { color:#4A235A; }
+.form-setup-notice a { color:#4A235A; font-weight:600; text-underline-offset:3px; }
+.m-btn[disabled], .m-btn[aria-disabled="true"] { background:#8C7A96; border-color:#8C7A96; color:#FAF8F3; opacity:.78; cursor:not-allowed; transform:none !important; box-shadow:none !important; }
+@media(max-width:520px) { .budget-row { grid-template-columns:1fr; } }
