@@ -68,6 +68,9 @@
     border-bottom: 1px solid var(--taupe);
   }
   .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-family: 'Newsreader', serif;
     font-size: 22px;
     font-weight: 500;
@@ -75,6 +78,19 @@
     letter-spacing: -0.01em;
     color: var(--near-black);
     text-decoration: none;
+  }
+  .brand-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+  }
+  .footer-logo .brand-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
   }
   .nav-links {
     display: flex;
@@ -1336,7 +1352,31 @@
     margin-bottom: clamp(48px, 6vh, 64px);
   }
   .footer-left { display: flex; flex-direction: column; gap: 32px; }
+  .hero-roles {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 12px;
+    margin: 14px 0 18px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(12.5px, 1.3vw, 15px);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--off-white);
+    text-shadow: 0 2px 12px rgba(46, 20, 55, 0.45);
+  }
+  .hero-roles .role-dot {
+    color: var(--gold-bright);
+    font-weight: 700;
+    font-size: 1.15em;
+    line-height: 1;
+  }
   .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-family: 'Newsreader', serif;
     font-size: 18px;
     font-weight: 500;
@@ -1851,7 +1891,7 @@ body.cert-modal-open {
 <body class="site-spacing page-home">
 
 <nav>
-  <a href="/" class="logo">Madiha Rasheed</a>
+  <a href="/" class="logo"><img class="brand-icon" src="/assets/branding/favicon.png" alt="" width="26" height="26"><span>Madiha Rasheed</span></a>
   <ul class="nav-links">
     <li><a href="/">Home</a></li>
     <li><a href="/about/">About</a></li>
@@ -1884,6 +1924,7 @@ body.cert-modal-open {
   </video>
   <div class="hero-content">
     <h1 class="reveal">Madiha Rasheed</h1>
+    <p class="hero-roles reveal" style="transition-delay:60ms"><span>Writer</span><span class="role-dot" aria-hidden="true">&middot;</span><span>Educator</span><span class="role-dot" aria-hidden="true">&middot;</span><span>Entrepreneur</span></p>
     <p class="subhead reveal" style="transition-delay:100ms">I believe in Faith, Growth and Community altogether. I&#x27;m a storyteller who aspires to nurture souls through heartfelt words and meaningful stories. And, I believe in embracing our imperfection to be the best version of ourselves.</p>
     <div class="hero-actions reveal" style="transition-delay:200ms">
       <a href="#work-with-me" class="btn btn-primary">Work with me</a>
@@ -2738,7 +2779,7 @@ body.cert-modal-open {
 <footer>
   <div class="footer-inner">
     <div class="footer-left">
-      <div class="footer-logo">Madiha Rasheed</div>
+      <div class="footer-logo"><img class="brand-icon" src="/assets/branding/favicon.png" alt="" width="22" height="22"><span>Madiha Rasheed</span></div>
       <div class="footer-copyright">© 2026. All rights reserved.</div>
       <div class="footer-socials">
         <a href="https://www.linkedin.com/in/madiha-rasheed-39660b290/" target="_blank" rel="noopener" class="social-icon" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zm7 0h3.83v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.32h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96v5.7h-4v-12z"/></svg></a>
