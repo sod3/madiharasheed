@@ -1,10 +1,15 @@
 {
   "framework": null,
-  "buildCommand": "",
-  "installCommand": "",
+  "buildCommand": "npm run build:speaking",
+  "installCommand": "npm ci",
   "outputDirectory": "doctordaanish.com",
   "cleanUrls": true,
   "trailingSlash": true,
+  "functions": {
+    "api/speaking-inquiry.js": {
+      "maxDuration": 60
+    }
+  },
   "redirects": [
     {
       "source": "/index.html",

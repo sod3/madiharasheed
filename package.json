@@ -1,0 +1,16 @@
+{
+  "name": "madiha-rasheed-website",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:speaking": "esbuild botid/client/core --bundle --platform=browser --format=esm --minify --outfile=doctordaanish.com/assets/speaking/botid-client.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "botid": "1.5.16",
+    "nodemailer": "10.6.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

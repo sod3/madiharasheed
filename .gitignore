@@ -10,3 +10,10 @@ doctordaanish.com/about/speaker/
 
 # Local tooling
 .qodo/
+node_modules/
+.vercel/
+doctordaanish.com/assets/speaking/botid-client.js
+
+# Local server credentials
+.env
+.env.*
