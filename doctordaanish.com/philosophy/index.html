@@ -350,6 +350,108 @@ h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-we
   max-width: 680px;
   margin: 0 auto 44px;
 }
+/* ---- Three Pillars: Faith, Growth, Community ---- */
+.philosophy-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2.2vw, 24px);
+  max-width: 960px;
+  margin: 0 auto 44px;
+}
+.pillar-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px 22px 26px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F3 100%);
+  border: 1px solid rgba(74, 35, 90, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(46, 20, 55, 0.05);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease;
+}
+.pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0.45);
+  width: 68px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--burgundy), var(--gold));
+  opacity: 0.7;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+.pillar-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 38px rgba(46, 20, 55, 0.12);
+  border-color: rgba(194, 164, 109, 0.65);
+}
+.pillar-card:hover::before {
+  transform: translateX(-50%) scaleX(1);
+  opacity: 1;
+}
+.pillar-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, rgba(74, 35, 90, 0.08) 0%, rgba(194, 164, 109, 0.14) 100%);
+  border: 1px solid rgba(194, 164, 109, 0.38);
+  color: var(--burgundy);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s ease, color 0.35s ease;
+}
+.pillar-card:hover .pillar-icon {
+  transform: scale(1.06);
+  background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+  color: var(--gold-bright);
+  border-color: var(--gold);
+}
+.pillar-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pillar-card h3 {
+  font-family: 'Newsreader', serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--burgundy-dark);
+  margin: 0 0 8px;
+}
+.pillar-card p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(41, 41, 41, 0.78);
+  margin: 0;
+}
+@media (max-width: 780px) {
+  .philosophy-pillars {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .pillar-card {
+    padding: 24px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pillar-card, .pillar-card::before, .pillar-icon { transition: none !important; }
+}
 .philosophy-quote {
   position: relative;
   margin: 0 auto;
@@ -462,6 +564,29 @@ h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-we
   <section class="philosophy-section" aria-label="My Philosophy">
     <div class="philosophy-card">
       <p class="philosophy-text">We all have a story to tell about ourselves. I am a soul who has spent 19 years of her life learning “The Art of Living”. Now, I wish to share this art with those who aspire to inspire the world, are ready to discover their potential, explore their inner selves, and strive to become the best versions of themselves.</p>
+      <div class="philosophy-pillars" aria-label="Core pillars: Faith, Growth, and Community">
+        <article class="pillar-card">
+          <span class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </span>
+          <h3>Faith</h3>
+          <p>Grounded in sincere belief, prayer, and trust in Allah as the anchor of purpose and peace.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M12 12C12 7 7 4 3 4c0 5 3 8 9 8z"/><path d="M12 12c0-5 5-8 9-8 0 5-3 8-9 8z"/></svg>
+          </span>
+          <h3>Growth</h3>
+          <p>Embracing imperfection, lifelong learning, and inner transformation to reach your fullest potential.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <h3>Community</h3>
+          <p>Nurturing souls through heartfelt stories, shared wisdom, and uplifting spaces that shape generations.</p>
+        </article>
+      </div>
       <div class="philosophy-quote">
         <span class="philosophy-quote-mark" aria-hidden="true">“</span>
         <blockquote>“You want change, and change begins with the transformation of yourself.”</blockquote>
