@@ -177,15 +177,36 @@ h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-we
 .photo-placeholder small { font-size: 12px; }
 .hero-photo { aspect-ratio: 4 / 5; width: 100%; max-width: 360px; justify-self: end; }
 .about-wave { display: block; width: 100%; height: clamp(48px,7vw,100px); background: var(--off-white-alt); }
-.timeline { max-width: 1100px; margin: auto; padding: clamp(40px,6vw,80px) clamp(24px,6vw,64px); }
-.timeline-list { list-style: none; padding: 0; margin: 0; }
-.timeline-entry { position: relative; border-left: 1px solid var(--taupe); padding: 0 0 clamp(56px,7vw,96px) clamp(24px,4vw,52px); }
-.timeline-entry::before { content: ''; position: absolute; width: 11px; height: 11px; background: var(--gold); border-radius: 50%; left: -6px; top: 8px; box-shadow: 0 0 0 6px var(--off-white); }
-.timeline-entry h2 { font-family: 'Plus Jakarta Sans',sans-serif; font-size: 19px; font-weight: 700; color: var(--gold); margin: 0 0 24px; }
-.entry-content { display: flex; align-items: flex-start; gap: clamp(24px,4vw,48px); }
-.entry-content p { flex: 1; margin: 0; font-size: 16px; line-height: 1.9; color: rgb(41 41 41 / .85); }
-.timeline-photo { width: 400px; max-width: 45%; aspect-ratio: 4 / 3; flex-shrink: 0; }
-.closing { margin: 0 auto; max-width: 760px; padding: 16px 0 40px; font-size: 18px; line-height: 1.9; }
+.timeline { max-width: 1180px; margin: auto; padding: clamp(56px,7vw,96px) clamp(24px,5vw,64px) clamp(40px,6vw,72px); }
+.timeline-header { text-align: center; max-width: 720px; margin: 0 auto clamp(48px,6vw,76px); }
+.timeline-heading { font-family: 'Newsreader',serif; font-size: clamp(36px,4.8vw,58px); font-weight: 500; line-height: 1.08; letter-spacing: -.025em; color: var(--burgundy-dark); margin: 0 0 12px; }
+.timeline-subtitle { font-family: 'Newsreader',serif; font-style: italic; font-size: clamp(19px,2vw,24px); line-height: 1.35; color: var(--burgundy); margin: 0 0 20px; }
+.timeline-divider { display: block; width: 72px; height: 2px; margin: 0 auto; border-radius: 999px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.timeline-list { position: relative; list-style: none; padding: 12px 0 24px; margin: 0; }
+.timeline-list::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-50%); background: linear-gradient(180deg, rgba(74,35,90,0.12) 0%, var(--burgundy) 8%, var(--burgundy) 92%, rgba(194,164,109,0.5) 100%); border-radius: 999px; }
+.timeline-entry { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 80px minmax(0,1fr); align-items: center; padding: 0 0 clamp(52px,6.5vw,84px); border: 0; }
+.timeline-entry:last-child { padding-bottom: 16px; }
+.timeline-entry::before { display: none; content: none; }
+.timeline-marker { grid-column: 2; grid-row: 1; justify-self: center; align-self: center; position: relative; z-index: 2; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--off-white); border: 2px solid var(--gold); color: var(--burgundy); box-shadow: 0 0 0 7px var(--off-white), 0 8px 20px rgba(46,20,55,0.1); transition: transform .3s cubic-bezier(.16,1,.3,1), background .3s ease, color .3s ease, border-color .3s ease; }
+.timeline-marker svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.timeline-entry:hover .timeline-marker { transform: scale(1.1); background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%); color: var(--gold-bright); border-color: var(--gold-bright); }
+.timeline-card { background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F3 100%); border: 1px solid rgba(74,35,90,0.13); border-radius: 18px; padding: clamp(24px,3vw,32px); box-shadow: 0 12px 30px rgba(46,20,55,0.05); position: relative; overflow: hidden; transition: transform .32s cubic-bezier(.16,1,.3,1), box-shadow .32s cubic-bezier(.16,1,.3,1), border-color .32s ease; }
+.timeline-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--burgundy), var(--gold)); opacity: .75; transition: opacity .3s ease; }
+.timeline-entry:hover .timeline-card { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(46,20,55,0.11); border-color: rgba(194,164,109,0.62); }
+.timeline-entry:hover .timeline-card::before { opacity: 1; }
+.timeline-entry h2 { font-family: 'Newsreader',serif; font-size: clamp(22px,2.2vw,27px); font-weight: 500; line-height: 1.25; color: var(--burgundy-dark); margin: 0 0 14px; letter-spacing: -.01em; }
+.timeline-card p { margin: 0; font-size: 15.5px; line-height: 1.85; color: rgba(41,41,41,.86); }
+.timeline-card p a { color: var(--burgundy); font-weight: 500; }
+.timeline-media { display: flex; justify-content: center; width: 100%; }
+.timeline-photo { width: 100%; max-width: 440px; aspect-ratio: 4 / 3; flex-shrink: 0; box-shadow: 0 14px 32px rgba(46,20,55,0.12); transition: transform .35s cubic-bezier(.16,1,.3,1); }
+.timeline-photo.story-stack { box-shadow: 6px 7px 0 var(--taupe), 12px 14px 0 var(--off-white-alt), 0 16px 34px rgba(46,20,55,0.1); }
+.timeline-entry:hover .timeline-photo { transform: translateY(-3px); }
+/* Alternating sides on desktop */
+.timeline-entry:nth-child(odd) .timeline-card { grid-column: 1; grid-row: 1; }
+.timeline-entry:nth-child(odd) .timeline-media { grid-column: 3; grid-row: 1; justify-content: flex-start; }
+.timeline-entry:nth-child(even) .timeline-media { grid-column: 1; grid-row: 1; justify-content: flex-end; }
+.timeline-entry:nth-child(even) .timeline-card { grid-column: 3; grid-row: 1; }
+.closing { margin: clamp(32px,5vw,56px) auto 0; max-width: 760px; padding: 36px clamp(20px,4vw,32px) 40px; font-size: 18px; line-height: 1.9; text-align: center; border-top: 1px solid rgba(194,164,109,0.38); }
 .closing p { margin: 0 0 24px; }
 .closing .signature { font-family: "Caveat", cursive; font-size: clamp(44px, 5vw, 60px); font-weight: 500; line-height: 1.2; color: var(--burgundy); margin-top: 32px; }
 @media (max-width:920px) {
@@ -196,16 +217,31 @@ h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-we
   .dropdown { position: static; transform: none; display: none; opacity: 1; visibility: visible; margin-top: 12px; min-width: 0; }
   .nav-item.open .dropdown { display: block; transform: none; }
   .nav-links .cta-link { display: inline-block; }
-  .entry-content { flex-direction: column; }
+  .timeline-list::before { left: 22px; transform: none; }
+  .timeline-entry { grid-template-columns: 44px minmax(0,1fr); gap: 16px 20px; align-items: start; padding-bottom: 44px; }
+  .timeline-marker { grid-column: 1; grid-row: 1 / span 2; align-self: start; width: 42px; height: 42px; margin-top: 4px; }
+  .timeline-entry:nth-child(odd) .timeline-card,
+  .timeline-entry:nth-child(even) .timeline-card { grid-column: 2; grid-row: 1; }
+  .timeline-entry:nth-child(odd) .timeline-media,
+  .timeline-entry:nth-child(even) .timeline-media { grid-column: 2; grid-row: 2; justify-content: flex-start; }
   .timeline-photo { max-width: 100%; }
 }
 @media (max-width:720px) {
   .about-hero-inner { grid-template-columns: 1fr; }
   .hero-photo { grid-row: 1; justify-self: center; max-width: 260px; }
-  .timeline { padding-left: 28px; padding-right: 24px; }
+  .timeline { padding: 48px 18px 56px; }
+  .timeline-list::before { left: 19px; }
+  .timeline-entry { grid-template-columns: 38px minmax(0,1fr); gap: 14px 14px; }
+  .timeline-marker { width: 38px; height: 38px; box-shadow: 0 0 0 5px var(--off-white), 0 6px 14px rgba(46,20,55,0.1); }
+  .timeline-marker svg { width: 17px; height: 17px; }
+  .timeline-card { padding: 22px 18px; }
   .closing { font-size: 16px; }
 }
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  .timeline-marker, .timeline-card, .timeline-card::before, .timeline-photo { transition: none !important; }
+  .timeline-entry:hover .timeline-marker, .timeline-entry:hover .timeline-card, .timeline-entry:hover .timeline-photo { transform: none !important; }
+}
   /* ---- FOOTER ---- */
   footer {
     background: var(--near-black);
@@ -307,15 +343,124 @@ h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-we
   <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav><main><section class="about-hero"><div class="about-hero-inner"><div><h1>Hi, I’m Madiha Rasheed</h1><p class="hero-summary">A Writer, an Educator &amp; an Entrepreneur. Read my journey, travel with my soul, and discover yours. I&#x27;m a storyteller who aspires to nurture souls through heartfelt words and meaningful stories. And, I believe in embracing our imperfection to be the best version of ourselves.</p></div><img class="hero-photo" src="/assets/generated/writing.jpg" alt="Madiha Rasheed" loading="eager" decoding="async" style="object-position:50% 50%"></div></section>
 <svg class="about-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C360 110 720 0 1080 45 S1320 95 1440 60 V100 H0Z" fill="#FAF8F3"/></svg>
-<section class="timeline" aria-label="My story from 2007 to 2026"><ol class="timeline-list"><li class="timeline-entry"><h2>2007 to 2011 · Journey to Being a Student</h2><div class="entry-content"><p>I am Madiha Rasheed, born in June 2007 in a small town called Umer Mangle Goth, Karachi. My mother was an educator, and my father was a businessman. In my family, girls were not traditionally encouraged to pursue education. However, through my mother&#x27;s sincere efforts and determination, I began my schooling at a private school in 2009. In 2011, my father lost his business. Consequently, my mother enrolled me at The Citizens Foundation (TCF) School. I continued my education there, paying a monthly school fee of just Rs. 25.</p><div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="Childhood" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">Childhood</span></span></div></div></li>
-<li class="timeline-entry"><h2>2015 · My Journey Started at 9</h2><div class="entry-content"><p>It all started in 2015, when I was 9 years old. My mother sent me to her cousin, my khala, who was a beautician, to learn mehndi (henna). I learned and earned 100 rupees for providing services. I didn&#x27;t know the word &quot;entrepreneur&quot; at that time. But without knowing it, I had already become one. For the next 7 years, I worked as a henna artist.</p><div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="/assets/generated/entrepreneurship.jpg" alt="Early Entrepreneurial Journey" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Early Journey</span></span></div></div></li>
-<li class="timeline-entry"><h2>Childhood · Journey of Being a Writer</h2><div class="entry-content"><p>The journey started in childhood. I started reading and writing in first grade. From reading Naunehaal and Bachon Ka Islam magazine, to reading many stories, I started trying to write stories from my own imagination. I wrote stories, my mother read and said, &quot;Madiha, write a book that can stay forever, with profound knowledge and wisdom.&quot; The line of my Mother stays with me for the long run.</p><div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="/assets/generated/writing.jpg" alt="Writing Journey" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Writing Journey</span></span></div></div></li>
-<li class="timeline-entry"><h2>2022 · TCF School to TCF College</h2><div class="entry-content"><p>In 2022, I graduated from TCF School and secured admission to TCF College through a merit-based scholarship, competing among 4,000+ students.</p><div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="Graduation" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">TCF Merit Scholarship</span></span></div></div></li>
-<li class="timeline-entry"><h2>2023 · Finding My Passion</h2><div class="entry-content"><p>In 2023, when I turned 16, I applied for the International Entrepreneurship Program in Singapore. And I got an opportunity to attend the first class of Banson Mah, CEO of Apex Company. He taught me the real definition of &quot;entrepreneurship&quot; with real-life examples. I realized I truly want to become an &quot;entrepreneur&quot;. To pursue this passion, in 2023, I applied for the Enterprise Challenge Pakistan and got selected for the National Level Mentorship Program of Entrepreneurship. After this program, I started meeting entrepreneurs. I started understanding &quot;process&quot; and &quot;system.&quot; Because an entrepreneur builds a system, not just a business.</p><button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="/assets/generated/entrepreneurship.jpg" alt="Entrepreneurship Journey" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Entrepreneurship Journey</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/personal-growth.jpg" alt="Learning and Growth" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Learning and Growth</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/writing.jpg" alt="Mentorship Program" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Mentorship Program</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/faith.jpg" alt="Building Systems" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">Building Systems</span></span><span class="story-counter" aria-live="polite">1 / 4</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button></div></li>
-<li class="timeline-entry"><h2>2024 · Building, Learning &amp; Writing</h2><div class="entry-content"><p>In 2024, after completing my college education, Alhamdulillah, I secured admission to GU-Tech, where I completed my two-year Associate Degree in Business Administration. In 2024, I also started my own businesses and worked with other startups, so far more than 10. I spent more than three years in entrepreneurship. Along with that, I kept selecting courses in entrepreneurship and design thinking that shaped my thinking, built understanding, and concepts about real-world problem solving. And in 2024, I started writing a book, &quot;Dua, Gumaan aur Umeed&quot;, I believe the world is built around it. While writing this book I discovered myself, learning the Art to Living during this journey, and writing these experiences for you with short stories from my life.</p><button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="GU-Tech and Startups" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">GU-Tech &amp; Startups</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/personal-growth.jpg" alt="Writing Dua, Gumaan aur Umeed" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Writing &amp; Entrepreneurship</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/entrepreneurship.jpg" alt="Problem Solving" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Design Thinking</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/faith.jpg" alt="Art to Living" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Art to Living</span></span><span class="story-counter" aria-live="polite">1 / 4</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button></div></li>
-<li class="timeline-entry"><h2>Present · BBA Honors &amp; Gratitude to TCF</h2><div class="entry-content"><p>Currently, I am pursuing a BBA Honors degree at Iqra University, Main Campus, on a scholarship provided by TCF. Throughout this journey, The Citizens Foundation (TCF) has played a significant role in my life. From supporting my educational expenses to providing attention, recognition, and opportunities for intellectual, spiritual, and personal growth, TCF has contributed immensely to who I am today. I am deeply grateful to The Citizens Foundation for supporting me and thousands of other students, not merely in acquiring an education, but also in pursuing our dreams and becoming true change-makers.</p><button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="Iqra University and TCF" loading="lazy" decoding="async" style="object-fit:contain;background:#000"><span class="story-caption">Iqra University &amp; TCF</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/faith.jpg" alt="Gratitude" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Change-makers</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/personal-growth.jpg" alt="Personal Growth" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="story-caption">Personal Growth</span></span><span class="story-counter" aria-live="polite">1 / 3</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button></div></li>
-<li class="timeline-entry"><h2>Two Things I Learned as a Student</h2><div class="entry-content"><p><strong>1. Education Is an Obligation</strong>, I would like to recall a Hadith attributed to Prophet Muhammad <bdi lang="ar" dir="rtl">صلى الله عليه وسلم</bdi>: &quot;Seeking knowledge is an obligation upon every Muslim.&quot; Regardless of whether we are men or women, seeking knowledge is essential. Education enables us to become aware, understand the world around us, make informed decisions, and strive towards a better life.<br><br><strong>2. A Woman Is a Nation Builder</strong>, My mother took a stand, persevered through difficulties, and made sacrifices to provide us with both Taleem (education) and Tarbiyat (nurturing and moral upbringing). Her efforts were not limited to educating me and my siblings. Through her commitment to our education and upbringing, she contributed to shaping the next generation. To me, this is what it means to be a nation builder: a woman who invests in the education, character, and future of generations. For girls I have created a community of being stronger to build Next generations. (Only Females)</p><button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="Education and Community" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Education &amp; Community</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/faith.jpg" alt="Nation Builder" loading="lazy" decoding="async" style="object-fit:contain;background:#101010;padding-bottom:38px"><span class="story-caption">Women's Community</span></span><span class="story-counter" aria-live="polite">1 / 2</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button></div></li>
-<li class="timeline-entry" id="year-2026"><h2>2026 · Weekly Reflections &amp; Personal Growth</h2><div class="entry-content"><p>In 2026, I also started writing reflections, a weekly letter to take a pause, reflect, and help you become the best version of yourself. Subscribe to the newsletter at <a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription">miss.madiharasheed@gmail.com</a> for weekly reflections. Entrepreneurship is my expertise. It&#x27;s my hub. And I would love to teach you this &quot;art of being an entrepreneur&quot;.<br><br><strong>Course on &ldquo;Personal Growth&rdquo;</strong>, The lasting change begins when an individual focus on their inner selves by strengthening their belief system and making decisions that align with their values. These values shape a positive and growth-oriented mindset, which is reflected in their behavior. Positive behavior enables individuals to contribute meaningfully to society, ultimately creating a lasting impact. I design this course for those who aspire to inspire the world, are ready to discover their potential, explore their inner selves, and strive to become the best versions of themselves.</p><button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img src="/assets/generated/personal-growth.jpg" alt="Personal Growth Course" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Personal Growth</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/newsletter-banner.jpg" alt="Weekly Reflections" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">Weekly Reflections</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/entrepreneurship.jpg" alt="Entrepreneurship" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Entrepreneurship</span></span><span class="story-counter" aria-live="polite">1 / 3</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button></div></li></ol><div class="closing prose"><p>I need your prayers to complete the book <em>Dua, Gumaan aur Umeed</em>. And I pray it becomes a Khair for billions of people. Ameeeen.</p><p>&ldquo;You want change, and change begins with the transformation of yourself.&rdquo;</p><p class="signature">Madiha Rasheed</p></div></section></main><footer>
+<section class="timeline" aria-label="My Journey: A Journey of Faith, Learning &amp; Growth">
+  <header class="timeline-header">
+    <h2 class="timeline-heading">My Journey</h2>
+    <p class="timeline-subtitle">A Journey of Faith, Learning &amp; Growth</p>
+    <span class="timeline-divider" aria-hidden="true"></span>
+  </header>
+  <ol class="timeline-list">
+    <li class="timeline-entry">
+      <div class="timeline-card">
+        <h2>2007 to 2011 · Journey to Being a Student</h2>
+        <p>I am Madiha Rasheed, born in June 2007 in a small town called Umer Mangle Goth, Karachi. My mother was an educator, and my father was a businessman. In my family, girls were not traditionally encouraged to pursue education. However, through my mother&#x27;s sincere efforts and determination, I began my schooling at a private school in 2009. In 2011, my father lost his business. Consequently, my mother enrolled me at The Citizens Foundation (TCF) School. I continued my education there, paying a monthly school fee of just Rs. 25.</p>
+      </div>
+      <span class="timeline-marker" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </span>
+      <div class="timeline-media">
+        <div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="Childhood" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">Childhood</span></span></div>
+      </div>
+    </li>
+    <li class="timeline-entry">
+      <div class="timeline-card">
+        <h2>2015 · My Journey Started at 9</h2>
+        <p>It all started in 2015, when I was 9 years old. My mother sent me to her cousin, my khala, who was a beautician, to learn mehndi (henna). I learned and earned 100 rupees for providing services. I didn&#x27;t know the word &quot;entrepreneur&quot; at that time. But without knowing it, I had already become one. For the next 7 years, I worked as a henna artist.</p>
+      </div>
+      <span class="timeline-marker" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>
+      </span>
+      <div class="timeline-media">
+        <div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="/assets/generated/entrepreneurship.jpg" alt="Early Entrepreneurial Journey" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Early Journey</span></span></div>
+      </div>
+    </li>
+    <li class="timeline-entry">
+      <div class="timeline-card">
+        <h2>Childhood · Journey of Being a Writer</h2>
+        <p>The journey started in childhood. I started reading and writing in first grade. From reading Naunehaal and Bachon Ka Islam magazine, to reading many stories, I started trying to write stories from my own imagination. I wrote stories, my mother read and said, &quot;Madiha, write a book that can stay forever, with profound knowledge and wisdom.&quot; The line of my Mother stays with me for the long run.</p>
+      </div>
+      <span class="timeline-marker" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8L2 22"/><path d="M17.5 15H9"/></svg>
+      </span>
+      <div class="timeline-media">
+        <div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="/assets/generated/writing.jpg" alt="Writing Journey" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Writing Journey</span></span></div>
+      </div>
+    </li>
+    <li class="timeline-entry">
+      <div class="timeline-card">
+        <h2>2022 · TCF School to TCF College</h2>
+        <p>In 2022, I graduated from TCF School and secured admission to TCF College through a merit-based scholarship, competing among 4,000+ students.</p>
+      </div>
+      <span class="timeline-marker" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+      </span>
+      <div class="timeline-media">
+        <div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="Graduation" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">TCF Merit Scholarship</span></span></div>
+      </div>
+    </li>
+    <li class="timeline-entry">
+      <div class="timeline-card">
+        <h2>2023 · Finding My Passion</h2>
+        <p>In 2023, when I turned 16, I applied for the International Entrepreneurship Program in Singapore. And I got an opportunity to attend the first class of Banson Mah, CEO of Apex Company. He taught me the real definition of &quot;entrepreneurship&quot; with real-life examples. I realized I truly want to become an &quot;entrepreneur&quot;. To pursue this passion, in 2023, I applied for the Enterprise Challenge Pakistan and got selected for the National Level Mentorship Program of Entrepreneurship. After this program, I started meeting entrepreneurs. I started understanding &quot;process&quot; and &quot;system.&quot; Because an entrepreneur builds a system, not just a business.</p>
+      </div>
+      <span class="timeline-marker" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      </span>
+      <div class="timeline-media">
+        <button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="/assets/generated/entrepreneurship.jpg" alt="Entrepreneurship Journey" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Entrepreneurship Journey</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/personal-growth.jpg" alt="Learning and Growth" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Learning and Growth</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/writing.jpg" alt="Mentorship Program" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Mentorship Program</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/faith.jpg" alt="Building Systems" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">Building Systems</span></span><span class="story-counter" aria-live="polite">1 / 4</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button>
+      </div>
+    </li>
+    <li class="timeline-entry">
+      <div class="timeline-card">
+        <h2>2024 · Building, Learning &amp; Writing</h2>
+        <p>In 2024, after completing my college education, Alhamdulillah, I secured admission to GU-Tech, where I completed my two-year Associate Degree in Business Administration. In 2024, I also started my own businesses and worked with other startups, so far more than 10. I spent more than three years in entrepreneurship. Along with that, I kept selecting courses in entrepreneurship and design thinking that shaped my thinking, built understanding, and concepts about real-world problem solving. And in 2024, I started writing a book, &quot;Dua, Gumaan aur Umeed&quot;, I believe the world is built around it. While writing this book I discovered myself, learning the Art to Living during this journey, and writing these experiences for you with short stories from my life.</p>
+      </div>
+      <span class="timeline-marker" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      </span>
+      <div class="timeline-media">
+        <button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="GU-Tech and Startups" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">GU-Tech &amp; Startups</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/personal-growth.jpg" alt="Writing Dua, Gumaan aur Umeed" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Writing &amp; Entrepreneurship</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/entrepreneurship.jpg" alt="Problem Solving" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Design Thinking</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/faith.jpg" alt="Art to Living" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Art to Living</span></span><span class="story-counter" aria-live="polite">1 / 4</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button>
+      </div>
+    </li>
+    <li class="timeline-entry">
+      <div class="timeline-card">
+        <h2>Present · BBA Honors &amp; Gratitude to TCF</h2>
+        <p>Currently, I am pursuing a BBA Honors degree at Iqra University, Main Campus, on a scholarship provided by TCF. Throughout this journey, The Citizens Foundation (TCF) has played a significant role in my life. From supporting my educational expenses to providing attention, recognition, and opportunities for intellectual, spiritual, and personal growth, TCF has contributed immensely to who I am today. I am deeply grateful to The Citizens Foundation for supporting me and thousands of other students, not merely in acquiring an education, but also in pursuing our dreams and becoming true change-makers.</p>
+      </div>
+      <span class="timeline-marker" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </span>
+      <div class="timeline-media">
+        <button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="Iqra University and TCF" loading="lazy" decoding="async" style="object-fit:contain;background:#000"><span class="story-caption">Iqra University &amp; TCF</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/faith.jpg" alt="Gratitude" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Change-makers</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/personal-growth.jpg" alt="Personal Growth" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="story-caption">Personal Growth</span></span><span class="story-counter" aria-live="polite">1 / 3</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button>
+      </div>
+    </li>
+    <li class="timeline-entry">
+      <div class="timeline-card">
+        <h2>Two Things I Learned as a Student</h2>
+        <p><strong>1. Education Is an Obligation</strong>, I would like to recall a Hadith attributed to Prophet Muhammad <bdi lang="ar" dir="rtl">صلى الله عليه وسلم</bdi>: &quot;Seeking knowledge is an obligation upon every Muslim.&quot; Regardless of whether we are men or women, seeking knowledge is essential. Education enables us to become aware, understand the world around us, make informed decisions, and strive towards a better life.<br><br><strong>2. A Woman Is a Nation Builder</strong>, My mother took a stand, persevered through difficulties, and made sacrifices to provide us with both Taleem (education) and Tarbiyat (nurturing and moral upbringing). Her efforts were not limited to educating me and my siblings. Through her commitment to our education and upbringing, she contributed to shaping the next generation. To me, this is what it means to be a nation builder: a woman who invests in the education, character, and future of generations. For girls I have created a community of being stronger to build Next generations. (Only Females)</p>
+      </div>
+      <span class="timeline-marker" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </span>
+      <div class="timeline-media">
+        <button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="Education and Community" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Education &amp; Community</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/faith.jpg" alt="Nation Builder" loading="lazy" decoding="async" style="object-fit:contain;background:#101010;padding-bottom:38px"><span class="story-caption">Women's Community</span></span><span class="story-counter" aria-live="polite">1 / 2</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button>
+      </div>
+    </li>
+    <li class="timeline-entry" id="year-2026">
+      <div class="timeline-card">
+        <h2>2026 · Weekly Reflections &amp; Personal Growth</h2>
+        <p>In 2026, I also started writing reflections, a weekly letter to take a pause, reflect, and help you become the best version of yourself. Subscribe to the newsletter at <a href="mailto:miss.madiharasheed@gmail.com?subject=Newsletter%20Subscription">miss.madiharasheed@gmail.com</a> for weekly reflections. Entrepreneurship is my expertise. It&#x27;s my hub. And I would love to teach you this &quot;art of being an entrepreneur&quot;.<br><br><strong>Course on &ldquo;Personal Growth&rdquo;</strong>, The lasting change begins when an individual focus on their inner selves by strengthening their belief system and making decisions that align with their values. These values shape a positive and growth-oriented mindset, which is reflected in their behavior. Positive behavior enables individuals to contribute meaningfully to society, ultimately creating a lasting impact. I design this course for those who aspire to inspire the world, are ready to discover their potential, explore their inner selves, and strive to become the best versions of themselves.</p>
+      </div>
+      <span class="timeline-marker" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M12 12C12 7 7 4 3 4c0 5 3 8 9 8z"/><path d="M12 12c0-5 5-8 9-8 0 5-3 8-9 8z"/></svg>
+      </span>
+      <div class="timeline-media">
+        <button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img src="/assets/generated/personal-growth.jpg" alt="Personal Growth Course" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Personal Growth</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/newsletter-banner.jpg" alt="Weekly Reflections" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">Weekly Reflections</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/entrepreneurship.jpg" alt="Entrepreneurship" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Entrepreneurship</span></span><span class="story-counter" aria-live="polite">1 / 3</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button>
+      </div>
+    </li>
+  </ol>
+  <div class="closing prose"><p>I need your prayers to complete the book <em>Dua, Gumaan aur Umeed</em>. And I pray it becomes a Khair for billions of people. Ameeeen.</p><p>&ldquo;You want change, and change begins with the transformation of yourself.&rdquo;</p><p class="signature">Madiha Rasheed</p></div>
+</section></main><footer>
   <div class="footer-inner">
     <div class="footer-left">
       <div class="footer-logo"><img class="brand-icon" src="/assets/branding/favicon.png" alt="" width="40" height="40"><span>Madiha Rasheed</span></div>
@@ -365,7 +510,8 @@ document.addEventListener('keydown',event => { if(event.key==='Escape') { closeD
   }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
   const groups = [
     [...document.querySelectorAll('.about-hero h1, .hero-summary, .hero-photo')],
-    ...[...document.querySelectorAll('.timeline-entry')].map(entry => [...entry.querySelectorAll('h2, .entry-content p, .timeline-photo')]),
+    [...document.querySelectorAll('.timeline-header .timeline-heading, .timeline-header .timeline-subtitle, .timeline-header .timeline-divider')],
+    ...[...document.querySelectorAll('.timeline-entry')].map(entry => [...entry.querySelectorAll('.timeline-marker, .timeline-card, .timeline-media')]),
     [...document.querySelectorAll('.closing p')]
   ];
   const targets = groups.flat();
