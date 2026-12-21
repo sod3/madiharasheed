@@ -6,24 +6,25 @@
   const scene = root.querySelector('.offers-scene');
   const tiles = root.querySelector('.offers-tiles');
   const detail = root.querySelector('.offers-detail');
+  const summary = detail.querySelector('.offers-summary');
+  const growthPanel = root.querySelector('.personal-growth-course');
+  const growthIndex = offers.findIndex(offer => offer.url === '#personal-growth-course');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0, busy = false, timer, gesture, suppressClick = false;
   const buttons = offers.map((offer, i) => {
     const isWaitlist = offer.url === 'personalbrandingmasterclass/index.html';
-    const isSectionLink = offer.url.startsWith('#');
-    const isLink = isWaitlist || isSectionLink;
-    const button = document.createElement(isLink ? 'a' : 'button');
-    if (isLink) button.href = offer.url;
+    const button = document.createElement(isWaitlist ? 'a' : 'button');
+    if (isWaitlist) button.href = offer.url;
     else button.type = 'button';
     button.className = 'offer-tile';
-    button.setAttribute('aria-label', `${isWaitlist ? 'Register interest in' : isSectionLink ? 'View' : 'Select'} ${offer.title}`);
+    button.setAttribute('aria-label', `${isWaitlist ? 'Register interest in' : 'Select'} ${offer.title}`);
     const img = document.createElement('img');
     img.src = offer.image; img.alt = ''; img.draggable = false;
     const title = document.createElement('h3'); title.textContent = offer.title;
     button.append(img, title);
     button.addEventListener('click', event => {
       if (suppressClick) { event.preventDefault(); return; }
-      if (!isLink) select(i);
+      if (!isWaitlist) select(i);
     });
     tiles.append(button); return button;
   });
@@ -46,6 +47,9 @@
   function update() {
     const offer = offers[index], link = root.querySelector('.offers-cta');
     const status = root.querySelector('.offers-status');
+    const isGrowth = index === growthIndex;
+    summary.hidden = isGrowth;
+    growthPanel.hidden = !isGrowth;
     status.hidden = !offer.status;
     status.textContent = offer.status || '';
     root.querySelector('.offers-description').textContent = offer.description;
@@ -54,15 +58,23 @@
     else { link.removeAttribute('target'); link.removeAttribute('rel'); }
     root.querySelector('.offers-position').textContent = `${index + 1} / ${offers.length}`;
     detail.classList.remove('changing');
-    if (!motion.matches) { void detail.offsetWidth; detail.classList.add('changing'); }
+    growthPanel.classList.remove('changing');
+    if (!motion.matches) {
+      void detail.offsetWidth;
+      detail.classList.add('changing');
+      if (isGrowth) growthPanel.classList.add('changing');
+    }
   }
-  function select(next) {
-    if (busy) return;
+  function select(next, force = false) {
+    if (busy && !force) return;
     next = (next + offers.length) % offers.length;
     if (next === index) return;
     index = next; busy = !motion.matches; layout(); update();
     clearTimeout(timer); timer = setTimeout(() => busy = false, motion.matches ? 0 : 600);
   }
+  root.addEventListener('activate-personal-growth', () => {
+    if (growthIndex !== -1) select(growthIndex, true);
+  });
   root.querySelector('.offers-prev').addEventListener('click', () => select(index - 1));
   root.querySelector('.offers-next').addEventListener('click', () => select(index + 1));
   scene.addEventListener('keydown', e => {

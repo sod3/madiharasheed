@@ -1,8 +1,19 @@
-.personal-growth-course {
-  background: var(--off-white-alt);
-  padding: clamp(48px, 6vw, 88px) var(--page-gutter) clamp(48px, 6vw, 80px);
+.offers-carousel#personal-growth-course {
   scroll-margin-top: calc(var(--course-header-height, 90px) + 16px);
 }
+
+.offers-carousel [hidden] { display: none !important; }
+
+.personal-growth-course {
+  width: calc(100% - 32px);
+  margin: 26px auto 0;
+  padding: clamp(24px, 3.7vw, 42px);
+  border: 1px solid rgba(194, 164, 109, 0.45);
+  border-radius: 24px;
+  background: var(--off-white-alt);
+}
+
+.personal-growth-course.changing { animation: offer-detail-in .35s ease both; }
 
 .personal-growth-course__grid {
   display: grid;
@@ -105,6 +116,17 @@
   gap: 12px;
 }
 
+.personal-growth-course .personal-growth-course__email-fallback {
+  margin: 11px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.personal-growth-course__email-fallback a {
+  color: var(--burgundy);
+  text-underline-offset: 3px;
+}
+
 .personal-growth-course .personal-growth-course__button {
   width: 100%;
   min-width: 0;
@@ -163,7 +185,7 @@
   overflow-wrap: anywhere;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .personal-growth-course__grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'heading' 'media' 'description' 'quote' 'enrollment';
@@ -175,7 +197,7 @@
 }
 
 @media (max-width: 600px) {
-  .personal-growth-course { padding-block: 40px; }
+  .personal-growth-course { padding: 22px 16px; border-radius: 18px; }
   .personal-growth-course__grid { gap: 20px; }
   .personal-growth-course__heading::before { margin-bottom: 15px; }
   .personal-growth-course__media { padding: 7px; border-radius: 18px; }
@@ -189,6 +211,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .personal-growth-course.changing { animation: none; }
   .personal-growth-course .personal-growth-course__button { transition: none; }
   .personal-growth-course .personal-growth-course__button:hover { transform: none; }
 }
