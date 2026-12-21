@@ -1,0 +1,295 @@
+footer.madiha-footer,
+.site-spacing > footer.madiha-footer {
+  --footer-gold: #e4c787;
+  --footer-muted-gold: #d3b98e;
+  --footer-text: #f5eff3;
+  --footer-divider: rgba(194, 164, 109, 0.24);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0;
+  padding: 46px clamp(24px, 5vw, 72px) 20px;
+  border-top: 1px solid rgba(194, 164, 109, 0.55);
+  background: linear-gradient(112deg, #211f24 0%, #2b2330 53%, #38243f 100%);
+  color: var(--footer-text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Fine, low-contrast contours echo the curved pages of the book mark. */
+.madiha-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 650px;
+  max-width: 90%;
+  background: repeating-radial-gradient(ellipse at 100% 0%, transparent 0 37px, rgba(228, 199, 135, 0.075) 38px 39px, transparent 40px 62px);
+  mask-image: linear-gradient(100deg, transparent, #000 62%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.madiha-footer *,
+.madiha-footer *::before,
+.madiha-footer *::after {
+  box-sizing: border-box;
+}
+
+.madiha-footer__container {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.madiha-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.5vw, 48px);
+  align-items: stretch;
+}
+
+.madiha-footer__brand,
+.madiha-footer__column {
+  min-width: 0;
+}
+
+.madiha-footer__lockup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.madiha-footer__logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 13px;
+}
+
+.madiha-footer .madiha-footer__name {
+  margin: 0;
+  color: #faf8f3;
+  font-family: 'Newsreader', serif;
+  font-size: clamp(29px, 2.9vw, 37px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.madiha-footer .madiha-footer__roles {
+  margin: 17px 0 0;
+  color: var(--footer-muted-gold);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  line-height: 1.65;
+}
+
+.madiha-footer__accent {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 66px;
+  margin-top: 21px;
+  color: var(--footer-muted-gold);
+}
+
+.madiha-footer__accent::before {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+}
+
+.madiha-footer__accent::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.madiha-footer__column {
+  padding-inline-start: clamp(20px, 2.7vw, 36px);
+  border-inline-start: 1px solid var(--footer-divider);
+}
+
+.madiha-footer .madiha-footer__heading {
+  margin: 2px 0 15px;
+  color: var(--footer-gold);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+
+.madiha-footer .madiha-footer__links {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.madiha-footer .madiha-footer__links li {
+  margin: 0;
+  padding: 0;
+  line-height: 1.55;
+}
+
+.madiha-footer .madiha-footer__link {
+  display: inline-block;
+  color: var(--footer-text);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  transition: color 180ms ease, text-decoration-color 180ms ease, transform 180ms ease;
+}
+
+.madiha-footer .madiha-footer__link:hover,
+.madiha-footer .madiha-footer__link:focus-visible {
+  color: var(--footer-gold);
+  text-decoration-color: currentColor;
+}
+
+.madiha-footer .madiha-footer__social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 20px;
+  border: 1px solid rgba(228, 199, 135, 0.55);
+  border-radius: 50%;
+  background: rgba(228, 199, 135, 0.06);
+  color: var(--footer-gold);
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.madiha-footer__social svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+
+.madiha-footer .madiha-footer__social:hover,
+.madiha-footer .madiha-footer__social:focus-visible {
+  border-color: var(--footer-gold);
+  background: var(--footer-gold);
+  color: #2e1437;
+}
+
+.madiha-footer a:focus-visible {
+  outline: 2px solid var(--footer-gold);
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+.madiha-footer .madiha-footer__social:focus-visible {
+  border-radius: 50%;
+}
+
+.madiha-footer .madiha-footer__copyright {
+  margin: 32px 0 0;
+  padding-top: 17px;
+  border-top: 1px solid rgba(194, 164, 109, 0.38);
+  color: #cfc4ce;
+  font-size: 12px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .madiha-footer__link:hover { transform: translateX(3px); }
+  .madiha-footer__social:hover { transform: translateY(-2px); }
+}
+
+@media (max-width: 920px) {
+  .madiha-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 27px 32px;
+  }
+
+  .madiha-footer__brand {
+    grid-column: 1 / -1;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--footer-divider);
+  }
+
+  .madiha-footer__quick-links {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  footer.madiha-footer,
+  .site-spacing > footer.madiha-footer {
+    padding: 32px 24px 19px;
+  }
+
+  .madiha-footer__logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 11px;
+  }
+
+  .madiha-footer::before { opacity: 0.6; }
+  .madiha-footer__lockup { gap: 13px; }
+  .madiha-footer .madiha-footer__name { font-size: 30px; }
+  .madiha-footer .madiha-footer__roles { margin-top: 12px; }
+  .madiha-footer__accent { margin-top: 16px; }
+  .madiha-footer .madiha-footer__copyright { margin-top: 27px; }
+}
+
+@media (max-width: 600px) {
+  footer.madiha-footer,
+  .site-spacing > footer.madiha-footer {
+    padding-inline: 20px;
+  }
+
+  .madiha-footer__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .madiha-footer__brand { padding-bottom: 20px; }
+
+  .madiha-footer__column {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  .madiha-footer__contact {
+    padding-top: 20px;
+    border-top: 1px solid var(--footer-divider);
+  }
+
+  .madiha-footer .madiha-footer__quick-links .madiha-footer__links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+  }
+
+  .madiha-footer .madiha-footer__heading { margin-bottom: 12px; }
+  .madiha-footer .madiha-footer__social { margin-top: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .madiha-footer .madiha-footer__link,
+  .madiha-footer .madiha-footer__social {
+    transition: none;
+    transform: none;
+  }
+}
