@@ -10,18 +10,20 @@
   let index = 0, busy = false, timer, gesture, suppressClick = false;
   const buttons = offers.map((offer, i) => {
     const isWaitlist = offer.url === 'personalbrandingmasterclass/index.html';
-    const button = document.createElement(isWaitlist ? 'a' : 'button');
-    if (isWaitlist) button.href = offer.url;
+    const isSectionLink = offer.url.startsWith('#');
+    const isLink = isWaitlist || isSectionLink;
+    const button = document.createElement(isLink ? 'a' : 'button');
+    if (isLink) button.href = offer.url;
     else button.type = 'button';
     button.className = 'offer-tile';
-    button.setAttribute('aria-label', `${isWaitlist ? 'Register interest in' : 'Select'} ${offer.title}`);
+    button.setAttribute('aria-label', `${isWaitlist ? 'Register interest in' : isSectionLink ? 'View' : 'Select'} ${offer.title}`);
     const img = document.createElement('img');
     img.src = offer.image; img.alt = ''; img.draggable = false;
     const title = document.createElement('h3'); title.textContent = offer.title;
     button.append(img, title);
     button.addEventListener('click', event => {
       if (suppressClick) { event.preventDefault(); return; }
-      if (!isWaitlist) select(i);
+      if (!isLink) select(i);
     });
     tiles.append(button); return button;
   });
