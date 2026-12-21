@@ -31,7 +31,7 @@ Open the existing [madiharasheed project environment settings](https://vercel.co
 
 `REFLECTIONS_DATA_SECRET` is used for subscriber and rate-limit identifiers. Retain it securely across deployments. Changing it without migrating existing records would break deduplication.
 
-The `REFLECTIONS_DATA_SECRET` variable has already been generated and saved as a Production Secret in the existing madiharasheed Vercel project. Preserve that value. The dedicated Atlas connection string and the mailbox password are the remaining credentials required for activation.
+The `REFLECTIONS_DATA_SECRET` and `REFLECTIONS_MONGODB_URI` variables are configured as Production Secrets on the existing madiharasheed Vercel project. Preserve the data secret. Atlas is configured for Vercel's dynamic outbound IPv4 addresses, and the application database user has `readWrite` privileges scoped to `madiha_reflections`. Production requests have successfully connected and created all required collections and indexes.
 
 The following variables may be set if the defaults need changing.
 
@@ -59,8 +59,10 @@ Keep Vercel OIDC enabled. The homepage uses the previously installed free [Verce
 
 The system sends transactional confirmation and owner-notification emails only. No weekly mailer or automated newsletter campaign is included. Before any approved mailing setup, use only confirmed active subscribers and include a working unsubscribe mechanism in each newsletter. If an owner notification fails, the subscriber remains confirmed and the notification state is pending; the confirmation link can be retried without adding another subscriber record.
 
+The Vercel runtime logs distinguish database readiness failures from SMTP failures without recording credentials or subscriber data. An SMTP `EAUTH` / `535` result means the mail server rejected authentication. Verify the actual mailbox password in Hostinger webmail, update the shared `SPEAKING_SMTP_PASSWORD` Production Secret, and redeploy. A second newsletter-specific password is unnecessary when both forms use the same mailbox.
+
 ## Dummy-data verification
 
-The subscription flow was exercised against a real isolated local MongoDB instance and a local TLS SMTP server using example email addresses. The tests confirmed pending-to-active subscription, confirmation and notification message acceptance, duplicate and concurrent request handling, consent and email validation, cross-origin and honeypot rejection, rate limiting, SMTP failure and retry, and removal of the stored email on unsubscribe. Browser tests exercised the actual form and management page, including mobile layouts down to 320px and cross-page navigation. BotID was stubbed in the local integration test because production verification requires Vercel's request context. The runtime uses the real BotID SDK and requires a successful human verification result before subscribing. The live Atlas connection and Hostinger inbox delivery still need verification after the production credentials are added.
+The subscription flow was exercised against a real isolated local MongoDB instance and a local TLS SMTP server using example email addresses. The tests confirmed pending-to-active subscription, confirmation and notification message acceptance, duplicate and concurrent request handling, consent and email validation, cross-origin and honeypot rejection, rate limiting, SMTP failure and retry, and removal of the stored email on unsubscribe. Browser tests exercised the actual form and management page, including mobile layouts down to 320px and cross-page navigation. BotID was stubbed in the local integration test because production verification requires Vercel's request context. The runtime uses the real BotID SDK and requires a successful human verification result before subscribing. Live Atlas connectivity and index creation have been verified. Hostinger inbox delivery and the complete production subscription flow still require successful SMTP authentication.
 
 The repository's `npm test` regression suite also passes, including the existing Speaking Invitation tests.

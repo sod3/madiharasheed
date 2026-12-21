@@ -34,3 +34,5 @@ Vercel BotID Basic protects the speaking-inquiry POST endpoint, alongside the ho
 4. Submit a controlled test inquiry and confirm it arrives in `team@madiharasheed.com` with the correct subject, Reply-To, and all details. The page displays success after the SMTP service accepts the message. Inbox receipt verifies the final delivery.
 
 The form stays disabled when the required configuration is missing or SMTP authentication fails. Failed submissions show an error and preserve the visitor's form entries. Local regression tests run with `npm test` using simulated SMTP and BotID services.
+
+If the Vercel runtime log reports `EAUTH`, command `AUTH PLAIN` and response code `535`, Hostinger has rejected the SMTP login. Verify that `team@madiharasheed.com` can sign in to [Hostinger Webmail](https://mail.hostinger.com/) using the actual mailbox password. Enter that exact password as the value of `SPEAKING_SMTP_PASSWORD` in the [Vercel production environment settings](https://vercel.com/mudassir16/madiharasheed/settings/environment-variables), then redeploy and check readiness again. The configured host, port and user are already verified to match the Hostinger settings.
