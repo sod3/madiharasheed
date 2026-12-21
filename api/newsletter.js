@@ -9,8 +9,14 @@ let service;
 try {
   config = loadConfig();
   if (config) service = createService(config);
-} catch {
-  console.error('Reflections configuration is invalid.');
+  else {
+    const missing = ['REFLECTIONS_MONGODB_URI', 'REFLECTIONS_DATA_SECRET'].filter(key => !process.env[key]);
+    const smtpPassword = process.env.REFLECTIONS_SMTP_PASSWORD || process.env.SPEAKING_SMTP_PASSWORD;
+    if (!smtpPassword) missing.push('REFLECTIONS_SMTP_PASSWORD or SPEAKING_SMTP_PASSWORD');
+    console.error('[newsletter:CONFIG_INVALID] Missing required variables:', missing.length ? missing.join(', ') : 'none; check variable format, database name, and allowed origins');
+  }
+} catch (error) {
+  console.error('[newsletter:CONFIG_EXCEPTION]', error?.name || 'Error');
 }
 
 function json(res, status, body) {
