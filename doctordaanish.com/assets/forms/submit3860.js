@@ -15,6 +15,6 @@
    const data=await r.json();if(!r.ok||!data.ok)throw Error(data.error||'We could not confirm your submission. Please try again.');
    form.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true);
    status.textContent=data.message||'Thank you. Your submission has been received.';status.focus();button.textContent='Submitted';
-  }catch(error){status.textContent=error.message||'Connection interrupted. Please try again, or email hi@doctordaanish.com.';status.focus();button.disabled=false;button.textContent=label;window.turnstile?.reset();busy=false;}
+  }catch(error){status.textContent=error.message||'Connection interrupted. Please try again, or email team@madiharasheed.com.';status.focus();button.disabled=false;button.textContent=label;window.turnstile?.reset();busy=false;}
  });
 })();
