@@ -64,8 +64,12 @@ async function checkSmtp() {
   if (!smtpCheck) {
     smtpCheck = mailer.verify().then(
       ready => rememberSmtpStatus(ready === true),
-      () => {
-        console.error('Speaking inquiry SMTP connection or authentication failed.');
+      error => {
+        console.error('Speaking inquiry SMTP readiness failed.', {
+          code: error.code,
+          command: error.command,
+          responseCode: error.responseCode
+        });
         return rememberSmtpStatus(false);
       }
     ).finally(() => { smtpCheck = undefined; });
@@ -158,9 +162,13 @@ module.exports = async function handler(req, res) {
     }
     rememberSmtpStatus(true);
     return json(res, 200, { success: true });
-  } catch {
+  } catch (error) {
     rememberSmtpStatus(false);
-    console.error('Speaking inquiry SMTP send failed.');
+    console.error('Speaking inquiry SMTP send failed.', {
+      code: error.code,
+      command: error.command,
+      responseCode: error.responseCode
+    });
     return fail(res, 502, SEND_FAILED);
   }
 };
