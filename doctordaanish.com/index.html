@@ -2067,6 +2067,8 @@ body.cert-modal-open {
 <script src="/assets/branding/footer.js?v=1" defer></script>
 <link rel="stylesheet" href="/assets/home/personal-growth.css?v=1">
 <script src="/assets/home/personal-growth.js?v=1" defer></script>
+<link rel="stylesheet" href="/assets/home/reflections.css?v=1">
+<script src="/assets/home/reflections.js?v=1" defer></script>
 </head>
 <body class="site-spacing page-home">
 
@@ -2087,7 +2089,7 @@ body.cert-modal-open {
         <a href="/#personal-growth-course">Personal Growth Course<span class="item-sub">Discover your potential</span></a>
       </div>
     </li>
-    <li><a href="mailto:team@madiharasheed.com?subject=Newsletter%20Subscription" class="cta-link">Subscribe to Newsletter</a></li>
+    <li><a href="/#newsletter" class="cta-link">Subscribe to Newsletter</a></li>
   </ul>
   <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
@@ -2466,12 +2468,12 @@ body.cert-modal-open {
   </div>
 </section>
 
-<section class="newsletter" id="newsletter">
+<section class="newsletter" id="newsletter" tabindex="-1">
   <div class="newsletter-inner">
     <h2 class="newsletter-heading reveal">
       Newsletter
       <span class="newsletter-info">
-        <button class="newsletter-info-icon" aria-label="Why Insight?" type="button">
+        <button class="newsletter-info-icon" aria-label="Why Reflections?" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 18h6"/>
             <path d="M10 22h4"/>
@@ -2490,7 +2492,18 @@ body.cert-modal-open {
     </div>
     <p class="newsletter-tagline reveal" style="transition-delay:100ms">In 2026, I started writing reflections, a weekly letter to take a pause, reflect, and help you become the best version of yourself. Subscribe to the newsletter here for weekly reflections.</p>
     <div class="newsletter-cta reveal" style="transition-delay:200ms">
-      <a href="mailto:team@madiharasheed.com?subject=Newsletter%20Subscription" class="btn btn-primary newsletter-btn">Subscribe via Email</a>
+      <form class="reflections-form" id="reflections-form" action="/api/newsletter/" method="POST" novalidate>
+        <label class="reflections-form__label" for="reflections-email">Email address</label>
+        <div class="reflections-form__fields">
+          <input id="reflections-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+          <button class="btn btn-primary newsletter-btn" type="submit" disabled aria-disabled="true">Subscribe to Newsletter</button>
+        </div>
+        <div class="reflections-form__trap" aria-hidden="true"><input type="text" name="honeypot" tabindex="-1" autocomplete="off"></div>
+        <label class="reflections-form__consent"><input type="checkbox" name="consent" required><span>I agree to receive Reflections by email and understand that I can unsubscribe at any time.</span></label>
+        <p class="reflections-form__privacy">Your email is used to manage your subscription and send Reflections. We will email you a confirmation link before activating your subscription. You can unsubscribe using the private link in that email. For subscription or privacy questions, contact <a href="mailto:team@madiharasheed.com">team@madiharasheed.com</a>.</p>
+        <p class="reflections-form__status" id="reflections-status" role="status" tabindex="-1">Online subscription availability is being checked.</p>
+        <noscript><p>Please enable JavaScript to subscribe to Reflections.</p></noscript>
+      </form>
     </div>
   </div>
   <div class="newsletter-fade" aria-hidden="true"></div>

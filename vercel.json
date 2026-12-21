@@ -8,6 +8,9 @@
   "functions": {
     "api/speaking-inquiry.js": {
       "maxDuration": 60
+    },
+    "api/newsletter.js": {
+      "maxDuration": 60
     }
   },
   "redirects": [

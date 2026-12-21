@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "botid": "1.5.16",
+    "mongodb": "7.10.1",
     "nodemailer": "10.6.8"
   },
   "devDependencies": {
