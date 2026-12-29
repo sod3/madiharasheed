@@ -17,16 +17,11 @@ async function checkAvailability(){
     ready=true;
     for(const form of forms)form.querySelector('[role=status]').textContent='';
   }catch{
-    for(const form of forms)form.querySelector('[role=status]').textContent='Online registration is currently unavailable. Retry or contact our team using the options below.';
+    for(const form of forms)form.querySelector('[role=status]').textContent='Online registration is currently unavailable. Please refresh this page or contact our team by email.';
   }finally{checking=false;updateButtons();}
 }
 for(const form of forms){
-  const section=form.closest('.course-form'),status=form.querySelector('[role=status]'),contact=section.querySelector('[data-contact-status]');
-  section.querySelector('[data-retry-registration]').addEventListener('click',checkAvailability);
-  section.querySelector('[data-copy-email]').addEventListener('click',async()=>{
-    try{await navigator.clipboard.writeText('team@madiharasheed.com');contact.textContent='Email address copied.';}
-    catch{contact.textContent='Please copy this address manually: team@madiharasheed.com';}
-  });
+  const status=form.querySelector('[role=status]');
   form.addEventListener('submit',async e=>{
     e.preventDefault();if(!ready||sending.has(form)||!form.reportValidity())return;
     sending.add(form);updateButtons();status.textContent='Sending…';
