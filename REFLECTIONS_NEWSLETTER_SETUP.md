@@ -45,7 +45,7 @@ The following variables may be set if the defaults need changing.
 | `REFLECTIONS_SITE_ORIGIN` | `https://www.madiharasheed.com` |
 | `REFLECTIONS_ALLOWED_ORIGINS` | `https://www.madiharasheed.com,https://madiharasheed.com,https://madiharasheed-six.vercel.app` |
 
-If a working official `SPEAKING_SMTP_PASSWORD` and its SMTP settings already exist, the newsletter can use those credentials when `REFLECTIONS_SMTP_PASSWORD` is absent. The Speaking Invitation code is independent and does not need changes. The official recipient for the new-subscriber notification is always `team@madiharasheed.com`. [Hostinger SMTP settings](https://www.hostinger.com/support/1575756-how-to-get-email-account-configuration-details-for-hostinger-email/)
+If a working official `SPEAKING_SMTP_PASSWORD` and its SMTP settings already exist, the newsletter can use those credentials when `REFLECTIONS_SMTP_PASSWORD` is absent. The Speaking Invitation code is independent and does not need changes. The recipient for the new-subscriber notification is `miss.madiharasheed@gmail.com`. The authorized SMTP sender remains the existing official mailbox. [Hostinger SMTP settings](https://www.hostinger.com/support/1575756-how-to-get-email-account-configuration-details-for-hostinger-email/)
 
 Keep Vercel OIDC enabled. The homepage uses the previously installed free [Vercel BotID Basic](https://vercel.com/docs/botid/get-started) SDK to protect subscription requests. Confirmation and unsubscribe actions require high-entropy private tokens and a deliberate button click.
 
@@ -54,7 +54,7 @@ Keep Vercel OIDC enabled. The homepage uses the previously installed free [Verce
 1. Save the required production secrets and redeploy the site. Vercel applies environment changes to new deployments.
 2. Visit `/api/newsletter/` on the official website. `{"ready":true}` indicates that database connectivity, indexes and SMTP authentication succeeded. The home form remains disabled if these checks do not pass.
 3. Submit an email address you own, check the consent box, and open the transactional confirmation email. Only after clicking Confirm subscription, saving the active subscriber and receiving SMTP acceptance for the owner notification does the site display `Thank you for subscribing to Reflections!`.
-4. Confirm that the owner notification arrives at `team@madiharasheed.com`. SMTP acceptance by the provider and actual inbox receipt are separate checks.
+4. Confirm that the owner notification arrives at `miss.madiharasheed@gmail.com`. SMTP acceptance by the provider and actual inbox receipt are separate checks.
 5. Open the private unsubscribe link in the confirmation email, then confirm unsubscribe. Verify that the database record is unsubscribed and its stored email has been removed.
 
 The system sends transactional confirmation and owner-notification emails only. No weekly mailer or automated newsletter campaign is included. Before any approved mailing setup, use only confirmed active subscribers and include a working unsubscribe mechanism in each newsletter. If an owner notification fails, the subscriber remains confirmed and the notification state is pending; the confirmation link can be retried without adding another subscriber record.
@@ -68,3 +68,6 @@ The subscription flow was exercised against a real isolated local MongoDB instan
 Production verification also passed after the shared SMTP secret was corrected. The live readiness endpoint returned HTTP 200, a controlled subscription generated a confirmation email in the official mailbox, confirmation displayed the required success message and delivered the new-subscriber notification, and a duplicate request created no additional subscription. The test subscription was unsubscribed through its private link. Atlas retained one suppression record and removed the test email address.
 
 The repository's `npm test` regression suite also passes, including the existing Speaking Invitation tests.
+
+## Step 9 update
+The new notification recipient and subscription support address are `miss.madiharasheed@gmail.com`. Existing SMTP sender credentials and database settings are unchanged. The email request fallback is manual and does not create an active database subscription. The earlier production verification described above predates this change; repeat the readiness, confirmation, notification and unsubscribe checks after deployment.

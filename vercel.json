@@ -11,6 +11,12 @@
     },
     "api/newsletter.js": {
       "maxDuration": 60
+    },
+    "api/course-registration.js": {
+      "maxDuration": 60
+    },
+    "api/mentorship-registration.js": {
+      "maxDuration": 60
     }
   },
   "redirects": [

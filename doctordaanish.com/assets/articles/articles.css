@@ -75,3 +75,17 @@
 @media(max-width:1000px) { .articles-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { .articles-main { padding:40px 24px 64px; } .articles-main h1 { margin-bottom:32px; } .articles-grid { grid-template-columns:1fr; gap:24px; } .article-reader { padding-top:32px; } .article-prose { font-size:16px; line-height:1.7; } .article-cover { margin-bottom:32px; } }
 @media(prefers-reduced-motion:reduce) { .article-card,.article-thumbnail img,.article-action,.filter-btn { transition:none; } .article-card:hover,.article-card:hover .article-thumbnail img { transform:none; } }
+
+/* Step 5: upcoming book and reflections, scoped to the articles page. */
+.upcoming-book { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); align-items:center; gap:clamp(24px,5vw,72px); max-width:1000px; margin:0 auto 40px; padding:clamp(24px,5vw,52px); border:1px solid #dfd3c5; border-radius:22px; background:#fffdf9; }
+.upcoming-book-visual { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; padding:28px 12px 12px; isolation:isolate; }
+.upcoming-book-visual::before { content:""; position:absolute; z-index:-1; inset:24% 0 18%; border-radius:50% 50% 12% 12%; background:linear-gradient(160deg,#d7c3db,#f2ebdd 80%); }
+.upcoming-book-cover { width:min(100%,220px); aspect-ratio:2/3; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:24px 12px; text-align:center; background:linear-gradient(90deg,#2e1437 0 4%,#4a235a 5% 100%); color:#f6e5bf; border:1px solid #bda178; outline:1px solid #c2a46d; outline-offset:-11px; border-radius:3px 7px 7px 3px; box-shadow:12px 18px 28px rgba(46,20,55,.22); }
+.book-cover-ornament { font-size:27px; } .book-cover-title { font:500 clamp(25px,3.4vw,37px)/1.06 'Newsreader',serif; } .book-cover-author { font-size:11px; letter-spacing:.09em; text-transform:uppercase; } .book-cover-note { margin-top:24px; font-size:11px; color:#71665f; }
+.upcoming-book-copy h2,.writings-list-title { font:500 clamp(32px,4vw,49px)/1.1 'Newsreader',serif; color:#2e1437; margin:8px 0 12px; }
+.upcoming-book-copy p { color:#504652; line-height:1.7; margin:0 0 16px; } .upcoming-book-copy .book-eyebrow { font-size:12px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:#4a235a; } .upcoming-book-copy .book-author { font-weight:600; color:#4a235a; }
+.book-status { display:inline-block; background:#4a235a; color:#faf8f3; padding:11px 22px; border-radius:999px; font-size:14px; font-weight:600; }
+.reflections-invite { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; max-width:1000px; margin:0 auto 64px; padding:22px 26px; border:1px solid #dfd3c5; border-radius:16px; background:#f2ebdd; }
+.reflections-invite h2 { font:500 28px/1.15 'Newsreader',serif; color:#4a235a; margin:0 0 8px; } .reflections-invite p { margin:0; line-height:1.6; font-size:14px; } .reflections-invite a { color:#faf8f3; background:#4a235a; padding:12px 18px; border-radius:999px; font-size:14px; font-weight:600; text-decoration:none; } .reflections-invite a:hover { background:#2e1437; } .reflections-invite a:focus-visible { outline:2px solid #4a235a; outline-offset:4px; }
+.writings-list-title { text-align:center; margin:0 0 22px; font-size:clamp(30px,4vw,40px); }
+@media(max-width:700px) { .upcoming-book { grid-template-columns:1fr; gap:18px; } .upcoming-book-copy { text-align:center; } .reflections-invite { justify-content:center; text-align:center; } }

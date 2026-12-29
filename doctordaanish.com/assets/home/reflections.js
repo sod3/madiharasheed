@@ -12,7 +12,7 @@
   const status = document.getElementById('reflections-status');
   const email = form.querySelector('input[name="email"]');
   const consent = form.querySelector('input[name="consent"]');
-  const unavailable = 'Online newsletter subscriptions are temporarily unavailable. Please try again later.';
+  const unavailable = 'Online subscriptions are temporarily unavailable. Please use the email request link below or reload to try again.';
   let ready = false;
   let sending = false;
 

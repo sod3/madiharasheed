@@ -17,3 +17,5 @@ doctordaanish.com/assets/speaking/botid-client.js
 # Local server credentials
 .env
 .env.*
+.vercel
+.env*

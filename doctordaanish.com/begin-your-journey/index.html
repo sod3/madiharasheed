@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Mirrored from https://doctordaanish.com/about/ by HTTrack Website Copier/3.x [XR&CO], Sun, 20 Dec 2026 08:58:16 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Begin Your Journey | Madiha Rasheed</title>
+<meta name="description" content="Free monthly sessions and 1:1 mentorship with Madiha Rasheed.">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>  :root {
+    --burgundy: #4A235A;
+    --burgundy-dark: #2E1437;
+    --off-white: #FAF8F3;
+    --off-white-alt: #F2EBDD;
+    --near-black: #292929;
+    --gold: #C2A46D;
+    --gold-bright: #E4C787;
+    --taupe: #D8D0C5;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+  /* ---- Nav ---- */
+  nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px clamp(20px, 5vw, 80px);
+    background: var(--off-white);
+    border-bottom: 1px solid var(--taupe);
+  }
+  .logo {
+    font-family: 'Newsreader', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--near-black);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 36px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a {
+    color: var(--near-black);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-links .cta-link {
+    color: var(--off-white);
+    font-weight: 600;
+    background: var(--burgundy);
+    border: 1px solid var(--burgundy);
+    border-radius: 999px;
+    padding: 9px 18px;
+    opacity: 1;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .nav-links .cta-link:hover {
+    background: var(--burgundy-dark);
+    color: var(--off-white);
+    opacity: 1;
+    transform: translateY(-1px);
+  }
+
+  /* ---- Nav dropdowns ---- */
+  .nav-item {
+    position: relative;
+  }
+  .nav-item > .nav-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--near-black);
+    opacity: 0.85;
+    cursor: pointer;
+    padding: 0;
+  }
+  .nav-item:hover > .nav-trigger,
+  .nav-item.open > .nav-trigger { opacity: 1; }
+  .nav-trigger .chevron {
+    width: 9px;
+    height: 9px;
+    transition: transform 0.2s ease;
+  }
+  .nav-item.open .chevron,
+  .nav-item:hover .chevron {
+    transform: rotate(180deg);
+  }
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background: var(--off-white);
+    border: 1px solid var(--taupe);
+    border-radius: 12px;
+    min-width: 240px;
+    padding: 8px;
+    box-shadow: 0 16px 32px rgba(41, 41, 41, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    z-index: 60;
+  }
+  .nav-item:hover .dropdown,
+  .nav-item.open .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  .dropdown a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 1;
+    transition: background 0.15s ease;
+  }
+  .dropdown a:hover { background: var(--taupe); opacity: 1; }
+  .dropdown a .item-sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.65;
+    margin-top: 2px;
+  }
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--near-black);
+    margin: 5px 0;
+    transition: 0.25s ease;
+  }
+
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--off-white); color: var(--near-black); font-family: 'Plus Jakarta Sans', sans-serif; }
+a { color: var(--burgundy); text-underline-offset: 4px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 5px; }
+.nav-links a[aria-current="page"] { color: var(--burgundy); opacity: 1; text-decoration: underline; }
+.about-hero { background: var(--off-white-alt); padding: clamp(40px,6vw,88px) clamp(24px,6vw,80px) 0; }
+.about-hero-inner { max-width: 1180px; margin: auto; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: clamp(32px,6vw,88px); }
+h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-weight: 500; line-height: 1.06; letter-spacing: -.035em; margin: 0 0 24px; }
+.hero-summary { font-size: clamp(16px,1.4vw,18px); line-height: 1.85; opacity: .8; max-width: 58ch; }
+.photo-placeholder { background: #e8e8e8; color: #626262; border-radius: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center; }
+.photo-placeholder small { font-size: 12px; }
+.hero-photo { aspect-ratio: 4 / 5; width: 100%; max-width: 360px; justify-self: end; }
+.about-wave { display: block; width: 100%; height: clamp(48px,7vw,100px); background: var(--off-white-alt); }
+.timeline { max-width: 1100px; margin: auto; padding: clamp(40px,6vw,80px) clamp(24px,6vw,64px); }
+.timeline-list { list-style: none; padding: 0; margin: 0; }
+.timeline-entry { position: relative; border-left: 1px solid var(--taupe); padding: 0 0 clamp(56px,7vw,96px) clamp(24px,4vw,52px); }
+.timeline-entry::before { content: ''; position: absolute; width: 11px; height: 11px; background: var(--gold); border-radius: 50%; left: -6px; top: 8px; box-shadow: 0 0 0 6px var(--off-white); }
+.timeline-entry h2 { font-family: 'Plus Jakarta Sans',sans-serif; font-size: 19px; font-weight: 700; color: var(--gold); margin: 0 0 24px; }
+.entry-content { display: flex; align-items: flex-start; gap: clamp(24px,4vw,48px); }
+.entry-content p { flex: 1; margin: 0; font-size: 16px; line-height: 1.9; color: rgb(41 41 41 / .85); }
+.timeline-photo { width: 400px; max-width: 45%; aspect-ratio: 4 / 3; flex-shrink: 0; }
+.closing { margin: 0 auto; max-width: 760px; padding: 16px 0 40px; font-size: 18px; line-height: 1.9; }
+.closing p { margin: 0 0 24px; }
+.closing .signature { font-family: "Caveat", cursive; font-size: clamp(44px, 5vw, 60px); font-weight: 500; line-height: 1.2; color: var(--burgundy); margin-top: 32px; }
+@media (max-width:920px) {
+  nav { flex-wrap: wrap; gap: 16px; }
+  .nav-toggle { display: block; }
+  .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 20px; }
+  .nav-links.mobile-open { display: flex; }
+  .dropdown { position: static; transform: none; display: none; opacity: 1; visibility: visible; margin-top: 12px; min-width: 0; }
+  .nav-item.open .dropdown { display: block; transform: none; }
+  .nav-links .cta-link { display: inline-block; }
+  .entry-content { flex-direction: column; }
+  .timeline-photo { max-width: 100%; }
+}
+@media (max-width:720px) {
+  .about-hero-inner { grid-template-columns: 1fr; }
+  .hero-photo { grid-row: 1; justify-self: center; max-width: 260px; }
+  .timeline { padding-left: 28px; padding-right: 24px; }
+  .closing { font-size: 16px; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--near-black);
+    color: var(--off-white);
+    padding: clamp(56px, 8vh, 80px) clamp(24px, 6vw, 80px);
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(48px, 8vw, 80px);
+    margin-bottom: clamp(48px, 6vh, 64px);
+  }
+  .footer-left { display: flex; flex-direction: column; gap: 32px; }
+  .footer-logo {
+    font-family: 'Newsreader', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--off-white);
+    margin: 0;
+  }
+  .footer-copyright { font-size: 13px; color: var(--off-white); opacity: 0.65; line-height: 1.5; }
+  .footer-socials { display: flex; gap: 20px; }
+  .social-icon {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(250, 248, 243, 0.3);
+    color: var(--off-white); text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .social-icon:hover { background: rgba(250, 248, 243, 0.1); border-color: var(--gold); color: var(--gold); }
+  .social-icon svg { width: 20px; height: 20px; fill: currentColor; }
+  .social-icon svg[fill="none"] { fill: none; }
+  .footer-right { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 5vw, 56px); }
+  .footer-section h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.05em;
+    color: var(--gold); margin: 0 0 16px; opacity: 0.9;
+  }
+  .footer-section ul { list-style: none; margin: 0; padding: 0; }
+  .footer-section li { margin-bottom: 12px; }
+  .footer-section a {
+    color: var(--off-white); text-decoration: none; font-size: 14px;
+    line-height: 1.6; opacity: 0.8; transition: opacity 0.2s ease, color 0.2s ease;
+  }
+  .footer-section a:hover { opacity: 1; color: var(--gold); }
+  @media (max-width: 920px) {
+    .footer-inner { grid-template-columns: 1fr; }
+    .footer-right { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    footer { padding: clamp(40px, 6vh, 56px) clamp(24px, 6vw, 80px); }
+    .footer-inner { gap: 32px; margin-bottom: 32px; }
+    .footer-right { grid-template-columns: 1fr; }
+  }
+
+/* Same gentle rise and easing as the homepage; visible without JavaScript. */
+.scroll-reveal { transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); transition-delay: var(--reveal-delay, 0ms); }
+.scroll-reveal.reveal-pending { opacity: 0; transform: translateY(26px); }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal, .scroll-reveal.reveal-pending { opacity: 1; transform: none; transition: none; }
+}
+
+.hero-photo { object-fit:cover; object-position:50% 65%; border-radius:18px; }
+.story-gallery { position:relative; border:0; padding:0; background:var(--off-white-alt); border-radius:16px; text-align:left; color:white; isolation:isolate; }
+.story-stack { cursor:pointer; box-shadow:6px 7px 0 var(--taupe),12px 14px 0 var(--off-white-alt); margin-bottom:14px; }
+.story-slide { display:block; position:absolute; inset:0; overflow:hidden; border-radius:16px; }
+.story-slide[hidden] { display:none; }
+.story-slide img { display:block; width:100%; height:100%; object-fit:cover; }
+.story-caption { position:absolute; bottom:0; left:0; right:0; padding:40px 45px 15px 16px; background:linear-gradient(transparent,rgba(0,0,0,.78)); font:500 12px/1.5 'Plus Jakarta Sans',sans-serif; }
+.story-counter { position:absolute; top:12px; right:12px; background:rgba(0,0,0,.6); border-radius:20px; padding:5px 9px; font-size:11px; }
+.story-next { position:absolute; right:15px; bottom:13px; width:16px; height:16px; line-height:0; }
+.story-next svg { display:block; width:100%; height:100%; }
+
+/* ---- My Philosophy Page ---- */
+.philosophy-hero {
+  background: var(--off-white-alt);
+  padding: clamp(56px, 8vw, 108px) clamp(24px, 6vw, 80px) clamp(32px, 5vw, 56px);
+  text-align: center;
+}
+.philosophy-hero-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.philosophy-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  margin-bottom: 16px;
+}
+.philosophy-hero h1 {
+  font-family: 'Newsreader', serif;
+  font-weight: 500;
+  font-size: clamp(38px, 5.5vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--burgundy-dark);
+  margin: 0;
+}
+.philosophy-section {
+  position: relative;
+  padding: clamp(56px, 8vw, 104px) clamp(24px, 6vw, 80px) clamp(72px, 10vw, 128px);
+  background: var(--off-white);
+}
+.philosophy-card {
+  position: relative;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(44px, 6vw, 76px) clamp(28px, 6vw, 72px);
+  text-align: center;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F3 100%);
+  border: 1px solid rgba(194, 164, 109, 0.42);
+  border-radius: 22px;
+  box-shadow: 0 22px 58px rgba(46, 20, 55, 0.08);
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.philosophy-card.in-view {
+  opacity: 1;
+  transform: none;
+}
+.philosophy-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 112px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--burgundy), var(--gold), var(--burgundy), transparent);
+}
+.philosophy-text {
+  font-size: clamp(17px, 1.7vw, 20px);
+  line-height: 1.85;
+  color: rgba(41, 41, 41, 0.88);
+  max-width: 680px;
+  margin: 0 auto 44px;
+}
+/* ---- Three Pillars: Faith, Growth, Community ---- */
+.philosophy-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2.2vw, 24px);
+  max-width: 960px;
+  margin: 0 auto 44px;
+}
+.pillar-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px 22px 26px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F3 100%);
+  border: 1px solid rgba(74, 35, 90, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(46, 20, 55, 0.05);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease;
+}
+.pillar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0.45);
+  width: 68px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--burgundy), var(--gold));
+  opacity: 0.7;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+.pillar-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 38px rgba(46, 20, 55, 0.12);
+  border-color: rgba(194, 164, 109, 0.65);
+}
+.pillar-card:hover::before {
+  transform: translateX(-50%) scaleX(1);
+  opacity: 1;
+}
+.pillar-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, rgba(74, 35, 90, 0.08) 0%, rgba(194, 164, 109, 0.14) 100%);
+  border: 1px solid rgba(194, 164, 109, 0.38);
+  color: var(--burgundy);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s ease, color 0.35s ease;
+}
+.pillar-card:hover .pillar-icon {
+  transform: scale(1.06);
+  background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%);
+  color: var(--gold-bright);
+  border-color: var(--gold);
+}
+.pillar-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pillar-card h3 {
+  font-family: 'Newsreader', serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--burgundy-dark);
+  margin: 0 0 8px;
+}
+.pillar-card p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(41, 41, 41, 0.78);
+  margin: 0;
+}
+@media (max-width: 780px) {
+  .philosophy-pillars {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .pillar-card {
+    padding: 24px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pillar-card, .pillar-card::before, .pillar-icon { transition: none !important; }
+}
+.philosophy-quote {
+  position: relative;
+  margin: 0 auto;
+  padding: 34px clamp(22px, 4vw, 44px) 28px;
+  max-width: 680px;
+  background: linear-gradient(135deg, rgba(74, 35, 90, 0.06) 0%, rgba(194, 164, 109, 0.09) 100%);
+  border: 1px solid rgba(74, 35, 90, 0.16);
+  border-radius: 16px;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.philosophy-quote:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(46, 20, 55, 0.12);
+  border-color: rgba(194, 164, 109, 0.6);
+}
+.philosophy-quote-mark {
+  display: block;
+  font-family: 'Newsreader', serif;
+  font-size: 62px;
+  line-height: 0.7;
+  color: var(--gold);
+  margin-bottom: 12px;
+  user-select: none;
+}
+.philosophy-quote blockquote {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(22px, 2.8vw, 30px);
+  line-height: 1.45;
+  color: var(--burgundy-dark);
+  margin: 0 0 18px;
+}
+.philosophy-signature {
+  display: inline-block;
+  font-family: 'Caveat', 'Newsreader', serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--burgundy);
+  letter-spacing: 0.01em;
+}
+.philosophy-actions {
+  margin-top: 40px;
+}
+.philosophy-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: var(--burgundy);
+  color: var(--off-white);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.philosophy-cta:hover {
+  background: var(--burgundy-dark);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .philosophy-card { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .philosophy-quote, .philosophy-cta { transition: none !important; }
+}
+@media (max-width: 640px) {
+  .philosophy-card { padding: 36px 22px; border-radius: 18px; }
+  .philosophy-quote { padding: 26px 18px 22px; }
+}
+
+.logo,.footer-logo{display:inline-flex;align-items:center;gap:10px}.brand-icon{width:36px;height:36px;border-radius:7px;object-fit:contain;display:block;flex-shrink:0}.footer-logo .brand-icon{width:40px;height:40px;border-radius:8px}
+</style><link rel="stylesheet" href="/assets/css/spacing574b.css?v=mobile-rhythm-4">
+<link rel="stylesheet" href="/assets/css/componentscde4.css?v=hero-panels-2">
+<link rel="icon" type="image/png" href="/assets/branding/favicon.png">
+<link rel="stylesheet" href="/assets/branding/footer.css?v=1">
+<script src="/assets/branding/footer.js?v=1" defer></script>
+<style>
+.journey-services{max-width:1120px;margin:auto;display:grid;gap:28px;padding:clamp(28px,5vw,72px) clamp(20px,5vw,48px) 80px}.journey-service{scroll-margin-top:120px;background:#fff;border:1px solid var(--taupe);border-radius:22px;padding:clamp(24px,5vw,48px);box-shadow:0 12px 34px rgba(46,20,55,.06)}.journey-service h2{font-family:Newsreader,serif;font-size:clamp(30px,4vw,46px);font-weight:500;color:var(--burgundy);margin:8px 0 18px}.journey-service p{line-height:1.85;max-width:76ch}.journey-kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy);font-weight:700}.journey-note{font-size:14px;color:#625768}.journey-prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:14px;margin:24px 0}.journey-price{border:1px solid var(--taupe);border-radius:14px;background:var(--off-white);padding:20px 12px;text-align:center;display:flex;flex-direction:column;gap:9px}.journey-price h4{margin:0;font-size:15px}.journey-price strong{color:var(--burgundy);font-size:clamp(19px,2.5vw,25px);white-space:nowrap}.journey-price small{color:var(--burgundy)}.journey-service .philosophy-cta{margin-top:8px}.journey-service h3{margin-top:32px;color:var(--burgundy);font-size:20px}.journey-disabled{display:inline-block;border:1px solid var(--taupe);border-radius:999px;padding:13px 24px;color:#625768;background:var(--off-white);font:inherit;cursor:not-allowed}
+</style>
+<style>.mentorship-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}.mentorship-fields label{display:grid;gap:7px;font-weight:600;color:var(--burgundy);min-width:0}.mentorship-fields input:not([type=checkbox]),.mentorship-fields select,.mentorship-fields textarea{width:100%;min-width:0;box-sizing:border-box;padding:12px;border:1px solid #cbbdce;border-radius:9px;background:#fff;font:inherit;color:#312538}.mentorship-fields textarea{resize:vertical}.mentorship-fields .wide{grid-column:1/-1}.mentorship-fields .mentorship-consent{display:flex;align-items:flex-start;font-weight:400}.mentorship-consent input{margin-top:5px;flex:none}.mentorship-fee{background:#f4edf6;border-radius:10px;padding:15px;color:#4A235A}.mentorship-form button:disabled{opacity:.6;cursor:not-allowed}.mentorship-fields small{font-weight:400}@media(max-width:650px){.mentorship-fields{grid-template-columns:1fr}}</style></head><body class="site-spacing page-about">
+<nav>
+  <a href="/" class="logo"><img class="brand-icon" src="/assets/branding/favicon.png" alt="" width="36" height="36"><span>Madiha Rasheed</span></a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about/">About</a></li>
+    <li><a href="/philosophy/">Courses</a></li>
+    <li><a href="/articles/">Read and Reflect</a></li>
+    <li class="nav-item">
+      <button class="nav-trigger" aria-expanded="false">
+        Begin Your Journey
+        <svg class="chevron" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="dropdown">
+        <a href="/begin-your-journey/#free-monthly-sessions">Free Monthly Sessions<span class="item-sub">Join our free learning sessions</span></a>
+        <a href="/begin-your-journey/#mentorship">1:1 Mentorship<span class="item-sub">Begin your personal growth journey</span></a>
+      </div>
+    </li>
+    <li><a href="/#newsletter" class="cta-link">Subscribe to Newsletter</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav><main>
+<section class="philosophy-hero"><div class="philosophy-hero-inner"><h1>Begin Your Journey</h1></div></section>
+<div class="journey-services">
+<section class="journey-service" id="free-monthly-sessions" aria-labelledby="free-title">
+<span class="journey-kicker">Learn together · Free</span><h2 id="free-title">Free Monthly Sessions</h2>
+<p>Madiha Rasheed conducts free monthly sessions on different topics to share knowledge and teach life lessons through real-life stories and personal reflections, teaching the art of living.</p>
+<button type="button" class="journey-disabled" disabled>Join Free Sessions</button><p class="journey-note">WhatsApp group link coming soon.</p>
+<a class="philosophy-cta" href="https://wa.me/923492471307?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20the%20free%20monthly%20sessions." target="_blank" rel="noopener noreferrer">Ask about free sessions</a>
+</section>
+<section class="journey-service" id="mentorship" aria-labelledby="mentorship-title">
+<span class="journey-kicker">Personal guidance</span><h2 id="mentorship-title">1:1 Mentorship</h2>
+<p>Madiha Rasheed offers 1:1 mentorship sessions to help you discover your inner spirit through meaningful conversation, supporting your mental, spiritual, and intellectual growth through a faith-centered approach based on the Quran and Sunnah. She helps to implement deen as a lifestyle, a holistic way to live with peace, prosperity, and mindfulness, while building character and finding purpose in life.</p>
+<h3>Mentorship Packages</h3><div class="journey-prices"><article class="journey-price"><h4>1 Session</h4><strong>Rs. 1,500</strong><small>30% discount</small></article><article class="journey-price"><h4>3 Sessions</h4><strong>Rs. 4,500</strong><small>30% discount</small></article><article class="journey-price"><h4>6 Sessions</h4><strong>Rs. 7,000</strong><small>30% discount</small></article><article class="journey-price"><h4>9 Sessions</h4><strong>Rs. 10,000</strong><small>30% discount</small></article><article class="journey-price"><h4>12 Sessions</h4><strong>Rs. 12,000</strong><small>30% discount</small></article></div>
+<a class="philosophy-cta" href="#mentorship-registration">Get 1:1 Mentorship</a>
+</section><section class="journey-service" id="mentorship-registration" aria-labelledby="registration-title"><h2 id="registration-title">1:1 Mentorship Registration</h2><p>Please contact our team for confirmed payment instructions before paying. <a href="mailto:team@madiharasheed.com">Email our team</a>. Payment is verified manually.</p>
+<form id="mentorship-form" action="/api/mentorship-registration" method="post" class="mentorship-form"><div class="mentorship-fields">
+<label>Full Name<input name="name" autocomplete="name" required maxlength="150"></label>
+<label>Email Address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+<label>Phone Number<input name="phone" type="tel" autocomplete="tel" required maxlength="21"></label>
+<label>Age<input name="age" type="number" min="1" max="120" required></label>
+<label>City<input name="city" autocomplete="address-level2" required maxlength="100"></label>
+<label>Home Address<input name="address" autocomplete="street-address" required maxlength="500"></label>
+<label>Profile<select name="profile" required><option value="">Select profile</option><option>Student</option><option>Professional</option><option>Entrepreneur</option><option>Other</option></select></label>
+<label>Latest Qualification<input name="qualification" required maxlength="150"></label>
+<label>Organization / Institute<input name="organization" required maxlength="150"></label>
+<label>LinkedIn / Digital Profile (Optional)<input name="digitalProfile" type="url" maxlength="300"></label>
+<label class="wide">What is your current struggle?<textarea name="struggle" required maxlength="2000" rows="4"></textarea></label>
+<label class="wide">What do you want clarity on in this session?<textarea name="clarity" required maxlength="2000" rows="4"></textarea></label>
+<label>Have you taken a session before?<select name="previous" required><option value="">Select an option</option><option>Yes</option><option>No</option></select></label>
+<label>How many sessions do you want?<select name="sessions" required><option value="">Select package</option><option value="1">1 Session</option><option value="3">3 Sessions</option><option value="6">6 Sessions</option><option value="9">9 Sessions</option><option value="12">12 Sessions</option></select></label>
+<p class="wide mentorship-fee" aria-live="polite">Listed package fee: <strong id="mentorship-fee">Select a package</strong></p>
+<label class="wide">Payment Screenshot<input name="payment" type="file" accept="image/png,image/jpeg" required><small>PNG or JPEG, maximum 2 MB. Do not include unnecessary financial information.</small></label>
+<label class="wide mentorship-consent"><input name="consent" type="checkbox" value="yes" required> I agree that my details and payment screenshot will be sent to the mentorship team by email to process my request. If under 18, submit only with parent or guardian permission.</label>
+</div><button type="submit" class="philosophy-cta" disabled>Submit Registration</button><p role="status" aria-live="polite">Checking online registration availability…</p></form><noscript>Enable JavaScript to submit this form, or contact our team.</noscript>
+<script type="module" src="/assets/home/mentorship-registration.js"></script>
+</section></div></main><footer class="madiha-footer">
+  <div class="madiha-footer__container">
+    <div class="madiha-footer__grid">
+      <div class="madiha-footer__brand">
+        <div class="madiha-footer__lockup">
+          <img class="madiha-footer__logo" src="/assets/branding/favicon.png" alt="" width="64" height="64">
+          <p class="madiha-footer__name">Madiha Rasheed</p>
+        </div>
+        <p class="madiha-footer__roles">Writer · Educator · Entrepreneur</p>
+        <div class="madiha-footer__accent" aria-hidden="true"></div>
+      </div>
+      <div class="madiha-footer__column madiha-footer__quick-links" role="navigation" aria-labelledby="footer-quick-links">
+        <h2 class="madiha-footer__heading" id="footer-quick-links">Quick Links</h2>
+        <ul class="madiha-footer__links">
+          <li><a class="madiha-footer__link" href="/">Home</a></li>
+          <li><a class="madiha-footer__link" href="/about/">About</a></li>
+          <li><a class="madiha-footer__link" href="/philosophy/">Courses</a></li>
+          <li><a class="madiha-footer__link" href="/articles/">Read and Reflect</a></li>
+          <li><a class="madiha-footer__link" href="/begin-your-journey/">Begin Your Journey</a></li>
+          <li><a class="madiha-footer__link" href="/#newsletter">Subscribe to Newsletter</a></li>
+          <li><a class="madiha-footer__link" href="/speaker/">Public Speaking</a></li>
+        </ul>
+      </div>
+      <div class="madiha-footer__column madiha-footer__contact">
+        <h2 class="madiha-footer__heading">Get in Touch</h2>
+        <ul class="madiha-footer__links">
+          <li><a class="madiha-footer__link" href="mailto:team@madiharasheed.com">team@madiharasheed.com</a></li>
+          <li><a class="madiha-footer__link" href="tel:+923492471307">+92 3492471307</a></li>
+          <li><a class="madiha-footer__link" href="/speakerform/">Speaking Invitation</a></li>
+        </ul>
+        <a class="madiha-footer__social" href="https://www.linkedin.com/in/madiha-rasheed-39660b290/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Madiha Rasheed on LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zm7 0h3.83v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.32h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96v5.7h-4v-12z"/></svg>
+        </a>
+      </div>
+    </div>
+    <p class="madiha-footer__copyright">© <span data-footer-year>2026</span> Madiha Rasheed. All rights reserved.</p>
+  </div>
+</footer><script data-cfasync="false" src="../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const toggle = document.querySelector('.nav-toggle');
+const menu = document.querySelector('.nav-links');
+toggle.setAttribute('aria-expanded','false');
+toggle.addEventListener('click', () => { const open = menu.classList.toggle('mobile-open'); toggle.setAttribute('aria-expanded',String(open)); });
+function closeDropdowns() { document.querySelectorAll('.nav-item').forEach(item => { item.classList.remove('open'); item.querySelector('button').setAttribute('aria-expanded','false'); }); }
+document.querySelectorAll('.nav-trigger').forEach(button => button.addEventListener('click', event => { event.stopPropagation(); const item = button.closest('.nav-item'); const wasOpen = item.classList.contains('open'); closeDropdowns(); if (!wasOpen) { item.classList.add('open'); button.setAttribute('aria-expanded','true'); } }));
+document.addEventListener('click',closeDropdowns);
+document.addEventListener('keydown',event => { if(event.key==='Escape') { closeDropdowns(); menu.classList.remove('mobile-open'); toggle.setAttribute('aria-expanded','false'); } });
+
+// Reveal once on entry, leaving completed chapters visible when scrolling back.
+(function () {
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('reveal-pending');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+  const groups = [
+    [...document.querySelectorAll('.about-hero h1, .hero-summary, .hero-photo')],
+    ...[...document.querySelectorAll('.timeline-entry')].map(entry => [...entry.querySelectorAll('h2, .entry-content p, .timeline-photo')]),
+    [...document.querySelectorAll('.closing p')]
+  ];
+  const targets = groups.flat();
+  groups.forEach(group => group.forEach((element, index) => {
+    element.style.setProperty('--reveal-delay', `${index * 120}ms`);
+    element.classList.add('scroll-reveal', 'reveal-pending');
+    observer.observe(element);
+  }));
+  motion.addEventListener('change', event => {
+    if (event.matches) {
+      observer.disconnect();
+      targets.forEach(element => element.classList.remove('reveal-pending'));
+    }
+  });
+})();
+</script>
+<script>
+  // Direct file previews need explicit files rather than domain-root routes.
+  if (window.location.protocol === 'file:') {
+    const siteRoot = new URL('./', window.location.href);
+    document.querySelectorAll('a[href^="/"]').forEach(link => {
+      const path = link.getAttribute('href');
+      if (path === 'index.html') {
+        link.href = new URL('about/index.html', siteRoot).href;
+      } else if (path.startsWith('../speaker/index.html')) {
+        link.href = new URL('speaker/index.html' + path.slice('/speaker/'.length), siteRoot).href;
+      } else if (path.startsWith('../index.html')) {
+        link.href = new URL(path.slice(1), siteRoot).href;
+      }
+    });
+  }
+</script>
+<script>
+document.querySelectorAll('.story-stack').forEach(gallery=>{
+ const slides=[...gallery.querySelectorAll('.story-slide')]; let current=0;
+ function advance(step){slides[current].hidden=true;current=(current+step+slides.length)%slides.length;slides[current].hidden=false;gallery.querySelector('.story-counter').textContent=`${current+1} / ${slides.length}`;gallery.setAttribute('aria-label',`Next photo: ${slides[current].querySelector('img').alt}`);}
+ gallery.addEventListener('click',()=>advance(1));
+ gallery.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();advance(event.key==='ArrowLeft'?-1:1);}});
+});
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"33a21088b60c40adab962601084dde46","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script>
+  (function () {
+    var card = document.querySelector('.philosophy-card');
+    if (!card) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+      card.classList.add('in-view');
+      return;
+    }
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    obs.observe(card);
+  })();
+</script>
+</body>
+<!-- Mirrored from https://doctordaanish.com/about/ by HTTrack Website Copier/3.x [XR&CO], Sun, 20 Dec 2026 08:58:30 GMT -->
+</html>

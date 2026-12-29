@@ -318,6 +318,11 @@ h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-we
 .story-next svg { display:block; width:100%; height:100%; }
 
 .logo,.footer-logo{display:inline-flex;align-items:center;gap:10px}.brand-icon{width:36px;height:36px;border-radius:7px;object-fit:contain;display:block;flex-shrink:0}.footer-logo .brand-icon{width:40px;height:40px;border-radius:8px}
+
+.journey-group + .journey-group { margin-top: clamp(36px, 5vw, 64px); }
+.journey-group-title { font-family: 'Newsreader',serif; font-size: clamp(26px,3.4vw,40px); font-weight: 500; line-height: 1.2; color: var(--burgundy-dark); text-align: center; margin: 0 0 28px; }
+.timeline-card h3 { font-family: 'Newsreader',serif; font-size: clamp(22px,2.2vw,27px); font-weight: 500; line-height: 1.25; color: var(--burgundy-dark); margin: 0 0 14px; letter-spacing: -.01em; }
+.timeline-card p + p { margin-top: 12px; }
 </style><link rel="stylesheet" href="/assets/css/spacing574b.css?v=mobile-rhythm-4">
 <link rel="stylesheet" href="/assets/css/componentscde4.css?v=hero-panels-2">
 <link rel="icon" type="image/png" href="/assets/branding/favicon.png">
@@ -329,34 +334,36 @@ h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-we
   <ul class="nav-links">
     <li><a href="/">Home</a></li>
     <li><a href="/about/" aria-current="page">About</a></li>
-    <li><a href="/philosophy/">My Philosophy</a></li>
-    <li><a href="/articles/">Writings &amp; Blogs</a></li>
+    <li><a href="/philosophy/">Courses</a></li>
+    <li><a href="/articles/">Read and Reflect</a></li>
     <li class="nav-item">
       <button class="nav-trigger" aria-expanded="false">
-        Work With Me
+        Begin Your Journey
         <svg class="chevron" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="dropdown">
-        <a href="/speaker/">Public Speaking<span class="item-sub">Book me for an event</span></a>
-        <a href="/#personal-growth-course">Personal Growth Course<span class="item-sub">Discover your potential</span></a>
+        <a href="/begin-your-journey/#free-monthly-sessions">Free Monthly Sessions<span class="item-sub">Join our free learning sessions</span></a>
+        <a href="/begin-your-journey/#mentorship">1:1 Mentorship<span class="item-sub">Begin your personal growth journey</span></a>
       </div>
     </li>
     <li><a href="/#newsletter" class="cta-link">Subscribe to Newsletter</a></li>
   </ul>
   <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
-</nav><main><section class="about-hero"><div class="about-hero-inner"><div><h1>Hi, I’m Madiha Rasheed</h1><p class="hero-summary">A Writer, an Educator &amp; an Entrepreneur. Read my journey, travel with my soul, and discover yours. I&#x27;m a storyteller who aspires to nurture souls through heartfelt words and meaningful stories. And, I believe in embracing our imperfection to be the best version of ourselves.</p></div><img class="hero-photo" src="/assets/generated/writing.jpg" alt="Madiha Rasheed" loading="eager" decoding="async" style="object-position:50% 50%"></div></section>
+</nav><main><section class="about-hero"><div class="about-hero-inner"><div><h1>Hi, I’m Madiha Rasheed</h1><p class="hero-summary">A Writer, an Educator &amp; an Entrepreneur.<br>Read my journey, travel with my soul, and discover yours.</p></div><img class="hero-photo" src="/assets/generated/writing.jpg" alt="Madiha Rasheed" loading="eager" decoding="async" style="object-position:50% 50%"></div></section>
 <svg class="about-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C360 110 720 0 1080 45 S1320 95 1440 60 V100 H0Z" fill="#FAF8F3"/></svg>
-<section class="timeline" aria-label="My Journey: A Journey of Faith, Learning &amp; Growth">
+<section class="timeline" aria-label="My Journey: A journey of becoming the best version">
   <header class="timeline-header">
     <h2 class="timeline-heading">My Journey</h2>
-    <p class="timeline-subtitle">A Journey of Faith, Learning &amp; Growth</p>
+    <p class="timeline-subtitle">A journey of becoming the best version</p>
     <span class="timeline-divider" aria-hidden="true"></span>
   </header>
-  <ol class="timeline-list">
-    <li class="timeline-entry">
+  <section class="journey-group" aria-labelledby="journey-student"><h2 class="journey-group-title" id="journey-student">Journey to Being a Student</h2>
+<ol class="timeline-list">
+<li class="timeline-entry">
       <div class="timeline-card">
-        <h2>2007 to 2011 · Journey to Being a Student</h2>
-        <p>I am Madiha Rasheed, born in June 2007 in a small town called Umer Mangle Goth, Karachi. My mother was an educator, and my father was a businessman. In my family, girls were not traditionally encouraged to pursue education. However, through my mother&#x27;s sincere efforts and determination, I began my schooling at a private school in 2009. In 2011, my father lost his business. Consequently, my mother enrolled me at The Citizens Foundation (TCF) School. I continued my education there, paying a monthly school fee of just Rs. 25.</p>
+        <h3>Early education</h3>
+        <p>I am Madiha Rasheed, born in June 2007 in a small town called Umer Mangle Goth, Karachi. I began my schooling at a private school in 2009.</p>
+        <p>In 2011, I continued my education at The Citizens Foundation (TCF) school.</p>
       </div>
       <span class="timeline-marker" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -365,34 +372,10 @@ h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-we
         <div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="Childhood" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">Childhood</span></span></div>
       </div>
     </li>
-    <li class="timeline-entry">
+<li class="timeline-entry">
       <div class="timeline-card">
-        <h2>2015 · My Journey Started at 9</h2>
-        <p>It all started in 2015, when I was 9 years old. My mother sent me to her cousin, my khala, who was a beautician, to learn mehndi (henna). I learned and earned 100 rupees for providing services. I didn&#x27;t know the word &quot;entrepreneur&quot; at that time. But without knowing it, I had already become one. For the next 7 years, I worked as a henna artist.</p>
-      </div>
-      <span class="timeline-marker" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>
-      </span>
-      <div class="timeline-media">
-        <div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="/assets/generated/entrepreneurship.jpg" alt="Early Entrepreneurial Journey" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Early Journey</span></span></div>
-      </div>
-    </li>
-    <li class="timeline-entry">
-      <div class="timeline-card">
-        <h2>Childhood · Journey of Being a Writer</h2>
-        <p>The journey started in childhood. I started reading and writing in first grade. From reading Naunehaal and Bachon Ka Islam magazine, to reading many stories, I started trying to write stories from my own imagination. I wrote stories, my mother read and said, &quot;Madiha, write a book that can stay forever, with profound knowledge and wisdom.&quot; The line of my Mother stays with me for the long run.</p>
-      </div>
-      <span class="timeline-marker" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8L2 22"/><path d="M17.5 15H9"/></svg>
-      </span>
-      <div class="timeline-media">
-        <div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="/assets/generated/writing.jpg" alt="Writing Journey" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Writing Journey</span></span></div>
-      </div>
-    </li>
-    <li class="timeline-entry">
-      <div class="timeline-card">
-        <h2>2022 · TCF School to TCF College</h2>
-        <p>In 2022, I graduated from TCF School and secured admission to TCF College through a merit-based scholarship, competing among 4,000+ students.</p>
+        <h3>TCF School, College and GU-Tech</h3>
+        <p>In 2022, I graduated from TCF School and secured admission to TCF College through a merit-based scholarship, competing among 4,000+ students. In 2024, after completing my college education, Alhamdulillah, I secured admission to GU-Tech, where I completed my two-year Associate Degree in Business Administration.</p>
       </div>
       <span class="timeline-marker" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
@@ -401,34 +384,11 @@ h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-we
         <div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="Graduation" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">TCF Merit Scholarship</span></span></div>
       </div>
     </li>
-    <li class="timeline-entry">
+<li class="timeline-entry">
       <div class="timeline-card">
-        <h2>2023 · Finding My Passion</h2>
-        <p>In 2023, when I turned 16, I applied for the International Entrepreneurship Program in Singapore. And I got an opportunity to attend the first class of Banson Mah, CEO of Apex Company. He taught me the real definition of &quot;entrepreneurship&quot; with real-life examples. I realized I truly want to become an &quot;entrepreneur&quot;. To pursue this passion, in 2023, I applied for the Enterprise Challenge Pakistan and got selected for the National Level Mentorship Program of Entrepreneurship. After this program, I started meeting entrepreneurs. I started understanding &quot;process&quot; and &quot;system.&quot; Because an entrepreneur builds a system, not just a business.</p>
-      </div>
-      <span class="timeline-marker" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-      </span>
-      <div class="timeline-media">
-        <button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="/assets/generated/entrepreneurship.jpg" alt="Entrepreneurship Journey" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Entrepreneurship Journey</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/personal-growth.jpg" alt="Learning and Growth" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Learning and Growth</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/writing.jpg" alt="Mentorship Program" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Mentorship Program</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/faith.jpg" alt="Building Systems" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">Building Systems</span></span><span class="story-counter" aria-live="polite">1 / 4</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button>
-      </div>
-    </li>
-    <li class="timeline-entry">
-      <div class="timeline-card">
-        <h2>2024 · Building, Learning &amp; Writing</h2>
-        <p>In 2024, after completing my college education, Alhamdulillah, I secured admission to GU-Tech, where I completed my two-year Associate Degree in Business Administration. In 2024, I also started my own businesses and worked with other startups, so far more than 10. I spent more than three years in entrepreneurship. Along with that, I kept selecting courses in entrepreneurship and design thinking that shaped my thinking, built understanding, and concepts about real-world problem solving. And in 2024, I started writing a book, &quot;Dua, Gumaan aur Umeed&quot;, I believe the world is built around it. While writing this book I discovered myself, learning the Art to Living during this journey, and writing these experiences for you with short stories from my life.</p>
-      </div>
-      <span class="timeline-marker" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-      </span>
-      <div class="timeline-media">
-        <button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="GU-Tech and Startups" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">GU-Tech &amp; Startups</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/personal-growth.jpg" alt="Writing Dua, Gumaan aur Umeed" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Writing &amp; Entrepreneurship</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/entrepreneurship.jpg" alt="Problem Solving" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Design Thinking</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/faith.jpg" alt="Art to Living" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Art to Living</span></span><span class="story-counter" aria-live="polite">1 / 4</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button>
-      </div>
-    </li>
-    <li class="timeline-entry">
-      <div class="timeline-card">
-        <h2>Present · BBA Honors &amp; Gratitude to TCF</h2>
-        <p>Currently, I am pursuing a BBA Honors degree at Iqra University, Main Campus, on a scholarship provided by TCF. Throughout this journey, The Citizens Foundation (TCF) has played a significant role in my life. From supporting my educational expenses to providing attention, recognition, and opportunities for intellectual, spiritual, and personal growth, TCF has contributed immensely to who I am today. I am deeply grateful to The Citizens Foundation for supporting me and thousands of other students, not merely in acquiring an education, but also in pursuing our dreams and becoming true change-makers.</p>
+        <h3>BBA Honors &amp; Gratitude to TCF</h3>
+        <p>Currently, I am pursuing a BBA Honors degree at Iqra University, Main Campus, on a scholarship provided by TCF. Alhumdulillah, I am Proudly a TCF Alumni.</p>
+        <p>I am deeply grateful to The Citizens Foundation for supporting me and thousands of other students - not merely in acquiring an education, but also in pursuing our dreams and becoming true change-makers.</p>
       </div>
       <span class="timeline-marker" aria-hidden="true">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
@@ -437,10 +397,16 @@ h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-we
         <button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="Iqra University and TCF" loading="lazy" decoding="async" style="object-fit:contain;background:#000"><span class="story-caption">Iqra University &amp; TCF</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/faith.jpg" alt="Gratitude" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Change-makers</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/personal-growth.jpg" alt="Personal Growth" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="story-caption">Personal Growth</span></span><span class="story-counter" aria-live="polite">1 / 3</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button>
       </div>
     </li>
-    <li class="timeline-entry">
+<li class="timeline-entry">
       <div class="timeline-card">
-        <h2>Two Things I Learned as a Student</h2>
-        <p><strong>1. Education Is an Obligation</strong>, I would like to recall a Hadith attributed to Prophet Muhammad <bdi lang="ar" dir="rtl">صلى الله عليه وسلم</bdi>: &quot;Seeking knowledge is an obligation upon every Muslim.&quot; Regardless of whether we are men or women, seeking knowledge is essential. Education enables us to become aware, understand the world around us, make informed decisions, and strive towards a better life.<br><br><strong>2. A Woman Is a Nation Builder</strong>, My mother took a stand, persevered through difficulties, and made sacrifices to provide us with both Taleem (education) and Tarbiyat (nurturing and moral upbringing). Her efforts were not limited to educating me and my siblings. Through her commitment to our education and upbringing, she contributed to shaping the next generation. To me, this is what it means to be a nation builder: a woman who invests in the education, character, and future of generations. For girls I have created a community of being stronger to build Next generations. (Only Females)</p>
+        <h3>Two Things I Learned as a Student</h3>
+        <p><strong>1. Education Is an Obligation</strong></p>
+        <p>I would like to recall a Hadith attributed to Prophet Muhammad <bdi lang="ar" dir="rtl">ﷺ</bdi>:</p>
+        <p>&quot;Seeking knowledge is an obligation upon every Muslim.&quot;</p>
+        <p>Regardless of whether we are men or women, seeking knowledge is essential. Education enables us to become aware, understand the world around us, make informed decisions, and strive towards a better life.</p>
+        <p><strong>2. A Woman Is a Nation Builder</strong></p>
+        <p>My mother made sacrifices to provide us with both Taleem (education) and Tarbiyat (nurturing and moral upbringing). Through her commitment to our education and upbringing, she contributed to shaping the next generation.</p>
+        <p>A woman who invests in the education, character, and future of generations is a true Nation Builder.</p>
       </div>
       <span class="timeline-marker" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
@@ -449,10 +415,77 @@ h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-we
         <button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="Education and Community" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Education &amp; Community</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/faith.jpg" alt="Nation Builder" loading="lazy" decoding="async" style="object-fit:contain;background:#101010;padding-bottom:38px"><span class="story-caption">Women's Community</span></span><span class="story-counter" aria-live="polite">1 / 2</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button>
       </div>
     </li>
-    <li class="timeline-entry" id="year-2026">
+</ol></section>
+<section class="journey-group" aria-labelledby="journey-entrepreneur"><h2 class="journey-group-title" id="journey-entrepreneur">Journey of becoming an Entrepreneur</h2>
+<ol class="timeline-list">
+<li class="timeline-entry">
       <div class="timeline-card">
-        <h2>2026 · Weekly Reflections &amp; Personal Growth</h2>
-        <p>In 2026, I also started writing reflections, a weekly letter to take a pause, reflect, and help you become the best version of yourself. <a href="/#newsletter">Subscribe to the newsletter</a> for weekly reflections. Entrepreneurship is my expertise. It&#x27;s my hub. And I would love to teach you this &quot;art of being an entrepreneur&quot;.<br><br><strong>Course on &ldquo;Personal Growth&rdquo;</strong>, The lasting change begins when an individual focus on their inner selves by strengthening their belief system and making decisions that align with their values. These values shape a positive and growth-oriented mindset, which is reflected in their behavior. Positive behavior enables individuals to contribute meaningfully to society, ultimately creating a lasting impact. I design this course for those who aspire to inspire the world, are ready to discover their potential, explore their inner selves, and strive to become the best versions of themselves.</p>
+        <h3>The beginning</h3>
+        <p>It's a story. Not of being a successful entrepreneur, but of a learner becoming an entrepreneur.</p>
+        <p>It all started in 2015, when I was 9 years old. I started learning henna and earned 100 rupees for providing my services.</p>
+        <p>I didn't know the word &quot;entrepreneur&quot; at that time. But without knowing it, I had already become one.</p>
+        <p>For the next 7 years, I worked as a henna artist.</p>
+      </div>
+      <span class="timeline-marker" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>
+      </span>
+      <div class="timeline-media">
+        <div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="/assets/generated/entrepreneurship.jpg" alt="Early Entrepreneurial Journey" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Early Journey</span></span></div>
+      </div>
+    </li>
+<li class="timeline-entry">
+      <div class="timeline-card">
+        <h3>Discovering entrepreneurship</h3>
+        <p>In 2023, when I turned 16, I got an opportunity to attend a webinar that made me realize I wanted to become an &quot;entrepreneur&quot;.</p>
+        <p>In the same year, I got selected for the National Level Mentorship Program of Entrepreneurship - Enterprise Challenge Pakistan (ECP).</p>
+      </div>
+      <span class="timeline-marker" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      </span>
+      <div class="timeline-media">
+        <button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="/assets/generated/entrepreneurship.jpg" alt="Entrepreneurship Journey" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Entrepreneurship Journey</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/personal-growth.jpg" alt="Learning and Growth" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Learning and Growth</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/writing.jpg" alt="Mentorship Program" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Mentorship Program</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/faith.jpg" alt="Building Systems" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">Building Systems</span></span><span class="story-counter" aria-live="polite">1 / 4</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button>
+      </div>
+    </li>
+<li class="timeline-entry">
+      <div class="timeline-card">
+        <h3>Building businesses</h3>
+        <p>In 2024, I started my own businesses and worked with other startups. I started understanding the depth of entrepreneurship, and it truly made me realize that an entrepreneur builds a system, not just a business.</p>
+        <p>Being an entrepreneur is an art, and I would love to teach you this.</p>
+        <p><a href="/philosophy/#entrepreneurship-registration">Join my upcoming course</a></p>
+      </div>
+      <span class="timeline-marker" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      </span>
+      <div class="timeline-media">
+        <button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img class="" src="/assets/generated/education.jpg" alt="GU-Tech and Startups" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">GU-Tech &amp; Startups</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/personal-growth.jpg" alt="Writing Dua, Gumaan aur Umeed" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Writing &amp; Entrepreneurship</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/entrepreneurship.jpg" alt="Problem Solving" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Design Thinking</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/faith.jpg" alt="Art to Living" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Art to Living</span></span><span class="story-counter" aria-live="polite">1 / 4</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button>
+      </div>
+    </li>
+</ol></section>
+<section class="journey-group" aria-labelledby="journey-writer"><h2 class="journey-group-title" id="journey-writer">Journey of being a Writer</h2>
+<ol class="timeline-list">
+<li class="timeline-entry">
+      <div class="timeline-card">
+        <h3>The beginning of writing</h3>
+        <p>The journey started in childhood.</p>
+        <p>I started reading and writing in first grade. From reading stories to writing one from my imagination.</p>
+        <p>I wrote many, my mother read and said, &quot;Madiha, write a book that can stay forever, with profound knowledge and wisdom.&quot;</p>
+        <p>This line stays with me forever.</p>
+        <p>In 2024, I started writing a book, &quot;Dua, Gumaan aur Umeed&quot; - I believe the world is built around it.</p>
+        <p>While writing this book I discovered myself, learning the Art to Living during this journey.</p>
+        <p>Need prayers to complete this book.<br>May it becomes source of Khair. Ameeeen.</p>
+      </div>
+      <span class="timeline-marker" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8L2 22"/><path d="M17.5 15H9"/></svg>
+      </span>
+      <div class="timeline-media">
+        <div class="timeline-photo story-gallery"><span class="story-slide"><img class="" src="/assets/generated/writing.jpg" alt="Writing Journey" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Writing Journey</span></span></div>
+      </div>
+    </li>
+<li class="timeline-entry" id="year-2026">
+      <div class="timeline-card">
+        <h3>Weekly Reflections</h3>
+        <p>Additionally, In 2026, I started writing reflections - a weekly letter to take a pause, reflect, and help you to become the best version of yourself.</p>
+        <p><a href="/#newsletter">Subscribe to the newsletter</a></p>
       </div>
       <span class="timeline-marker" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M12 22V12"/><path d="M12 12C12 7 7 4 3 4c0 5 3 8 9 8z"/><path d="M12 12c0-5 5-8 9-8 0 5-3 8-9 8z"/></svg>
@@ -461,8 +494,8 @@ h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-we
         <button type="button" class="timeline-photo story-gallery story-stack" aria-label="Next photo"><span class="story-slide"><img src="/assets/generated/personal-growth.jpg" alt="Personal Growth Course" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Personal Growth</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/newsletter-banner.jpg" alt="Weekly Reflections" loading="lazy" decoding="async" style="object-position:50% 0%"><span class="story-caption">Weekly Reflections</span></span><span class="story-slide" hidden><img class="" src="/assets/generated/entrepreneurship.jpg" alt="Entrepreneurship" loading="lazy" decoding="async" style="object-position:50% 50%"><span class="story-caption">Entrepreneurship</span></span><span class="story-counter" aria-live="polite">1 / 3</span><span class="story-next" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-5a7 7 0 0 1 7-7h9M15 2l5 5-5 5"/></svg></span></button>
       </div>
     </li>
-  </ol>
-  <div class="closing prose"><p>I need your prayers to complete the book <em>Dua, Gumaan aur Umeed</em>. And I pray it becomes a Khair for billions of people. Ameeeen.</p><p>&ldquo;You want change, and change begins with the transformation of yourself.&rdquo;</p><p class="signature">Madiha Rasheed</p></div>
+</ol></section>
+  <div class="closing prose"><p>&ldquo;Embrace your Imperfection to be the best version of yourself.&rdquo;</p><p class="signature">Madiha Rasheed</p></div>
 </section></main><footer class="madiha-footer">
   <div class="madiha-footer__container">
     <div class="madiha-footer__grid">
@@ -479,8 +512,10 @@ h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-we
         <ul class="madiha-footer__links">
           <li><a class="madiha-footer__link" href="/">Home</a></li>
           <li><a class="madiha-footer__link" href="/about/">About</a></li>
-          <li><a class="madiha-footer__link" href="/philosophy/">My Philosophy</a></li>
-          <li><a class="madiha-footer__link" href="/articles/">Writings &amp; Blogs</a></li>
+          <li><a class="madiha-footer__link" href="/philosophy/">Courses</a></li>
+          <li><a class="madiha-footer__link" href="/articles/">Read and Reflect</a></li>
+          <li><a class="madiha-footer__link" href="/begin-your-journey/">Begin Your Journey</a></li>
+          <li><a class="madiha-footer__link" href="/#newsletter">Subscribe to Newsletter</a></li>
           <li><a class="madiha-footer__link" href="/speaker/">Public Speaking</a></li>
         </ul>
       </div>
@@ -488,6 +523,7 @@ h1 { font-family: 'Newsreader',serif; font-size: clamp(44px,6.2vw,88px); font-we
         <h2 class="madiha-footer__heading">Get in Touch</h2>
         <ul class="madiha-footer__links">
           <li><a class="madiha-footer__link" href="mailto:team@madiharasheed.com">team@madiharasheed.com</a></li>
+          <li><a class="madiha-footer__link" href="tel:+923492471307">+92 3492471307</a></li>
           <li><a class="madiha-footer__link" href="/speakerform/">Speaking Invitation</a></li>
         </ul>
         <a class="madiha-footer__social" href="https://www.linkedin.com/in/madiha-rasheed-39660b290/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Madiha Rasheed on LinkedIn">
@@ -522,6 +558,7 @@ document.addEventListener('keydown',event => { if(event.key==='Escape') { closeD
   const groups = [
     [...document.querySelectorAll('.about-hero h1, .hero-summary, .hero-photo')],
     [...document.querySelectorAll('.timeline-header .timeline-heading, .timeline-header .timeline-subtitle, .timeline-header .timeline-divider')],
+    ...[...document.querySelectorAll('.journey-group-title')].map(title => [title]),
     ...[...document.querySelectorAll('.timeline-entry')].map(entry => [...entry.querySelectorAll('.timeline-marker, .timeline-card, .timeline-media')]),
     [...document.querySelectorAll('.closing p')]
   ];
