@@ -498,23 +498,22 @@
     .help-header { opacity: 1; transform: none; transition: none; }
     .help-header .circle-mark path { stroke-dashoffset: 0; transition: none; }
   }
-  /* ---- Testimonials Carousel ("Words That Matter") ---- */
+  /* ---- Testimonials Marquee ("Words That Matter") ---- */
   .testimonials-section {
     position: relative;
     width: 100%;
-    max-width: 1320px;
-    margin: clamp(48px, 7vh, 80px) auto 0;
-    padding: 0 clamp(20px, 4vw, 48px) clamp(24px, 3vh, 36px);
+    padding: clamp(48px, 7vh, 80px) 0 clamp(28px, 4vh, 44px);
     box-sizing: border-box;
   }
   .testimonials-header {
     text-align: center;
     max-width: 620px;
-    margin: 0 auto clamp(28px, 4vh, 42px);
+    margin: 0 auto clamp(30px, 4.5vh, 46px);
+    padding: 0 clamp(20px, 4vw, 40px);
   }
   .testimonial-heading {
     font-family: 'Newsreader', serif;
-    font-size: clamp(26px, 3.2vw, 38px);
+    font-size: clamp(28px, 3.4vw, 40px);
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.015em;
@@ -529,135 +528,78 @@
     color: rgba(41, 41, 41, 0.72);
     margin: 0;
   }
-  .testimonial-carousel-shell {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
   .testimonial-strip {
     position: relative;
     width: 100%;
-    overflow-x: auto;
-    overflow-y: visible;
-    padding: 12px 4px 20px;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
+    overflow: hidden;
+    padding: 12px 0 22px;
+    cursor: grab;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, black 5%, black 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, black 5%, black 95%, transparent 100%);
     scrollbar-width: none;
     -ms-overflow-style: none;
-    cursor: grab;
-    outline: none;
-    -webkit-mask-image: linear-gradient(to right, transparent 0, black 2.5%, black 96%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, black 2.5%, black 96%, transparent 100%);
+    touch-action: pan-y;
   }
   .testimonial-strip::-webkit-scrollbar {
     display: none;
   }
-  .testimonial-strip:focus-visible {
-    outline: 2px solid var(--burgundy);
-    outline-offset: 4px;
-    border-radius: 16px;
-  }
   .testimonial-strip.dragging {
     cursor: grabbing;
-    scroll-snap-type: none;
-    scroll-behavior: auto;
-  }
-  .testimonial-strip.no-snap {
-    scroll-snap-type: none;
-    scroll-behavior: auto;
   }
   .testimonial-track {
     display: flex;
     align-items: stretch;
     gap: 24px;
-    width: 100%;
+    width: max-content;
+    will-change: transform;
   }
   .testimonial-card {
-    flex: 0 0 calc((100% - 48px) / 3.22);
-    min-width: 0;
+    flex: 0 0 380px;
     background: var(--off-white);
     border: 1px solid rgba(216, 208, 197, 0.9);
-    border-radius: 16px;
-    padding: 26px 26px 22px;
+    border-radius: 18px;
+    padding: 28px 28px 24px;
     display: flex;
     flex-direction: column;
     gap: 14px;
     box-sizing: border-box;
-    scroll-snap-align: start;
-    box-shadow: 0 8px 24px rgba(46, 20, 55, 0.05);
+    box-shadow: 0 8px 24px rgba(46, 20, 55, 0.055);
     transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
                 box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
                 border-color 0.32s ease;
     user-select: none;
     -webkit-user-select: none;
   }
-  .testimonial-card:hover,
-  .testimonial-card:focus-within {
+  .testimonial-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 16px 36px rgba(74, 35, 90, 0.11);
     border-color: rgba(194, 164, 109, 0.85);
   }
   .testimonial-quote-mark {
     font-family: 'Newsreader', serif;
-    font-size: 42px;
-    line-height: 0.7;
+    font-size: 46px;
+    line-height: 0.65;
     color: var(--burgundy);
-    opacity: 0.28;
+    opacity: 0.25;
     height: 22px;
     display: block;
     pointer-events: none;
   }
-  .testimonial-excerpt {
+  .testimonial-text {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14.5px;
-    line-height: 1.65;
+    line-height: 1.68;
     color: rgba(41, 41, 41, 0.88);
     margin: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 5;
-    line-clamp: 5;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    min-height: calc(14.5px * 1.65 * 5);
   }
-  .testimonial-read-more {
-    align-self: flex-start;
-    background: none;
-    border: 0;
-    padding: 4px 0;
-    margin: -4px 0 0;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--burgundy);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    text-decoration: underline;
-    text-decoration-color: rgba(74, 35, 90, 0.3);
-    text-underline-offset: 4px;
-    transition: color 0.2s ease, text-decoration-color 0.2s ease;
-  }
-  .testimonial-read-more:hover,
-  .testimonial-read-more:focus-visible {
-    color: var(--burgundy-dark);
-    text-decoration-color: var(--burgundy);
-    outline: none;
-  }
-  .testimonial-read-more:focus-visible {
-    outline: 2px solid var(--burgundy);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-  .testimonial-footer {
+  .testimonial-card-footer {
     margin-top: auto;
-    padding-top: 14px;
+    padding-top: 16px;
     border-top: 1px solid rgba(216, 208, 197, 0.65);
     display: flex;
     align-items: center;
     gap: 12px;
+    background: transparent;
   }
   .testimonial-avatar {
     width: 40px;
@@ -682,272 +624,47 @@
     gap: 2px;
   }
   .testimonial-card .testimonial-author {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14px;
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.3;
     color: var(--burgundy);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
   .testimonial-card .testimonial-course {
-    font-size: 12px;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12.5px;
     font-weight: 500;
     line-height: 1.3;
-    color: rgba(41, 41, 41, 0.62);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    color: rgba(41, 41, 41, 0.64);
   }
-  .testimonial-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 5;
-    width: 42px;
-    height: 42px;
-    border-radius: 999px;
-    border: 1px solid var(--taupe);
-    background: rgba(250, 248, 243, 0.96);
-    color: var(--burgundy);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 6px 18px rgba(46, 20, 55, 0.1);
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .testimonial-nav:hover,
-  .testimonial-nav:focus-visible {
-    background: var(--burgundy);
-    color: var(--off-white);
-    border-color: var(--burgundy);
-    box-shadow: 0 10px 24px rgba(74, 35, 90, 0.22);
-    transform: translateY(-50%) scale(1.05);
-    outline: none;
-  }
-  .testimonial-nav:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 2px;
-  }
-  .testimonial-nav svg {
-    width: 18px;
-    height: 18px;
-  }
-  .testimonial-prev { left: -16px; }
-  .testimonial-next { right: -16px; }
-  .testimonial-dots {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 8px;
-  }
-  .testimonial-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    border: 0;
-    padding: 0;
-    background: rgba(74, 35, 90, 0.22);
-    cursor: pointer;
-    transition: width 0.25s ease, background 0.25s ease;
-  }
-  .testimonial-dot[aria-selected="true"] {
-    width: 24px;
-    background: var(--burgundy);
-  }
-  .testimonial-dot:focus-visible {
-    outline: 2px solid var(--burgundy);
-    outline-offset: 2px;
-  }
-
-  /* Full-story Testimonial Modal (matches Certificates lightbox pattern) */
-  .testimonial-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 210;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: clamp(16px, 4vw, 40px);
-    background: rgba(24, 10, 29, 0.72);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.28s ease, visibility 0.28s ease;
-  }
-  .testimonial-modal.is-open {
-    opacity: 1;
-    visibility: visible;
-  }
-  .testimonial-modal-dialog {
-    position: relative;
-    width: 100%;
-    max-width: 620px;
-    max-height: 88vh;
-    overflow-y: auto;
-    background: var(--off-white);
-    border: 1px solid rgba(194, 164, 109, 0.55);
-    border-radius: 18px;
-    padding: clamp(26px, 4vw, 40px);
-    box-shadow: 0 28px 70px rgba(24, 10, 29, 0.35);
-    transform: translateY(16px) scale(0.97);
-    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .testimonial-modal.is-open .testimonial-modal-dialog {
-    transform: translateY(0) scale(1);
-  }
-  .testimonial-modal-close {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    width: 36px;
-    height: 36px;
-    border-radius: 999px;
-    border: 1px solid var(--taupe);
-    background: var(--off-white);
-    color: var(--near-black);
-    font-size: 22px;
-    line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  }
-  .testimonial-modal-close:hover,
-  .testimonial-modal-close:focus-visible {
-    background: var(--burgundy);
-    color: var(--off-white);
-    border-color: var(--burgundy);
-    outline: none;
-  }
-  .testimonial-modal-quote-mark {
-    font-family: 'Newsreader', serif;
-    font-size: 56px;
-    line-height: 0.7;
-    color: var(--burgundy);
-    opacity: 0.25;
-    margin-bottom: 12px;
-    display: block;
-  }
-  .testimonial-modal-text {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: clamp(15.5px, 1.8vw, 17px);
-    line-height: 1.75;
-    color: var(--near-black);
-    margin: 0 0 24px;
-  }
-  .testimonial-modal-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding-top: 18px;
-    border-top: 1px solid rgba(216, 208, 197, 0.75);
-  }
-  .testimonial-modal-author-wrap {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-  }
-  .testimonial-modal-name {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--burgundy);
-    margin: 0;
-  }
-  .testimonial-modal-role {
-    font-size: 12.5px;
-    color: rgba(41, 41, 41, 0.65);
-    margin: 2px 0 0;
-  }
-  .testimonial-modal-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-  .testimonial-modal-counter {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: #9A7B45;
-    margin-right: 4px;
-  }
-  .testimonial-modal-nav {
-    width: 34px;
-    height: 34px;
-    border-radius: 999px;
-    border: 1px solid var(--taupe);
-    background: var(--off-white);
-    color: var(--burgundy);
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  }
-  .testimonial-modal-nav:hover,
-  .testimonial-modal-nav:focus-visible {
-    background: var(--burgundy);
-    color: var(--off-white);
-    border-color: var(--burgundy);
-    outline: none;
-  }
-  body.testimonial-modal-open {
-    overflow: hidden;
-  }
-
   @media (max-width: 1024px) {
     .testimonial-track { gap: 20px; }
-    .testimonial-card { flex: 0 0 calc((100% - 20px) / 2.2); }
-    .testimonial-prev { left: 4px; }
-    .testimonial-next { right: 4px; }
+    .testimonial-card { flex-basis: 340px; padding: 26px 24px 22px; }
   }
   @media (max-width: 640px) {
-    .testimonials-section { padding: 0 16px 24px; }
     .testimonial-strip {
-      padding: 10px 2px 18px;
-      -webkit-mask-image: linear-gradient(to right, black 0, black 95%, transparent 100%);
-      mask-image: linear-gradient(to right, black 0, black 95%, transparent 100%);
+      padding: 10px 16px 20px;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, black 3%, black 97%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, black 3%, black 97%, transparent 100%);
     }
     .testimonial-track { gap: 16px; }
     .testimonial-card {
-      flex: 0 0 calc((100% - 16px) / 1.15);
+      flex: 0 0 82vw;
+      max-width: 320px;
       padding: 22px 20px 18px;
     }
-    .testimonial-nav {
-      width: 36px;
-      height: 36px;
-    }
-    .testimonial-prev { left: -6px; }
-    .testimonial-next { right: -6px; }
-    .testimonial-modal-footer {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-    .testimonial-modal-controls {
-      align-self: flex-end;
-    }
+    .testimonial-text { font-size: 14px; line-height: 1.64; }
   }
   @media (prefers-reduced-motion: reduce) {
     .testimonial-strip {
-      scroll-behavior: auto;
+      overflow-x: auto;
+      cursor: auto;
       -webkit-mask-image: none;
       mask-image: none;
+      padding-left: 20px;
+      padding-right: 20px;
     }
-    .testimonial-card,
-    .testimonial-nav,
-    .testimonial-dot,
-    .testimonial-modal,
-    .testimonial-modal-dialog {
-      transition: none !important;
-    }
+    .testimonial-card { transition: none; }
   }
 
   .help-carousel {
@@ -2700,91 +2417,76 @@ body.cert-modal-open {
         <h2 class="testimonial-heading" id="testimonials-title">Words That Matter</h2>
         <p class="testimonial-subheading">Reflections from students, mentees, peers, and collaborators</p>
       </div>
-      <div class="testimonial-carousel-shell reveal" style="transition-delay:80ms">
-        <button type="button" class="testimonial-nav testimonial-prev" id="testimonial-prev" aria-label="Previous testimonial">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <div class="testimonial-strip" id="testimonial-strip" role="region" aria-roledescription="carousel" aria-label="Testimonials carousel" tabindex="0">
-          <div class="testimonial-track" id="testimonial-track">
-            <article class="testimonial-card" data-testimonial-index="0">
-              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
-              <p class="testimonial-excerpt">“I have read Madiha’s newsletters, stories, and content. She writes deeply with research, verification and years of her own experiences, learning and teachings from ustads. So, her content is trustworthy.”</p>
-              <button type="button" class="testimonial-read-more" data-testimonial-index="0" aria-label="Read full story from Ayesha Rao">Read full story</button>
-              <footer class="testimonial-footer">
-                <div class="testimonial-avatar" aria-hidden="true">AR</div>
-                <div class="testimonial-meta">
-                  <span class="testimonial-author">Ayesha Rao</span>
-                  <span class="testimonial-course">Writing</span>
-                </div>
-              </footer>
-            </article>
-            <article class="testimonial-card" data-testimonial-index="1">
-              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
-              <p class="testimonial-excerpt">“It has been three years of learning from you, and I can honestly say your writing and teachings have changed the way I think and express myself. You don’t just teach, you make us feel seen and understood. I have grown so much in confidence, clarity, and in how I see myself because of you. Thank you for your patience, your honesty, and for always giving your best to us. I am truly grateful to you.”</p>
-              <button type="button" class="testimonial-read-more" data-testimonial-index="1" aria-label="Read full story from Eshwar Sajnani">Read full story</button>
-              <footer class="testimonial-footer">
-                <div class="testimonial-avatar" aria-hidden="true">ES</div>
-                <div class="testimonial-meta">
-                  <span class="testimonial-author">Eshwar Sajnani</span>
-                  <span class="testimonial-course">Writing</span>
-                </div>
-              </footer>
-            </article>
-            <article class="testimonial-card" data-testimonial-index="2">
-              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
-              <p class="testimonial-excerpt">“I started mentorship sessions with Madiha Rasheed in 2026. It has changed the way I see things and helped me understand myself better. The way you connect everything with Deen is honestly the best part. Through the tasks I got, I’ve reflected on myself a lot. I’m genuinely grateful for how much this has helped me grow.”</p>
-              <button type="button" class="testimonial-read-more" data-testimonial-index="2" aria-label="Read full story from Maryem Dawood">Read full story</button>
-              <footer class="testimonial-footer">
-                <div class="testimonial-avatar" aria-hidden="true">MD</div>
-                <div class="testimonial-meta">
-                  <span class="testimonial-author">Maryem Dawood</span>
-                  <span class="testimonial-course">Mentorship · Mentee</span>
-                </div>
-              </footer>
-            </article>
-            <article class="testimonial-card" data-testimonial-index="3">
-              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
-              <p class="testimonial-excerpt">“I have had the pleasure of knowing Madiha Rasheed, and I can confidently say she is an exceptionally talented, energetic, and compassionate professional. She has a remarkable ability to guide, mentor, and empower others with genuine care and dedication.”</p>
-              <button type="button" class="testimonial-read-more" data-testimonial-index="3" aria-label="Read full story from Hassan Ahmed">Read full story</button>
-              <footer class="testimonial-footer">
-                <div class="testimonial-avatar" aria-hidden="true">HA</div>
-                <div class="testimonial-meta">
-                  <span class="testimonial-author">Hassan Ahmed</span>
-                  <span class="testimonial-course">Mentorship · Mentor</span>
-                </div>
-              </footer>
-            </article>
-            <article class="testimonial-card" data-testimonial-index="4">
-              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
-              <p class="testimonial-excerpt">“Over the past year of working together, I’ve seen her professionalism, consistency, and strong sense of responsibility firsthand. She brings a thoughtful and dependable approach to work, with clear communication and a positive attitude. Her willingness to support others and go the extra mile makes working both effective and enjoyable. Her integrity clearly reflects in everything she does.”</p>
-              <button type="button" class="testimonial-read-more" data-testimonial-index="4" aria-label="Read full story from Muhammad Khan">Read full story</button>
-              <footer class="testimonial-footer">
-                <div class="testimonial-avatar" aria-hidden="true">MK</div>
-                <div class="testimonial-meta">
-                  <span class="testimonial-author">Muhammad Khan</span>
-                  <span class="testimonial-course">CEO MK Volunteers</span>
-                </div>
-              </footer>
-            </article>
-            <article class="testimonial-card" data-testimonial-index="5">
-              <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
-              <p class="testimonial-excerpt">“I have known her through journey as a TCF Ambassador. She is always willing to help and guide with sincerity and patience. Her strong understanding of businesses is truly impressive. She has a talent for sharing knowledge, motivating others, and providing valuable insights. Madiha’s dedication, collaborative nature, and passion for continuous learning make her someone I genuinely admire.”</p>
-              <button type="button" class="testimonial-read-more" data-testimonial-index="5" aria-label="Read full story from Mudassir">Read full story</button>
-              <footer class="testimonial-footer">
-                <div class="testimonial-avatar" aria-hidden="true">M</div>
-                <div class="testimonial-meta">
-                  <span class="testimonial-author">Mudassir</span>
-                  <span class="testimonial-course">TCF Alumni · Entrepreneurship</span>
-                </div>
-              </footer>
-            </article>
-          </div>
+      <div class="testimonial-strip reveal" id="testimonial-strip" role="region" aria-labelledby="testimonials-title" style="transition-delay:80ms">
+        <div class="testimonial-track" id="testimonial-track">
+          <article class="testimonial-card">
+            <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+            <p class="testimonial-text">“I have read Madiha’s newsletters, stories, and content. She writes deeply with research, verification and years of her own experiences, learning and teachings from ustads. So, her content is trustworthy.”</p>
+            <div class="testimonial-card-footer">
+              <div class="testimonial-avatar" aria-hidden="true">AR</div>
+              <div class="testimonial-meta">
+                <span class="testimonial-author">Ayesha Rao</span>
+                <span class="testimonial-course">Writing</span>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+            <p class="testimonial-text">“It has been three years of learning from you, and I can honestly say your writing and teachings have changed the way I think and express myself. You don’t just teach, you make us feel seen and understood. I have grown so much in confidence, clarity, and in how I see myself because of you. Thank you for your patience, your honesty, and for always giving your best to us. I am truly grateful to you.”</p>
+            <div class="testimonial-card-footer">
+              <div class="testimonial-avatar" aria-hidden="true">ES</div>
+              <div class="testimonial-meta">
+                <span class="testimonial-author">Eshwar Sajnani</span>
+                <span class="testimonial-course">Writing</span>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+            <p class="testimonial-text">“I started mentorship sessions with Madiha Rasheed in 2026. It has changed the way I see things and helped me understand myself better. The way you connect everything with Deen is honestly the best part. Through the tasks I got, I’ve reflected on myself a lot. I’m genuinely grateful for how much this has helped me grow.”</p>
+            <div class="testimonial-card-footer">
+              <div class="testimonial-avatar" aria-hidden="true">MD</div>
+              <div class="testimonial-meta">
+                <span class="testimonial-author">Maryem Dawood</span>
+                <span class="testimonial-course">Mentorship · Mentee</span>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+            <p class="testimonial-text">“I have had the pleasure of knowing Madiha Rasheed, and I can confidently say she is an exceptionally talented, energetic, and compassionate professional. She has a remarkable ability to guide, mentor, and empower others with genuine care and dedication.”</p>
+            <div class="testimonial-card-footer">
+              <div class="testimonial-avatar" aria-hidden="true">HA</div>
+              <div class="testimonial-meta">
+                <span class="testimonial-author">Hassan Ahmed</span>
+                <span class="testimonial-course">Mentorship · Mentor</span>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+            <p class="testimonial-text">“Over the past year of working together, I’ve seen her professionalism, consistency, and strong sense of responsibility firsthand. She brings a thoughtful and dependable approach to work, with clear communication and a positive attitude. Her willingness to support others and go the extra mile makes working both effective and enjoyable. Her integrity clearly reflects in everything she does.”</p>
+            <div class="testimonial-card-footer">
+              <div class="testimonial-avatar" aria-hidden="true">MK</div>
+              <div class="testimonial-meta">
+                <span class="testimonial-author">Muhammad Khan</span>
+                <span class="testimonial-course">CEO MK Volunteers</span>
+              </div>
+            </div>
+          </article>
+          <article class="testimonial-card">
+            <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
+            <p class="testimonial-text">“I have known her through journey as a TCF Ambassador. She is always willing to help and guide with sincerity and patience. Her strong understanding of businesses is truly impressive. She has a talent for sharing knowledge, motivating others, and providing valuable insights. Madiha’s dedication, collaborative nature, and passion for continuous learning make her someone I genuinely admire.”</p>
+            <div class="testimonial-card-footer">
+              <div class="testimonial-avatar" aria-hidden="true">M</div>
+              <div class="testimonial-meta">
+                <span class="testimonial-author">Mudassir</span>
+                <span class="testimonial-course">TCF Alumni · Entrepreneurship</span>
+              </div>
+            </div>
+          </article>
         </div>
-        <button type="button" class="testimonial-nav testimonial-next" id="testimonial-next" aria-label="Next testimonial">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
       </div>
-      <div class="testimonial-dots" id="testimonial-dots" role="tablist" aria-label="Choose a testimonial"></div>
     </section>
   </div>
   <div class="diagonal-divider" aria-hidden="true"></div>
@@ -2823,28 +2525,6 @@ body.cert-modal-open {
   <div class="speaking-fade" aria-hidden="true"></div>
 </section>
 
-
-<div class="testimonial-modal" id="testimonial-modal" role="dialog" aria-modal="true" aria-labelledby="testimonial-modal-name" aria-hidden="true">
-  <div class="testimonial-modal-dialog">
-    <button type="button" class="testimonial-modal-close" id="testimonial-modal-close" aria-label="Close testimonial">&times;</button>
-    <span class="testimonial-modal-quote-mark" aria-hidden="true">&ldquo;</span>
-    <p class="testimonial-modal-text" id="testimonial-modal-text"></p>
-    <div class="testimonial-modal-footer">
-      <div class="testimonial-modal-author-wrap">
-        <div class="testimonial-avatar" id="testimonial-modal-avatar" aria-hidden="true"></div>
-        <div>
-          <p class="testimonial-modal-name" id="testimonial-modal-name"></p>
-          <p class="testimonial-modal-role" id="testimonial-modal-role"></p>
-        </div>
-      </div>
-      <div class="testimonial-modal-controls">
-        <span class="testimonial-modal-counter" id="testimonial-modal-counter">1 / 6</span>
-        <button type="button" class="testimonial-modal-nav" id="testimonial-modal-prev" aria-label="Previous testimonial">&#8592;</button>
-        <button type="button" class="testimonial-modal-nav" id="testimonial-modal-next" aria-label="Next testimonial">&#8594;</button>
-      </div>
-    </div>
-  </div>
-</div>
 
 <div class="cert-lightbox" id="cert-lightbox" role="dialog" aria-modal="true" aria-labelledby="cert-lightbox-title" aria-hidden="true">
   <div class="cert-lightbox-dialog">
@@ -3170,350 +2850,128 @@ body.cert-modal-open {
     strip.addEventListener('touchend', onPointerUp);
   }
 
-  // Accessible Testimonials carousel with scroll-snap, prev/next arrows, dots,
-  // touch/swipe + mouse drag, keyboard navigation, autoplay (paused on hover,
-  // focus, off-screen, modal open), seamless looping, prefers-reduced-motion,
-  // and full-story modal matching the Certificates & Achievements lightbox.
+  // Smooth, continuous infinite marquee for Testimonials (matching Certificates & Achievements)
   (function () {
-    var section = document.getElementById('testimonials');
     var strip = document.getElementById('testimonial-strip');
     var track = document.getElementById('testimonial-track');
-    var prevBtn = document.getElementById('testimonial-prev');
-    var nextBtn = document.getElementById('testimonial-next');
-    var dotsWrap = document.getElementById('testimonial-dots');
-    var modal = document.getElementById('testimonial-modal');
     if (!strip || !track) return;
 
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var originalCards = Array.prototype.slice.call(track.children);
-    var total = originalCards.length;
-    if (!total) return;
+    if (reduceMotion) return;
 
-    // Collect verbatim testimonial data from original DOM nodes before cloning
-    var items = originalCards.map(function (card) {
-      return {
-        text: (card.querySelector('.testimonial-excerpt') || {}).textContent || '',
-        author: (card.querySelector('.testimonial-author') || {}).textContent || '',
-        role: (card.querySelector('.testimonial-course') || {}).textContent || '',
-        initials: (card.querySelector('.testimonial-avatar') || {}).textContent || ''
-      };
+    // Duplicate the original cards once so translating by half the track width loops seamlessly
+    var originals = Array.prototype.slice.call(track.children);
+    originals.forEach(function (card) {
+      var clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
     });
 
-    // Clone original cards once at the end for seamless infinite looping (when motion is allowed)
-    if (!reduceMotion) {
-      originalCards.forEach(function (card) {
-        var clone = card.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        clone.querySelectorAll('button, a').forEach(function (el) {
-          el.setAttribute('tabindex', '-1');
-        });
-        track.appendChild(clone);
-      });
-    }
+    var speedPxPerSec = 36; // Calm, readable right-to-left continuous pace
+    var position = 0;
+    var loopWidth = 0;
+    var hovered = false;
+    var dragging = false;
+    var inView = true;
+    var startX = 0;
+    var startPosition = 0;
+    var lastTime = null;
+    var resumeTimer = null;
 
-    // Build accessible dot indicators for real testimonials only
-    var dots = [];
-    if (dotsWrap) {
-      items.forEach(function (item, idx) {
-        var dot = document.createElement('button');
-        dot.type = 'button';
-        dot.className = 'testimonial-dot';
-        dot.setAttribute('role', 'tab');
-        dot.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
-        dot.setAttribute('aria-label', 'Show testimonial from ' + item.author);
-        dot.addEventListener('click', function () {
-          goToIndex(idx, true);
-        });
-        dotsWrap.appendChild(dot);
-        dots.push(dot);
-      });
-    }
-
-    function getStep() {
+    function measure() {
+      // Exact distance from start of first original card to start of first clone
       var first = track.children[0];
-      if (!first) return 320;
-      var style = window.getComputedStyle(track);
-      var gap = parseFloat(style.columnGap || style.gap) || 24;
-      return first.getBoundingClientRect().width + gap;
+      var firstClone = track.children[originals.length];
+      if (first && firstClone) {
+        loopWidth = firstClone.offsetLeft - first.offsetLeft;
+      } else {
+        loopWidth = track.scrollWidth / 2;
+      }
     }
 
-    function getLoopWidth() {
-      return getStep() * total;
-    }
-
-    function getActiveIndex() {
-      var step = getStep();
-      if (step <= 0) return 0;
-      return Math.round(strip.scrollLeft / step) % total;
-    }
-
-    function updateDots(index) {
-      var norm = ((index % total) + total) % total;
-      dots.forEach(function (dot, i) {
-        dot.setAttribute('aria-selected', i === norm ? 'true' : 'false');
-      });
-    }
-
-    var isWrapping = false;
-    function normalizeLoop() {
-      if (reduceMotion || isWrapping) return;
-      var loopWidth = getLoopWidth();
+    function wrap() {
       if (loopWidth <= 0) return;
-      if (strip.scrollLeft >= loopWidth) {
-        isWrapping = true;
-        strip.classList.add('no-snap');
-        strip.scrollLeft = strip.scrollLeft - loopWidth;
-        requestAnimationFrame(function () {
-          strip.classList.remove('no-snap');
-          isWrapping = false;
-        });
+      while (position <= -loopWidth) position += loopWidth;
+      while (position > 0) position -= loopWidth;
+    }
+
+    function apply() {
+      track.style.transform = 'translate3d(' + position + 'px, 0, 0)';
+    }
+
+    measure();
+    window.addEventListener('resize', measure);
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(measure);
+      ro.observe(track);
+    }
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { inView = entry.isIntersecting; });
+      }, { threshold: 0.05 });
+      io.observe(strip);
+    }
+
+    function tick(now) {
+      if (lastTime === null) lastTime = now;
+      var dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (!hovered && !dragging && inView && !document.hidden) {
+        position -= speedPxPerSec * dt;
+        wrap();
+        apply();
       }
+      requestAnimationFrame(tick);
     }
+    requestAnimationFrame(tick);
 
-    function goToIndex(idx, userTriggered) {
-      var step = getStep();
-      var targetIdx = ((idx % total) + total) % total;
-      strip.scrollTo({
-        left: targetIdx * step,
-        behavior: reduceMotion ? 'auto' : 'smooth'
-      });
-      updateDots(targetIdx);
-      if (userTriggered) restartAutoplay();
+    // Pause on hover
+    strip.addEventListener('mouseenter', function () { hovered = true; });
+    strip.addEventListener('mouseleave', function () { if (!dragging) hovered = false; });
+
+    // Manual drag & touch swipe
+    function onStart(clientX) {
+      clearTimeout(resumeTimer);
+      dragging = true;
+      startX = clientX;
+      startPosition = position;
+      strip.classList.add('dragging');
     }
-
-    function stepBy(delta, userTriggered) {
-      var step = getStep();
-      if (step <= 0) return;
-
-      if (reduceMotion) {
-        var nextIdx = ((getActiveIndex() + delta) % total + total) % total;
-        strip.scrollLeft = nextIdx * step;
-        updateDots(nextIdx);
-        return;
-      }
-
-      var loopWidth = getLoopWidth();
-      // If moving backward from the very start, jump invisibly to the cloned seam first
-      if (delta < 0 && strip.scrollLeft < step * 0.5) {
-        strip.classList.add('no-snap');
-        strip.scrollLeft = loopWidth;
-        strip.classList.remove('no-snap');
-      }
-
-      var targetLeft = strip.scrollLeft + delta * step;
-      strip.scrollTo({ left: targetLeft, behavior: 'smooth' });
-      if (userTriggered) restartAutoplay();
+    function onMove(clientX) {
+      if (!dragging) return;
+      position = startPosition + (clientX - startX);
+      wrap();
+      apply();
     }
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', function () { stepBy(-1, true); });
+    function onEnd() {
+      if (!dragging) return;
+      dragging = false;
+      strip.classList.remove('dragging');
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () {
+        lastTime = null;
+      }, 200);
     }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', function () { stepBy(1, true); });
-    }
-
-    // Scroll listener to keep dots synced & seamlessly wrap after reaching clones
-    var scrollTimer = null;
-    strip.addEventListener('scroll', function () {
-      updateDots(getActiveIndex());
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(normalizeLoop, 140);
-    }, { passive: true });
-
-    // Keyboard navigation when carousel region is focused
-    strip.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        stepBy(1, true);
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        stepBy(-1, true);
-      } else if (e.key === 'Home') {
-        e.preventDefault();
-        goToIndex(0, true);
-      } else if (e.key === 'End') {
-        e.preventDefault();
-        goToIndex(total - 1, true);
-      }
-    });
-
-    // Mouse drag support (distinguishes drag from click)
-    var isDragging = false;
-    var hasDragged = false;
-    var dragStartX = 0;
-    var dragStartScroll = 0;
 
     strip.addEventListener('mousedown', function (e) {
-      if (e.button !== 0 || e.target.closest('button')) return;
-      isDragging = true;
-      hasDragged = false;
-      dragStartX = e.clientX;
-      dragStartScroll = strip.scrollLeft;
-      strip.classList.add('dragging');
-      pausedByUser = true;
+      if (e.button !== 0) return;
+      onStart(e.clientX);
+      e.preventDefault();
     });
-    window.addEventListener('mousemove', function (e) {
-      if (!isDragging) return;
-      var dx = e.clientX - dragStartX;
-      if (Math.abs(dx) > 6) hasDragged = true;
-      strip.scrollLeft = dragStartScroll - dx;
-      if (!reduceMotion) {
-        var loopWidth = getLoopWidth();
-        if (strip.scrollLeft >= loopWidth) {
-          strip.scrollLeft -= loopWidth;
-          dragStartScroll -= loopWidth;
-        } else if (strip.scrollLeft < 0) {
-          strip.scrollLeft += loopWidth;
-          dragStartScroll += loopWidth;
-        }
-      }
-    });
-    window.addEventListener('mouseup', function () {
-      if (!isDragging) return;
-      isDragging = false;
-      strip.classList.remove('dragging');
-      // Snap gently to the nearest card
-      var step = getStep();
-      if (step > 0) {
-        var snapped = Math.round(strip.scrollLeft / step) * step;
-        strip.scrollTo({ left: snapped, behavior: reduceMotion ? 'auto' : 'smooth' });
-      }
-      setTimeout(function () {
-        hasDragged = false;
-        pausedByUser = false;
-      }, 120);
-    });
+    window.addEventListener('mousemove', function (e) { onMove(e.clientX); });
+    window.addEventListener('mouseup', onEnd);
 
-    // Touch pause/resume
-    strip.addEventListener('touchstart', function () { pausedByUser = true; }, { passive: true });
-    strip.addEventListener('touchend', function () {
-      setTimeout(function () { pausedByUser = false; }, 1200);
+    strip.addEventListener('touchstart', function (e) {
+      if (e.touches && e.touches.length) onStart(e.touches[0].clientX);
     }, { passive: true });
-
-    // Autoplay (right-to-left scrolling direction, matching Certificates & Achievements)
-    var AUTOPLAY_MS = 4500;
-    var autoplayTimer = null;
-    var isHovered = false;
-    var isFocused = false;
-    var isInView = true;
-    var isModalOpen = false;
-    var pausedByUser = false;
-
-    function shouldAutoplay() {
-      return !reduceMotion && isInView && !isHovered && !isFocused && !isModalOpen && !pausedByUser && !document.hidden;
-    }
-
-    function startAutoplay() {
-      stopAutoplay();
-      if (reduceMotion) return;
-      autoplayTimer = setInterval(function () {
-        if (shouldAutoplay()) stepBy(1, false);
-      }, AUTOPLAY_MS);
-    }
-
-    function stopAutoplay() {
-      if (autoplayTimer) {
-        clearInterval(autoplayTimer);
-        autoplayTimer = null;
-      }
-    }
-
-    function restartAutoplay() {
-      startAutoplay();
-    }
-
-    if (section) {
-      section.addEventListener('mouseenter', function () { isHovered = true; });
-      section.addEventListener('mouseleave', function () { isHovered = false; });
-      section.addEventListener('focusin', function () { isFocused = true; });
-      section.addEventListener('focusout', function (e) {
-        if (!section.contains(e.relatedTarget)) isFocused = false;
-      });
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            isInView = entry.isIntersecting;
-          });
-        }, { threshold: 0.15 });
-        io.observe(section);
-      }
-    }
-
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && shouldAutoplay()) restartAutoplay();
-    });
-
-    startAutoplay();
-
-    // Accessible Full-Story Modal (matches Certificates & Achievements lightbox)
-    if (!modal) return;
-    var modalText = document.getElementById('testimonial-modal-text');
-    var modalAvatar = document.getElementById('testimonial-modal-avatar');
-    var modalName = document.getElementById('testimonial-modal-name');
-    var modalRole = document.getElementById('testimonial-modal-role');
-    var modalCounter = document.getElementById('testimonial-modal-counter');
-    var modalClose = document.getElementById('testimonial-modal-close');
-    var modalPrev = document.getElementById('testimonial-modal-prev');
-    var modalNext = document.getElementById('testimonial-modal-next');
-    var currentModalIdx = 0;
-    var lastTrigger = null;
-
-    function renderModal(idx) {
-      currentModalIdx = ((idx % total) + total) % total;
-      var item = items[currentModalIdx];
-      modalText.textContent = item.text;
-      modalAvatar.textContent = item.initials;
-      modalName.textContent = item.author;
-      modalRole.textContent = item.role;
-      modalCounter.textContent = (currentModalIdx + 1) + ' / ' + total;
-    }
-
-    function openModal(idx, trigger) {
-      lastTrigger = trigger || document.activeElement;
-      isModalOpen = true;
-      renderModal(idx);
-      modal.classList.add('is-open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('testimonial-modal-open');
-      if (modalClose) modalClose.focus();
-    }
-
-    function closeModal() {
-      isModalOpen = false;
-      modal.classList.remove('is-open');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('testimonial-modal-open');
-      if (lastTrigger && typeof lastTrigger.focus === 'function') {
-        lastTrigger.focus();
-      }
-    }
-
-    // Event delegation so both original and cloned cards open the modal
-    track.addEventListener('click', function (e) {
-      if (hasDragged) return;
-      var btn = e.target.closest('.testimonial-read-more');
-      var card = e.target.closest('.testimonial-card');
-      if (btn) {
-        openModal(parseInt(btn.getAttribute('data-testimonial-index'), 10) || 0, btn);
-      } else if (card) {
-        openModal(parseInt(card.getAttribute('data-testimonial-index'), 10) || 0, card.querySelector('.testimonial-read-more'));
-      }
-    });
-
-    if (modalClose) modalClose.addEventListener('click', closeModal);
-    if (modalPrev) modalPrev.addEventListener('click', function () { renderModal(currentModalIdx - 1); });
-    if (modalNext) modalNext.addEventListener('click', function () { renderModal(currentModalIdx + 1); });
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (!modal.classList.contains('is-open')) return;
-      if (e.key === 'Escape') closeModal();
-      else if (e.key === 'ArrowLeft') renderModal(currentModalIdx - 1);
-      else if (e.key === 'ArrowRight') renderModal(currentModalIdx + 1);
-    });
+    strip.addEventListener('touchmove', function (e) {
+      if (e.touches && e.touches.length) onMove(e.touches[0].clientX);
+    }, { passive: true });
+    strip.addEventListener('touchend', onEnd);
+    strip.addEventListener('touchcancel', onEnd);
   })();
-
 
   // "Why Insight?" tooltip: hover works natively via CSS on desktop; this
   // adds tap-to-toggle support for touch devices, closing on an outside tap
