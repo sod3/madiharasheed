@@ -1,6 +1,51 @@
 const forms = [...document.querySelectorAll('.course-form form')];
+const sections = [...document.querySelectorAll('.course-form')];
+const registerLinks = [...document.querySelectorAll('[data-register-target]')];
 let ready = false, checking = false, botInitialized = false;
 const sending = new Set();
+
+function showRegistrationSection(targetId) {
+  const target = document.getElementById(targetId);
+  if (!target) return;
+  for (const section of sections) {
+    section.hidden = section !== target;
+  }
+  target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  const heading = target.querySelector('h2');
+  if (heading) heading.focus({ preventScroll: true });
+}
+
+for (const link of registerLinks) {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    showRegistrationSection(link.dataset.registerTarget);
+  });
+}
+
+function syncBusinessDetails(form) {
+  const group = form.querySelector('#business-details-group');
+  if (!group) return;
+  const textarea = group.querySelector('textarea[name="businessDetails"]');
+  const selected = form.querySelector('input[name="hasSmallBusiness"]:checked');
+  const show = Boolean(selected && selected.value === 'Yes');
+  group.hidden = !show;
+  if (textarea) {
+    textarea.disabled = !show;
+    if (!show) textarea.value = '';
+  }
+}
+
+for (const form of forms) {
+  const businessRadios = form.querySelectorAll('input[name="hasSmallBusiness"]');
+  for (const radio of businessRadios) {
+    radio.addEventListener('change', () => syncBusinessDetails(form));
+  }
+  form.addEventListener('reset', () => {
+    requestAnimationFrame(() => syncBusinessDetails(form));
+  });
+  syncBusinessDetails(form);
+}
+
 function updateButtons(){for(const form of forms)form.querySelector('[type=submit]').disabled=!ready||sending.has(form);}
 async function checkAvailability(){
   if(checking)return;
