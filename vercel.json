@@ -21,6 +21,16 @@
   },
   "redirects": [
     {
+      "source": "/philosophy",
+      "destination": "/courses/",
+      "permanent": true
+    },
+    {
+      "source": "/philosophy/",
+      "destination": "/courses/",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true
