@@ -1102,6 +1102,215 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--burgundy); outl
   }
 }
 </style>
+<style>
+.timeline { max-width: 1180px; margin: auto; padding: clamp(56px,7vw,96px) clamp(24px,5vw,64px) clamp(40px,6vw,72px); }
+.timeline-header { text-align: center; max-width: 720px; margin: 0 auto clamp(48px,6vw,76px); }
+.timeline-heading { font-family: 'Newsreader',serif; font-size: clamp(36px,4.8vw,58px); font-weight: 500; line-height: 1.08; letter-spacing: -.025em; color: var(--burgundy-dark); margin: 0 0 12px; }
+.timeline-subtitle { font-family: 'Newsreader',serif; font-style: italic; font-size: clamp(19px,2vw,24px); line-height: 1.35; color: var(--burgundy); margin: 0 0 20px; }
+.timeline-divider { display: block; width: 72px; height: 2px; margin: 0 auto; border-radius: 999px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.closing { margin: clamp(32px,5vw,56px) auto 0; max-width: 760px; padding: 36px clamp(20px,4vw,32px) 40px; font-size: 18px; line-height: 1.9; text-align: center; border-top: 1px solid rgba(194,164,109,0.38); }
+.closing p { margin: 0 0 24px; }
+.closing .signature { font-family: "Caveat", cursive; font-size: clamp(44px, 5vw, 60px); font-weight: 500; line-height: 1.2; color: var(--burgundy); margin-top: 32px; }
+/* ---- Journey Quote Cards ---- */
+.journey-cards {
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+}
+.journey-quote-card {
+  position: relative;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--off-white) 100%);
+  border: 1px solid rgba(194, 164, 109, 0.44);
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(46, 20, 55, 0.055);
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease;
+}
+.journey-quote-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--burgundy), var(--gold), var(--burgundy), transparent);
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
+}
+.journey-quote-card:hover,
+.journey-quote-card.is-open {
+  border-color: rgba(194, 164, 109, 0.85);
+  box-shadow: 0 18px 40px rgba(46, 20, 55, 0.11);
+}
+.journey-quote-card:hover {
+  transform: translateY(-2px);
+}
+.journey-quote-card:hover::before,
+.journey-quote-card.is-open::before {
+  opacity: 1;
+}
+.journey-quote-header {
+  display: block;
+  width: 100%;
+  padding: clamp(24px, 3.8vw, 34px) clamp(22px, 4vw, 38px);
+  background: none;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+button.journey-quote-header {
+  cursor: pointer;
+}
+button.journey-quote-header:focus-visible {
+  outline: 2px solid var(--burgundy);
+  outline-offset: -4px;
+  border-radius: 18px;
+}
+.journey-quote-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.journey-quote-meta {
+  min-width: 0;
+  flex: 1;
+}
+.journey-quote-mark {
+  display: block;
+  font-family: 'Newsreader', serif;
+  font-size: 46px;
+  line-height: 0.6;
+  color: var(--gold);
+  margin-bottom: 10px;
+  user-select: none;
+}
+.journey-quote-header h3 {
+  font-family: 'Newsreader', serif;
+  font-size: clamp(23px, 2.6vw, 30px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--burgundy-dark);
+  margin: 0 0 12px;
+}
+.journey-quote-text {
+  margin: 0;
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-size: clamp(18px, 1.9vw, 22px);
+  line-height: 1.5;
+  color: var(--burgundy);
+}
+.journey-quote-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-top: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(194, 164, 109, 0.55);
+  background: var(--off-white-alt);
+  color: var(--burgundy);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.journey-quote-toggle svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.journey-quote-card.is-open .journey-quote-toggle {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--gold-bright);
+}
+.journey-quote-card.is-open .journey-quote-toggle svg {
+  transform: rotate(180deg);
+}
+.journey-quote-hint {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.journey-quote-card.is-open .journey-quote-hint {
+  color: var(--burgundy);
+}
+.journey-quote-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
+}
+.journey-quote-card.is-open .journey-quote-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.journey-quote-body-inner {
+  overflow: hidden;
+}
+.journey-quote-content {
+  padding: 0 clamp(22px, 4vw, 38px) clamp(26px, 3.8vw, 36px);
+  border-top: 1px solid rgba(194, 164, 109, 0.32);
+  margin: 0 clamp(22px, 4vw, 38px);
+  padding-left: 0;
+  padding-right: 0;
+  padding-top: 22px;
+}
+.journey-chapter + .journey-chapter {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(194, 164, 109, 0.35);
+}
+.journey-chapter h4 {
+  font-family: 'Newsreader', serif;
+  font-size: clamp(19px, 2vw, 22px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--burgundy-dark);
+  margin: 0 0 10px;
+}
+.journey-chapter p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: rgba(41, 41, 41, 0.86);
+}
+.journey-chapter p + p {
+  margin-top: 12px;
+}
+.journey-chapter a {
+  color: var(--burgundy);
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .journey-quote-card { border-radius: 16px; }
+  .journey-quote-header { padding: 22px 20px; }
+  .journey-quote-content { margin: 0 20px; padding-top: 18px; padding-bottom: 24px; }
+  .journey-quote-toggle { width: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-quote-card, .journey-quote-card::before, .journey-quote-toggle, .journey-quote-toggle svg, .journey-quote-body {
+    transition: none !important;
+  }
+  .journey-quote-card:hover { transform: none !important; }
+}
+
+</style>
 <link rel="icon" type="image/png" href="/assets/branding/favicon.png">
 <link rel="stylesheet" href="/assets/branding/footer.css?v=1">
 <script src="/assets/branding/footer.js?v=1" defer></script>
@@ -1157,290 +1366,149 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--burgundy); outl
 </section>
 <svg class="editorial-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 C360 88 720 -8 1080 38 S1320 74 1440 44 V80 H0Z" fill="#FAF8F3"/></svg>
 
-<section class="editorial-journey" id="my-journey" aria-labelledby="journey-section-title">
-  <div class="editorial-journey__inner">
-    <header class="editorial-section-head">
-      <span class="editorial-eyebrow">Four Chapters &middot; One Story</span>
-      <h2 id="journey-section-title">My Journey</h2>
-      <p>A journey of becoming the best version</p>
-      <div class="editorial-ornament-rule" aria-hidden="true"><span></span></div>
-    </header>
-
-    <div class="chapter-accordion" role="region" aria-label="Journey chapters">
-
-      <!-- Chapter 01 — Expanded by default -->
-      <article class="chapter-item is-open" id="journey-student" data-chapter="01">
-        <div class="chapter-collapsed" inert>
-          <div class="chapter-collapsed__inner">
-            <h3 class="chapter-heading-wrap">
-              <button type="button" class="chapter-trigger" id="chapter-btn-01" aria-expanded="true" aria-controls="chapter-panel-01">
-                <span class="chapter-trigger__index">
-                  <span class="chapter-trigger__num">01</span>
-                  <span class="chapter-trigger__label">Chapter</span>
-                </span>
-                <span class="chapter-trigger__body">
-                  <span class="chapter-trigger__title">Journey to Being a Student</span>
-                  <span class="chapter-trigger__quote">&ldquo;Education enables us to become aware, understand the world around us, make informed decisions, and strive towards a better life.&rdquo;</span>
-                </span>
-                <span class="chapter-trigger__action">
-                  Explore Chapter
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-                </span>
-              </button>
-            </h3>
+<section class="timeline" id="my-journey" aria-label="My Journey: A journey of becoming the best version">
+  <header class="timeline-header">
+    <h2 class="timeline-heading">My Journey</h2>
+    <p class="timeline-subtitle">A journey of becoming the best version</p>
+    <span class="timeline-divider" aria-hidden="true"></span>
+  </header>
+  <div class="journey-cards">
+    <article class="journey-quote-card" id="journey-student">
+      <button type="button" class="journey-quote-header" aria-expanded="false" aria-controls="journey-student-panel">
+        <div class="journey-quote-top">
+          <div class="journey-quote-meta">
+            <span class="journey-quote-mark" aria-hidden="true">&ldquo;</span>
+            <h3>Journey to Being a Student</h3>
+            <blockquote class="journey-quote-text">&ldquo;Education enables us to become aware, understand the world around us, make informed decisions, and strive towards a better life.&rdquo;</blockquote>
+            <span class="journey-quote-hint">Read full journey</span>
           </div>
+          <span class="journey-quote-toggle" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
         </div>
-        <div class="chapter-panel" id="chapter-panel-01" role="region" aria-labelledby="chapter-btn-01" aria-hidden="false">
-          <div class="chapter-panel__inner">
-            <div class="chapter-spread">
-              <button type="button" class="chapter-cover" aria-expanded="true" aria-controls="chapter-panel-01" aria-label="Collapse Chapter 01: Journey to Being a Student">
-                <span class="chapter-cover__top">
-                  <span class="chapter-cover__kicker">Chapter 01</span>
-                  <span class="chapter-cover__emblem" aria-hidden="true">
-                    <svg viewBox="0 0 64 64"><path d="M32 22c-6-5-14-6-22-4v28c8-2 16-1 22 4 6-5 14-6 22-4V18c-8-2-16-1-22 4z"/><path d="M32 22v28"/><path d="M32 10v5"/><path d="M21 12l3 4"/><path d="M43 12l-3 4"/></svg>
-                  </span>
-                </span>
-                <span class="chapter-cover__middle">
-                  <span class="chapter-cover__num" aria-hidden="true">01</span>
-                  <span class="chapter-cover__title">Journey to Being a Student</span>
-                  <span class="chapter-cover__quote">&ldquo;Education enables us to become aware, understand the world around us, make informed decisions, and strive towards a better life.&rdquo;</span>
-                </span>
-                <span class="chapter-cover__bottom">
-                  <span class="chapter-cover__close">
-                    Close Chapter
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
-                  </span>
-                </span>
-              </button>
-              <div class="chapter-prose">
-                <span class="chapter-prose__eyebrow">The Complete Story</span>
-                <div class="chapter-section">
-                  <h4>Early education</h4>
-                  <p>I am Madiha Rasheed, born in June 2007 in a small town called Umer Mangle Goth, Karachi. I began my schooling at a private school in 2009.</p>
-                  <p>In 2011, I continued my education at The Citizens Foundation (TCF) school.</p>
-                </div>
-                <div class="chapter-section">
-                  <h4>TCF School, College and GU-Tech</h4>
-                  <p>In 2022, I graduated from TCF School and secured admission to TCF College through a merit-based scholarship, competing among 4,000+ students. In 2024, after completing my college education, Alhamdulillah, I secured admission to GU-Tech, where I completed my two-year Associate Degree in Business Administration.</p>
-                </div>
-                <div class="chapter-section">
-                  <h4>BBA Honors &amp; Gratitude to TCF</h4>
-                  <p>Currently, I am pursuing a BBA Honors degree at Iqra University, Main Campus, on a scholarship provided by TCF. Alhumdulillah, I am Proudly a TCF Alumni.</p>
-                  <p>I am deeply grateful to The Citizens Foundation for supporting me and thousands of other students - not merely in acquiring an education, but also in pursuing our dreams and becoming true change-makers.</p>
-                </div>
-                <div class="chapter-section">
-                  <h4>Two Things I Learned as a Student</h4>
-                  <p><strong class="chapter-lesson-heading">1. Education Is an Obligation</strong></p>
-                  <p>I would like to recall a Hadith attributed to Prophet Muhammad <bdi lang="ar" dir="rtl">ﷺ</bdi>:</p>
-                  <p class="chapter-hadith">&quot;Seeking knowledge is an obligation upon every Muslim.&quot;</p>
-                  <p>Regardless of whether we are men or women, seeking knowledge is essential. Education enables us to become aware, understand the world around us, make informed decisions, and strive towards a better life.</p>
-                  <p><strong class="chapter-lesson-heading">2. A Woman Is a Nation Builder</strong></p>
-                  <p>My mother made sacrifices to provide us with both Taleem (education) and Tarbiyat (nurturing and moral upbringing). Through her commitment to our education and upbringing, she contributed to shaping the next generation.</p>
-                  <p>A woman who invests in the education, character, and future of generations is a true Nation Builder.</p>
-                </div>
-              </div>
+      </button>
+      <div class="journey-quote-body" id="journey-student-panel" aria-hidden="true">
+        <div class="journey-quote-body-inner">
+          <div class="journey-quote-content">
+            <div class="journey-chapter">
+              <h4>Early education</h4>
+              <p>I am Madiha Rasheed, born in June 2007 in a small town called Umer Mangle Goth, Karachi. I began my schooling at a private school in 2009.</p>
+              <p>In 2011, I continued my education at The Citizens Foundation (TCF) school.</p>
+            </div>
+            <div class="journey-chapter">
+              <h4>TCF School, College and GU-Tech</h4>
+              <p>In 2022, I graduated from TCF School and secured admission to TCF College through a merit-based scholarship, competing among 4,000+ students. In 2024, after completing my college education, Alhamdulillah, I secured admission to GU-Tech, where I completed my two-year Associate Degree in Business Administration.</p>
+            </div>
+            <div class="journey-chapter">
+              <h4>BBA Honors &amp; Gratitude to TCF</h4>
+              <p>Currently, I am pursuing a BBA Honors degree at Iqra University, Main Campus, on a scholarship provided by TCF. Alhumdulillah, I am Proudly a TCF Alumni.</p>
+              <p>I am deeply grateful to The Citizens Foundation for supporting me and thousands of other students - not merely in acquiring an education, but also in pursuing our dreams and becoming true change-makers.</p>
+            </div>
+            <div class="journey-chapter">
+              <h4>Two Things I Learned as a Student</h4>
+              <p><strong>1. Education Is an Obligation</strong></p>
+              <p>I would like to recall a Hadith attributed to Prophet Muhammad <bdi lang="ar" dir="rtl">ﷺ</bdi>:</p>
+              <p>&quot;Seeking knowledge is an obligation upon every Muslim.&quot;</p>
+              <p>Regardless of whether we are men or women, seeking knowledge is essential. Education enables us to become aware, understand the world around us, make informed decisions, and strive towards a better life.</p>
+              <p><strong>2. A Woman Is a Nation Builder</strong></p>
+              <p>My mother made sacrifices to provide us with both Taleem (education) and Tarbiyat (nurturing and moral upbringing). Through her commitment to our education and upbringing, she contributed to shaping the next generation.</p>
+              <p>A woman who invests in the education, character, and future of generations is a true Nation Builder.</p>
             </div>
           </div>
         </div>
-      </article>
+      </div>
+    </article>
 
-      <!-- Chapter 02 -->
-      <article class="chapter-item" id="journey-entrepreneur" data-chapter="02">
-        <div class="chapter-collapsed">
-          <div class="chapter-collapsed__inner">
-            <h3 class="chapter-heading-wrap">
-              <button type="button" class="chapter-trigger" id="chapter-btn-02" aria-expanded="false" aria-controls="chapter-panel-02">
-                <span class="chapter-trigger__index">
-                  <span class="chapter-trigger__num">02</span>
-                  <span class="chapter-trigger__label">Chapter</span>
-                </span>
-                <span class="chapter-trigger__body">
-                  <span class="chapter-trigger__title">Journey of Becoming an Entrepreneur</span>
-                  <span class="chapter-trigger__quote">&ldquo;It's a story. Not of being a successful entrepreneur, but of a learner becoming an entrepreneur.&rdquo;</span>
-                </span>
-                <span class="chapter-trigger__action">
-                  Explore Chapter
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-                </span>
-              </button>
-            </h3>
+    <article class="journey-quote-card" id="journey-entrepreneur">
+      <button type="button" class="journey-quote-header" aria-expanded="false" aria-controls="journey-entrepreneur-panel">
+        <div class="journey-quote-top">
+          <div class="journey-quote-meta">
+            <span class="journey-quote-mark" aria-hidden="true">&ldquo;</span>
+            <h3>Journey of Becoming an Entrepreneur</h3>
+            <blockquote class="journey-quote-text">&ldquo;It's a story. Not of being a successful entrepreneur, but of a learner becoming an entrepreneur.&rdquo;</blockquote>
+            <span class="journey-quote-hint">Read full journey</span>
           </div>
+          <span class="journey-quote-toggle" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
         </div>
-        <div class="chapter-panel" id="chapter-panel-02" role="region" aria-labelledby="chapter-btn-02" aria-hidden="true" inert>
-          <div class="chapter-panel__inner">
-            <div class="chapter-spread">
-              <button type="button" class="chapter-cover" aria-expanded="false" aria-controls="chapter-panel-02" aria-label="Collapse Chapter 02: Journey of Becoming an Entrepreneur">
-                <span class="chapter-cover__top">
-                  <span class="chapter-cover__kicker">Chapter 02</span>
-                  <span class="chapter-cover__emblem" aria-hidden="true">
-                    <svg viewBox="0 0 64 64"><circle cx="32" cy="14" r="3.5"/><path d="M32 17.5L18 52"/><path d="M32 17.5L46 52"/><path d="M22 38a14 14 0 0 0 20 0"/><path d="M32 8v2.5"/><path d="M12 52h40"/></svg>
-                  </span>
-                </span>
-                <span class="chapter-cover__middle">
-                  <span class="chapter-cover__num" aria-hidden="true">02</span>
-                  <span class="chapter-cover__title">Journey of Becoming an Entrepreneur</span>
-                  <span class="chapter-cover__quote">&ldquo;It's a story. Not of being a successful entrepreneur, but of a learner becoming an entrepreneur.&rdquo;</span>
-                </span>
-                <span class="chapter-cover__bottom">
-                  <span class="chapter-cover__close">
-                    Close Chapter
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
-                  </span>
-                </span>
-              </button>
-              <div class="chapter-prose">
-                <span class="chapter-prose__eyebrow">The Complete Story</span>
-                <div class="chapter-section">
-                  <h4>The beginning</h4>
-                  <p>It's a story. Not of being a successful entrepreneur, but of a learner becoming an entrepreneur.</p>
-                  <p>It all started in 2015, when I was 9 years old. I started learning henna and earned 100 rupees for providing my services.</p>
-                  <p>I didn't know the word &quot;entrepreneur&quot; at that time. But without knowing it, I had already become one.</p>
-                  <p>For the next 7 years, I worked as a henna artist.</p>
-                </div>
-                <div class="chapter-section">
-                  <h4>Discovering entrepreneurship</h4>
-                  <p>In 2023, when I turned 16, I got an opportunity to attend a webinar that made me realize I wanted to become an &quot;entrepreneur&quot;.</p>
-                  <p>In the same year, I got selected for the National Level Mentorship Program of Entrepreneurship - Enterprise Challenge Pakistan (ECP).</p>
-                </div>
-                <div class="chapter-section">
-                  <h4>Building businesses</h4>
-                  <p>In 2024, I started my own businesses and worked with other startups. I started understanding the depth of entrepreneurship, and it truly made me realize that an entrepreneur builds a system, not just a business.</p>
-                  <p>Being an entrepreneur is an art, and I would love to teach you this.</p>
-                  <p><a class="chapter-inline-link" href="/courses/#entrepreneurship-registration">Join my upcoming course <span aria-hidden="true">&rarr;</span></a></p>
-                </div>
-              </div>
+      </button>
+      <div class="journey-quote-body" id="journey-entrepreneur-panel" aria-hidden="true">
+        <div class="journey-quote-body-inner">
+          <div class="journey-quote-content">
+            <div class="journey-chapter">
+              <h4>The beginning</h4>
+              <p>It's a story. Not of being a successful entrepreneur, but of a learner becoming an entrepreneur.</p>
+              <p>It all started in 2015, when I was 9 years old. I started learning henna and earned 100 rupees for providing my services.</p>
+              <p>I didn't know the word &quot;entrepreneur&quot; at that time. But without knowing it, I had already become one.</p>
+              <p>For the next 7 years, I worked as a henna artist.</p>
+            </div>
+            <div class="journey-chapter">
+              <h4>Discovering entrepreneurship</h4>
+              <p>In 2023, when I turned 16, I got an opportunity to attend a webinar that made me realize I wanted to become an &quot;entrepreneur&quot;.</p>
+              <p>In the same year, I got selected for the National Level Mentorship Program of Entrepreneurship - Enterprise Challenge Pakistan (ECP).</p>
+            </div>
+            <div class="journey-chapter">
+              <h4>Building businesses</h4>
+              <p>In 2024, I started my own businesses and worked with other startups. I started understanding the depth of entrepreneurship, and it truly made me realize that an entrepreneur builds a system, not just a business.</p>
+              <p>Being an entrepreneur is an art, and I would love to teach you this.</p>
+              <p><a href="/courses/#entrepreneurship-registration">Join my upcoming course</a></p>
             </div>
           </div>
         </div>
-      </article>
+      </div>
+    </article>
 
-      <!-- Chapter 03 -->
-      <article class="chapter-item" id="journey-writer" data-chapter="03">
-        <div class="chapter-collapsed">
-          <div class="chapter-collapsed__inner">
-            <h3 class="chapter-heading-wrap">
-              <button type="button" class="chapter-trigger" id="chapter-btn-03" aria-expanded="false" aria-controls="chapter-panel-03">
-                <span class="chapter-trigger__index">
-                  <span class="chapter-trigger__num">03</span>
-                  <span class="chapter-trigger__label">Chapter</span>
-                </span>
-                <span class="chapter-trigger__body">
-                  <span class="chapter-trigger__title">Journey of Being a Writer</span>
-                  <span class="chapter-trigger__quote">&ldquo;Write a book that can stay forever with profound Knowledge and wisdom.&rdquo;</span>
-                </span>
-                <span class="chapter-trigger__action">
-                  Explore Chapter
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-                </span>
-              </button>
-            </h3>
+    <article class="journey-quote-card" id="journey-writer">
+      <button type="button" class="journey-quote-header" aria-expanded="false" aria-controls="journey-writer-panel">
+        <div class="journey-quote-top">
+          <div class="journey-quote-meta">
+            <span class="journey-quote-mark" aria-hidden="true">&ldquo;</span>
+            <h3>Journey of Being a Writer</h3>
+            <blockquote class="journey-quote-text">&ldquo;Write a book that can stay forever with profound Knowledge and wisdom.&rdquo;</blockquote>
+            <span class="journey-quote-hint">Read full journey</span>
           </div>
+          <span class="journey-quote-toggle" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
         </div>
-        <div class="chapter-panel" id="chapter-panel-03" role="region" aria-labelledby="chapter-btn-03" aria-hidden="true" inert>
-          <div class="chapter-panel__inner">
-            <div class="chapter-spread">
-              <button type="button" class="chapter-cover" aria-expanded="false" aria-controls="chapter-panel-03" aria-label="Collapse Chapter 03: Journey of Being a Writer">
-                <span class="chapter-cover__top">
-                  <span class="chapter-cover__kicker">Chapter 03</span>
-                  <span class="chapter-cover__emblem" aria-hidden="true">
-                    <svg viewBox="0 0 64 64"><path d="M44 10l10 10-8 8-10-10z"/><path d="M36 18L19 29l-7 21 21-7 11-17"/><path d="M12 50l14-14"/><circle cx="28" cy="34" r="2.2"/><path d="M12 54c10-2 22 4 38-3"/></svg>
-                  </span>
-                </span>
-                <span class="chapter-cover__middle">
-                  <span class="chapter-cover__num" aria-hidden="true">03</span>
-                  <span class="chapter-cover__title">Journey of Being a Writer</span>
-                  <span class="chapter-cover__quote">&ldquo;Write a book that can stay forever with profound Knowledge and wisdom.&rdquo;</span>
-                </span>
-                <span class="chapter-cover__bottom">
-                  <span class="chapter-cover__close">
-                    Close Chapter
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
-                  </span>
-                </span>
-              </button>
-              <div class="chapter-prose">
-                <span class="chapter-prose__eyebrow">The Complete Story</span>
-                <div class="chapter-section">
-                  <h4>The beginning of writing</h4>
-                  <p>The journey started in childhood.</p>
-                  <p>I started reading and writing in first grade. From reading stories to writing one from my imagination.</p>
-                  <p>I wrote many, my mother read and said, &quot;Madiha, write a book that can stay forever, with profound knowledge and wisdom.&quot;</p>
-                  <p>This line stays with me forever.</p>
-                  <p>In 2024, I started writing a book, &quot;Dua, Gumaan aur Umeed&quot; - I believe the world is built around it.</p>
-                  <p>While writing this book I discovered myself, learning the Art to Living during this journey.</p>
-                  <p>Need prayers to complete this book.<br>May it becomes source of Khair. Ameeeen.</p>
-                </div>
-                <div class="chapter-section" id="year-2026">
-                  <h4>Weekly Reflections</h4>
-                  <p>Additionally, In 2026, I started writing reflections - a weekly letter to take a pause, reflect, and help you to become the best version of yourself.</p>
-                  <p><a class="chapter-inline-link" href="/#newsletter">Subscribe to the newsletter <span aria-hidden="true">&rarr;</span></a></p>
-                </div>
-              </div>
+      </button>
+      <div class="journey-quote-body" id="journey-writer-panel" aria-hidden="true">
+        <div class="journey-quote-body-inner">
+          <div class="journey-quote-content">
+            <div class="journey-chapter">
+              <h4>The beginning of writing</h4>
+              <p>The journey started in childhood.</p>
+              <p>I started reading and writing in first grade. From reading stories to writing one from my imagination.</p>
+              <p>I wrote many, my mother read and said, &quot;Madiha, write a book that can stay forever, with profound knowledge and wisdom.&quot;</p>
+              <p>This line stays with me forever.</p>
+              <p>In 2024, I started writing a book, &quot;Dua, Gumaan aur Umeed&quot; - I believe the world is built around it.</p>
+              <p>While writing this book I discovered myself, learning the Art to Living during this journey.</p>
+              <p>Need prayers to complete this book.<br>May it becomes source of Khair. Ameeeen.</p>
+            </div>
+            <div class="journey-chapter" id="year-2026">
+              <h4>Weekly Reflections</h4>
+              <p>Additionally, In 2026, I started writing reflections - a weekly letter to take a pause, reflect, and help you to become the best version of yourself.</p>
+              <p><a href="/#newsletter">Subscribe to the newsletter</a></p>
             </div>
           </div>
         </div>
-      </article>
+      </div>
+    </article>
 
-      <!-- Chapter 04 -->
-      <article class="chapter-item" id="journey-quran" data-chapter="04">
-        <div class="chapter-collapsed">
-          <div class="chapter-collapsed__inner">
-            <h3 class="chapter-heading-wrap">
-              <button type="button" class="chapter-trigger" id="chapter-btn-04" aria-expanded="false" aria-controls="chapter-panel-04">
-                <span class="chapter-trigger__index">
-                  <span class="chapter-trigger__num">04</span>
-                  <span class="chapter-trigger__label">Chapter</span>
-                </span>
-                <span class="chapter-trigger__body">
-                  <span class="chapter-trigger__title">Journey as a Quran Student</span>
-                  <span class="chapter-trigger__quote">&ldquo;It is our primary responsibility to learn Deen, as Deen is a complete way of life for us.&rdquo;</span>
-                </span>
-                <span class="chapter-trigger__action">
-                  Explore Chapter
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-                </span>
-              </button>
-            </h3>
+    <article class="journey-quote-card" id="journey-quran">
+      <div class="journey-quote-header">
+        <div class="journey-quote-top">
+          <div class="journey-quote-meta">
+            <span class="journey-quote-mark" aria-hidden="true">&ldquo;</span>
+            <h3>Journey as a Quran Student</h3>
+            <blockquote class="journey-quote-text">&ldquo;It is our primary responsibility to learn Deen, as Deen is a complete way of life for us.&rdquo;</blockquote>
           </div>
         </div>
-        <div class="chapter-panel" id="chapter-panel-04" role="region" aria-labelledby="chapter-btn-04" aria-hidden="true" inert>
-          <div class="chapter-panel__inner">
-            <div class="chapter-spread">
-              <button type="button" class="chapter-cover" aria-expanded="false" aria-controls="chapter-panel-04" aria-label="Collapse Chapter 04: Journey as a Quran Student">
-                <span class="chapter-cover__top">
-                  <span class="chapter-cover__kicker">Chapter 04</span>
-                  <span class="chapter-cover__emblem" aria-hidden="true">
-                    <svg viewBox="0 0 64 64"><path d="M14 54V32c0-10 8-17 18-22 10 5 18 12 18 22v22"/><path d="M10 54h44"/><path d="M32 10v14"/><path d="M27 28h10l2 9a7 7 0 0 1-14 0z"/><path d="M32 44v4"/></svg>
-                  </span>
-                </span>
-                <span class="chapter-cover__middle">
-                  <span class="chapter-cover__num" aria-hidden="true">04</span>
-                  <span class="chapter-cover__title">Journey as a Quran Student</span>
-                  <span class="chapter-cover__quote">&ldquo;It is our primary responsibility to learn Deen, as Deen is a complete way of life for us.&rdquo;</span>
-                </span>
-                <span class="chapter-cover__bottom">
-                  <span class="chapter-cover__close">
-                    Close Chapter
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
-                  </span>
-                </span>
-              </button>
-              <div class="chapter-prose">
-                <span class="chapter-prose__eyebrow">Chapter Reflection</span>
-                <div class="chapter-placeholder">
-                  <p class="chapter-placeholder__quote">&ldquo;It is our primary responsibility to learn Deen, as Deen is a complete way of life for us.&rdquo;</p>
-                  <p class="chapter-placeholder__note">The full story for this chapter will be added soon.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="closing prose"><p>&ldquo;Embrace your Imperfection to be the best version of yourself.&rdquo;</p><p class="signature">Madiha Rasheed</p></div>
+      </div>
+    </article>
   </div>
+  <div class="closing prose"><p>&ldquo;Embrace your Imperfection to be the best version of yourself.&rdquo;</p><p class="signature">Madiha Rasheed</p></div>
 </section></main><footer class="madiha-footer">
   <div class="madiha-footer__container">
     <div class="madiha-footer__grid">
@@ -1501,8 +1569,8 @@ document.addEventListener('keydown',event => { if(event.key==='Escape') { closeD
   }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
   const groups = [
     [...document.querySelectorAll('.editorial-hero__copy, .editorial-visual')],
-    [...document.querySelectorAll('.editorial-section-head')],
-    ...[...document.querySelectorAll('.chapter-item')].map(item => [item]),
+    [...document.querySelectorAll('.timeline-header .timeline-heading, .timeline-header .timeline-subtitle, .timeline-header .timeline-divider')],
+    ...[...document.querySelectorAll('.journey-quote-card')].map(card => [card]),
     [...document.querySelectorAll('.closing p')]
   ];
   const targets = groups.flat();
@@ -1536,118 +1604,17 @@ document.addEventListener('keydown',event => { if(event.key==='Escape') { closeD
   }
 </script>
 <script>
-(function () {
-  const items = [...document.querySelectorAll('.chapter-item')];
-  if (!items.length) return;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  function setItemState(item, open) {
-    const collapsed = item.querySelector('.chapter-collapsed');
-    const trigger = item.querySelector('.chapter-trigger');
-    const panel = item.querySelector('.chapter-panel');
-    const cover = item.querySelector('.chapter-cover');
-
-    item.classList.toggle('is-open', open);
-    if (trigger) trigger.setAttribute('aria-expanded', String(open));
-    if (cover) cover.setAttribute('aria-expanded', String(open));
-    if (panel) {
-      panel.setAttribute('aria-hidden', String(!open));
-      if (open) {
-        panel.removeAttribute('inert');
-      } else {
-        panel.setAttribute('inert', '');
-      }
-    }
-    if (collapsed) {
-      if (open) {
-        collapsed.setAttribute('inert', '');
-      } else {
-        collapsed.removeAttribute('inert');
-      }
-    }
-  }
-
-  function openChapter(target, { focusTarget = false, scroll = false } = {}) {
-    items.forEach(item => setItemState(item, item === target));
-    if (scroll) {
-      const doScroll = () => {
-        const rect = target.getBoundingClientRect();
-        const headerOffset = 92;
-        if (rect.top < headerOffset || rect.top > window.innerHeight * 0.55) {
-          target.scrollIntoView({
-            behavior: reducedMotion.matches ? 'auto' : 'smooth',
-            block: 'start'
-          });
-        }
-      };
-      // Wait one frame after state change so collapsed siblings settle before measuring.
-      requestAnimationFrame(() => setTimeout(doScroll, reducedMotion.matches ? 0 : 120));
-    }
-    if (focusTarget) {
-      const cover = target.querySelector('.chapter-cover');
-      if (cover) cover.focus({ preventScroll: true });
-    }
-  }
-
-  function closeChapter(target, { focusTarget = false } = {}) {
-    setItemState(target, false);
-    if (focusTarget) {
-      const trigger = target.querySelector('.chapter-trigger');
-      if (trigger) trigger.focus({ preventScroll: true });
-    }
-  }
-
-  items.forEach((item, index) => {
-    const trigger = item.querySelector('.chapter-trigger');
-    const cover = item.querySelector('.chapter-cover');
-
-    if (trigger) {
-      trigger.addEventListener('click', event => {
-        const viaKeyboard = event.detail === 0;
-        openChapter(item, { focusTarget: viaKeyboard, scroll: true });
-      });
-      trigger.addEventListener('keydown', event => moveFocus(event, index));
-    }
-
-    if (cover) {
-      cover.addEventListener('click', event => {
-        const viaKeyboard = event.detail === 0;
-        closeChapter(item, { focusTarget: viaKeyboard });
-      });
-      cover.addEventListener('keydown', event => moveFocus(event, index));
-    }
+document.querySelectorAll('button.journey-quote-header').forEach(trigger => {
+  const card = trigger.closest('.journey-quote-card');
+  const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+  const hint = trigger.querySelector('.journey-quote-hint');
+  trigger.addEventListener('click', () => {
+    const opening = !card.classList.contains('is-open');
+    card.classList.toggle('is-open', opening);
+    trigger.setAttribute('aria-expanded', String(opening));
+    if (panel) panel.setAttribute('aria-hidden', String(!opening));
+    if (hint) hint.textContent = opening ? 'Show less' : 'Read full journey';
   });
-
-  function moveFocus(event, index) {
-    let nextIndex = -1;
-    if (event.key === 'ArrowDown') nextIndex = (index + 1) % items.length;
-    else if (event.key === 'ArrowUp') nextIndex = (index - 1 + items.length) % items.length;
-    else if (event.key === 'Home') nextIndex = 0;
-    else if (event.key === 'End') nextIndex = items.length - 1;
-    if (nextIndex === -1) return;
-    event.preventDefault();
-    const targetItem = items[nextIndex];
-    const focusEl = targetItem.classList.contains('is-open')
-      ? targetItem.querySelector('.chapter-cover')
-      : targetItem.querySelector('.chapter-trigger');
-    if (focusEl) focusEl.focus();
-  }
-
-  function syncFromHash() {
-    const id = decodeURIComponent(window.location.hash.slice(1));
-    if (!id) return;
-    const anchor = document.getElementById(id);
-    if (!anchor) return;
-    const chapter = anchor.closest('.chapter-item');
-    if (chapter) {
-      openChapter(chapter, { scroll: false });
-      requestAnimationFrame(() => anchor.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' }));
-    }
-  }
-
-  syncFromHash();
-  window.addEventListener('hashchange', syncFromHash);
-})();
 </script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"33a21088b60c40adab962601084dde46","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 <!-- Mirrored from https://doctordaanish.com/about/ by HTTrack Website Copier/3.x [XR&CO], Sun, 20 Dec 2026 08:58:30 GMT -->
