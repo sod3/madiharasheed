@@ -1,4 +1,15 @@
 const form=document.getElementById('mentorship-form');
+const registrationSection=document.getElementById('mentorship-registration');
+const registrationTrigger=document.querySelector('[data-mentorship-trigger]');
+if(registrationTrigger&&registrationSection){
+ registrationTrigger.addEventListener('click',e=>{
+  e.preventDefault();
+  registrationSection.hidden=false;
+  registrationSection.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  const heading=registrationSection.querySelector('#registration-title');
+  if(heading)heading.focus({preventScroll:true});
+ });
+}
 const prices={'1':1500,'3':4500,'6':7000,'9':10000,'12':12000};
 const button=form.querySelector('button'), status=form.querySelector('[role=status]');
 const select=form.elements.sessions, file=form.elements.payment;
