@@ -9,7 +9,7 @@
 <title>Madiha Rasheed</title>
 <link rel="preconnect" href="https://fonts.googleapis.com/">
 <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
   :root {
     --burgundy: #4A235A;
@@ -269,6 +269,36 @@
     opacity: 1;
     text-shadow: 0 1px 6px rgba(0,0,0,0.35);
   }
+  .hero-bismillah {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 clamp(14px, 2vw, 22px);
+    font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+    font-weight: 400;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.75;
+    letter-spacing: 0;
+    color: var(--gold-bright);
+    text-shadow: 0 2px 14px rgba(46, 20, 55, 0.58), 0 1px 4px rgba(0, 0, 0, 0.48);
+    text-rendering: optimizeLegibility;
+  }
+  .hero-bismillah span {
+    display: block;
+    direction: rtl;
+    unicode-bidi: isolate;
+  }
+  .hero-bismillah::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 1px;
+    margin-top: 6px;
+    background: linear-gradient(90deg, rgba(228, 199, 135, 0.78) 0%, rgba(194, 164, 109, 0.22) 100%);
+    border-radius: 999px;
+  }
   .hero h1 {
     font-family: 'Newsreader', serif;
     font-weight: 500;
@@ -356,6 +386,7 @@
     .nav-toggle { display: block; }
     .hero { height: 100vh; min-height: 640px; }
     .hero-content { padding-bottom: 64px; }
+    .hero-bismillah { font-size: clamp(22px, 6.2vw, 28px); margin-bottom: 12px; }
   }
 
   /* Touch devices: hover doesn't apply, dropdown opens via .open class on tap */
@@ -2111,6 +2142,7 @@ body.cert-modal-open {
     <source src="/assets/hero-writing-desktop-v3.webm" type="video/webm">
   </video>
   <div class="hero-content">
+    <p class="hero-bismillah reveal" aria-label="Bismillah-ir-Rahman-ir-Rahim"><span lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span></p>
     <h1 class="reveal">Madiha Rasheed</h1>
     <p class="hero-roles reveal" style="transition-delay:60ms"><span>Writer</span><span class="role-dot" aria-hidden="true">&middot;</span><span>Educator</span><span class="role-dot" aria-hidden="true">&middot;</span><span>Entrepreneur</span></p>
     <p class="subhead reveal" style="transition-delay:100ms">I believe in Faith, Growth and Community altogether. I’m a storyteller who aspires to nurture souls through heartfelt words and meaningful stories, believing in embracing our imperfections to become the best version of ourselves.</p>
