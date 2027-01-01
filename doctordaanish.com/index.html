@@ -345,6 +345,19 @@
     transform: translateY(-2px);
     box-shadow: 0 10px 24px rgba(194, 164, 109, 0.45);
   }
+  .btn-journey {
+    flex-direction: column;
+    gap: 2px;
+    padding: 13px 32px;
+    line-height: 1.2;
+  }
+  .btn-journey-sub {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--burgundy);
+    line-height: 1.2;
+  }
   .btn-secondary {
     background: transparent;
     color: var(--off-white);
@@ -2147,7 +2160,10 @@ body.cert-modal-open {
     <p class="hero-roles reveal" style="transition-delay:60ms"><span>Writer</span><span class="role-dot" aria-hidden="true">&middot;</span><span>Educator</span><span class="role-dot" aria-hidden="true">&middot;</span><span>Entrepreneur</span></p>
     <p class="subhead reveal" style="transition-delay:100ms">I believe in Faith, Growth and Community altogether. I’m a storyteller who aspires to nurture souls through heartfelt words and meaningful stories, believing in embracing our imperfections to become the best version of ourselves.</p>
     <div class="hero-actions reveal" style="transition-delay:200ms">
-      <a href="/begin-your-journey/" class="btn btn-primary">Begin Your Journey</a>
+      <a href="/begin-your-journey/" class="btn btn-primary btn-journey">
+        <span class="btn-journey-title">Begin Your Journey</span>
+        <span class="btn-journey-sub">Faith.Growth.Community</span>
+      </a>
       <a href="/about/" class="btn btn-secondary">My story</a>
     </div>
     <div class="hero-socials reveal" style="transition-delay:300ms">
