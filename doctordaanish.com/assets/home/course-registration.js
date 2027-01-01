@@ -18,9 +18,23 @@ function showRegistrationSection(targetId) {
 for (const link of registerLinks) {
   link.addEventListener('click', e => {
     e.preventDefault();
-    showRegistrationSection(link.dataset.registerTarget);
+    const targetId = link.dataset.registerTarget;
+    if (window.location.hash !== `#${targetId}`) {
+      history.replaceState(null, '', `#${targetId}`);
+    }
+    showRegistrationSection(targetId);
   });
 }
+
+function revealFromHash() {
+  const hashId = window.location.hash.replace(/^#/, '');
+  if (!hashId) return;
+  const target = sections.find(section => section.id === hashId);
+  if (target) showRegistrationSection(target.id);
+}
+
+window.addEventListener('hashchange', revealFromHash);
+revealFromHash();
 
 function syncBusinessDetails(form) {
   const group = form.querySelector('#business-details-group');
