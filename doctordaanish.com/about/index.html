@@ -1314,7 +1314,12 @@ button.journey-quote-header:focus-visible {
 <link rel="icon" type="image/png" href="/assets/branding/favicon.png">
 <link rel="stylesheet" href="/assets/branding/footer.css?v=1">
 <script src="/assets/branding/footer.js?v=1" defer></script>
-</head><body class="site-spacing page-about">
+<style>
+.page-about .editorial-quote { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:260px; width:100%; padding:clamp(24px,5vw,48px); text-align:center; border:1px solid #C2A46D; border-radius:22px; background:#F2EBDD; color:#4A235A; }
+.editorial-quote > span { font:500 60px/0.8 'Newsreader',serif; color:#9e7b3b; }
+.editorial-quote blockquote { margin:16px 0; font:500 clamp(24px,3vw,36px)/1.3 'Newsreader',serif; }
+.editorial-quote p { font:600 14px/1.5 'Plus Jakarta Sans',sans-serif; margin:12px 0 0; }
+</style></head><body class="site-spacing page-about">
 <nav>
   <a href="/" class="logo"><img class="brand-icon" src="/assets/branding/favicon.png" alt="" width="36" height="36"><span>Madiha Rasheed</span></a>
   <ul class="nav-links">
@@ -1332,7 +1337,7 @@ button.journey-quote-header:focus-visible {
         <a href="/begin-your-journey/#mentorship">1:1 Mentorship<span class="item-sub">Begin your personal growth journey</span></a>
       </div>
     </li>
-    <li><a href="/#newsletter" class="cta-link">Subscribe to Newsletter</a></li>
+    <li><a href="/articles/#newsletter" class="cta-link">Subscribe to Newsletter</a></li>
   </ul>
   <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav><main>
@@ -1340,28 +1345,17 @@ button.journey-quote-header:focus-visible {
   <div class="editorial-hero__inner">
     <div class="editorial-hero__copy">
       <span class="editorial-eyebrow">About Madiha Rasheed</span>
-      <h1>Every chapter has shaped who I am.</h1>
+      <h1>A Writer, an Educator &amp; an Entrepreneur</h1>
       <p class="editorial-hero__subtitle">Read my journey, travel with my soul, and discover yours.</p>
       <div class="editorial-hero__meta">
-        <p class="editorial-hero__roles">Writer &middot; Educator &middot; Entrepreneur</p>
+        
         <a href="#my-journey" class="editorial-hero__jump">
           Explore the chapters
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
         </a>
       </div>
     </div>
-    <div class="editorial-visual">
-      <span class="editorial-visual__ornament" aria-hidden="true">
-        <svg viewBox="0 0 36 36"><path d="M18 2l3.1 10.9L32 16l-10.9 3.1L18 30l-3.1-10.9L4 16l10.9-3.1z"/><circle cx="30" cy="6" r="1.4"/><circle cx="6" cy="28" r="1.1"/></svg>
-      </span>
-      <div class="editorial-visual__frame">
-        <img class="editorial-visual__main" src="/assets/generated/education.jpg" alt="Stack of burgundy and ivory hardcover books with a gold key bookmark in warm morning light" loading="eager" decoding="async">
-      </div>
-      <div class="editorial-visual__inset" aria-hidden="true">
-        <img src="/assets/generated/writing.jpg" alt="" loading="eager" decoding="async">
-      </div>
-      <span class="editorial-visual__caption" aria-hidden="true">Four chapters</span>
-    </div>
+    <div class="editorial-visual editorial-quote" aria-label="Quote by Madiha Rasheed"><span aria-hidden="true">&ldquo;</span><blockquote>Embrace your Imperfection to be the best version of yourself.</blockquote><p>Madiha Rasheed</p></div>
   </div>
 </section>
 <svg class="editorial-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 32 C360 88 720 -8 1080 38 S1320 74 1440 44 V80 H0Z" fill="#FAF8F3"/></svg>
@@ -1489,7 +1483,7 @@ button.journey-quote-header:focus-visible {
             <div class="journey-chapter" id="year-2026">
               <h4>Weekly Reflections</h4>
               <p>Additionally, In 2026, I started writing reflections - a weekly letter to take a pause, reflect, and help you to become the best version of yourself.</p>
-              <p><a href="/#newsletter">Subscribe to the newsletter</a></p>
+              <p><a href="/articles/#newsletter">Subscribe to the newsletter</a></p>
             </div>
           </div>
         </div>
@@ -1522,18 +1516,9 @@ button.journey-quote-header:focus-visible {
       </div>
     </article>
 
-    <article class="journey-quote-card" id="journey-deen-quote">
-      <div class="journey-quote-header">
-        <div class="journey-quote-top">
-          <div class="journey-quote-meta">
-            <span class="journey-quote-mark" aria-hidden="true">&ldquo;</span>
-            <blockquote class="journey-quote-text">&ldquo;It is our primary responsibility to learn Deen, as Deen is a complete way of life for us.&rdquo;</blockquote>
-          </div>
-        </div>
-      </div>
-    </article>
+    
   </div>
-  <div class="closing prose"><p>&ldquo;Embrace your Imperfection to be the best version of yourself.&rdquo;</p><p class="signature">Madiha Rasheed</p></div>
+  
 </section></main><footer class="madiha-footer">
   <div class="madiha-footer__container">
     <div class="madiha-footer__grid">
@@ -1553,7 +1538,7 @@ button.journey-quote-header:focus-visible {
           <li><a class="madiha-footer__link" href="/courses/">Courses</a></li>
           <li><a class="madiha-footer__link" href="/articles/">Read and Reflect</a></li>
           <li><a class="madiha-footer__link" href="/begin-your-journey/">Begin Your Journey</a></li>
-          <li><a class="madiha-footer__link" href="/#newsletter">Subscribe to Newsletter</a></li>
+          <li><a class="madiha-footer__link" href="/articles/#newsletter">Subscribe to Newsletter</a></li>
         </ul>
       </div>
       <div class="madiha-footer__column madiha-footer__contact">
@@ -1561,7 +1546,6 @@ button.journey-quote-header:focus-visible {
         <ul class="madiha-footer__links">
           <li><a class="madiha-footer__link" href="mailto:team@madiharasheed.com">team@madiharasheed.com</a></li>
           <li><a class="madiha-footer__link" href="tel:+923492471307">+92 3492471307</a></li>
-          <li><a class="madiha-footer__link" href="/speakerform/">Speaking Invitation</a></li>
         </ul>
         <a class="madiha-footer__social" href="https://www.linkedin.com/in/madiha-rasheed-39660b290/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Madiha Rasheed on LinkedIn">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zm7 0h3.83v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.32h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96v5.7h-4v-12z"/></svg>

@@ -1,6 +1,6 @@
 # Reflections newsletter deployment
 
-The homepage form uses `/api/newsletter/`, an independent Vercel Node.js function. The existing Reflections content, imagery and newsletter animations stay in the homepage. The navbar points to `/#newsletter` and the email confirmation and unsubscribe links open `/newsletter/manage/`.
+The Read and Reflect page form uses `/api/newsletter/`, an independent Vercel Node.js function. The original newsletter image and subscription form now appear at `/articles/#newsletter`. The navbar points to `/articles/#newsletter` and the email confirmation and unsubscribe links open `/newsletter/manage/`.
 
 ## Dedicated subscriber storage
 
@@ -52,7 +52,7 @@ Keep Vercel OIDC enabled. The homepage uses the previously installed free [Verce
 ## Activate and verify
 
 1. Save the required production secrets and redeploy the site. Vercel applies environment changes to new deployments.
-2. Visit `/api/newsletter/` on the official website. `{"ready":true}` indicates that database connectivity, indexes and SMTP authentication succeeded. The home form remains disabled if these checks do not pass.
+2. Visit `/api/newsletter/` on the official website. `{"ready":true}` indicates that database connectivity, indexes and SMTP authentication succeeded. The newsletter form remains disabled if these checks do not pass.
 3. Submit an email address you own, check the consent box, and open the transactional confirmation email. Only after clicking Confirm subscription, saving the active subscriber and receiving SMTP acceptance for the owner notification does the site display `Thank you for subscribing to Reflections!`.
 4. Confirm that the owner notification arrives at `miss.madiharasheed@gmail.com`. SMTP acceptance by the provider and actual inbox receipt are separate checks.
 5. Open the private unsubscribe link in the confirmation email, then confirm unsubscribe. Verify that the database record is unsubscribed and its stored email has been removed.

@@ -24,7 +24,7 @@
   new ResizeObserver(updateOffset).observe(nav);
 
   document.addEventListener('click', event => {
-    const link = event.target instanceof Element && event.target.closest('a[href="#newsletter"], a[href="/#newsletter"]');
+    const link = event.target instanceof Element && event.target.closest('a[href="#newsletter"], a[href="/articles/#newsletter"]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     menu.classList.remove('mobile-open');

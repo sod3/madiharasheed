@@ -89,3 +89,14 @@
 .reflections-invite h2 { font:500 28px/1.15 'Newsreader',serif; color:#4a235a; margin:0 0 8px; } .reflections-invite p { margin:0; line-height:1.6; font-size:14px; } .reflections-invite a { color:#faf8f3; background:#4a235a; padding:12px 18px; border-radius:999px; font-size:14px; font-weight:600; text-decoration:none; } .reflections-invite a:hover { background:#2e1437; } .reflections-invite a:focus-visible { outline:2px solid #4a235a; outline-offset:4px; }
 .writings-list-title { text-align:center; margin:0 0 22px; font-size:clamp(30px,4vw,40px); }
 @media(max-width:700px) { .upcoming-book { grid-template-columns:1fr; gap:18px; } .upcoming-book-copy { text-align:center; } .reflections-invite { justify-content:center; text-align:center; } }
+
+/* Newsletter moved from the home page, retaining the original image and subscription API. */
+.reflections-invite.newsletter { display:grid; grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr); gap:clamp(20px,4vw,42px); align-items:center; text-align:left; padding:clamp(20px,4vw,38px); }
+.reflections-banner { display:block; width:100%; height:auto; border-radius:12px; }
+.reflections-copy { min-width:0; }
+.reflections-copy > p { margin-bottom:20px; }
+.reflections-copy .newsletter-btn { border:0; border-radius:999px; padding:12px 18px; background:#4A235A; color:#FAF8F3; font:600 14px/1.4 'Plus Jakarta Sans',sans-serif; }
+.reflections-copy .reflections-contact { margin:16px 0 0; font-size:13px; }
+.reflections-copy .reflections-contact a { background:none; padding:0; color:#4A235A; text-decoration:underline; }
+@media(max-width:850px) { .reflections-invite.newsletter { grid-template-columns:1fr; } .reflections-banner { max-width:560px; margin:auto; } }
+@media(max-width:550px) { .reflections-copy .reflections-form__fields { grid-template-columns:1fr; } }

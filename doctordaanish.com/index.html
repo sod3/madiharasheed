@@ -214,8 +214,10 @@
   .hero {
     position: relative;
     width: 100%;
-    height: 92vh;
-    min-height: 560px;
+    height: auto;
+    min-height: max(560px, 92vh);
+    display: flex;
+    align-items: flex-end;
     overflow: hidden;
   }
   .wave-divider {
@@ -253,11 +255,12 @@
   .hero-content {
     position: relative;
     z-index: 2;
-    height: 100%;
+    width: 100%;
+    height: auto;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 0 clamp(24px, 6vw, 80px) clamp(56px, 9vh, 110px);
+    padding: clamp(32px, 5vh, 64px) clamp(24px, 6vw, 80px) clamp(96px, 12vh, 120px);
     max-width: 980px;
   }
   .hero-eyebrow {
@@ -269,13 +272,22 @@
     opacity: 1;
     text-shadow: 0 1px 6px rgba(0,0,0,0.35);
   }
+  .hero-heading {
+    width: fit-content;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
   .hero-bismillah {
     display: inline-flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    align-self: center;
+    text-align: center;
     width: fit-content;
     max-width: 100%;
-    margin: 0 0 clamp(14px, 2vw, 22px);
+    margin: 0 0 18px;
     font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
     font-weight: 400;
     font-size: clamp(24px, 3vw, 34px);
@@ -397,7 +409,7 @@
   @media (max-width: 720px) {
     .nav-links { display: none; }
     .nav-toggle { display: block; }
-    .hero { height: 100vh; min-height: 640px; }
+    .hero { height: auto; min-height: 640px; min-height: max(640px, 100svh); }
     .hero-content { padding-bottom: 64px; }
     .hero-bismillah { font-size: clamp(22px, 6.2vw, 28px); margin-bottom: 12px; }
   }
@@ -2124,7 +2136,7 @@ body.cert-modal-open {
 <link rel="stylesheet" href="/assets/home/personal-growth.css?v=2">
 <script src="/assets/home/personal-growth.js?v=2" defer></script>
 <link rel="stylesheet" href="/assets/home/reflections.css?v=1">
-<script src="/assets/home/reflections.js?v=1" defer></script>
+<script>if (location.hash === "#newsletter") location.replace("/articles/#newsletter");</script>
 </head>
 <body class="site-spacing page-home">
 
@@ -2145,7 +2157,7 @@ body.cert-modal-open {
         <a href="/begin-your-journey/#mentorship">1:1 Mentorship<span class="item-sub">Begin your personal growth journey</span></a>
       </div>
     </li>
-    <li><a href="/#newsletter" class="cta-link">Subscribe to Newsletter</a></li>
+    <li><a href="/articles/#newsletter" class="cta-link">Subscribe to Newsletter</a></li>
   </ul>
   <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
@@ -2155,8 +2167,10 @@ body.cert-modal-open {
     <source src="/assets/hero-writing-desktop-v3.webm" type="video/webm">
   </video>
   <div class="hero-content">
+    <div class="hero-heading">
     <p class="hero-bismillah reveal" aria-label="Bismillah-ir-Rahman-ir-Rahim"><span lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</span></p>
     <h1 class="reveal">Madiha Rasheed</h1>
+    </div>
     <p class="hero-roles reveal" style="transition-delay:60ms"><span>Writer</span><span class="role-dot" aria-hidden="true">&middot;</span><span>Educator</span><span class="role-dot" aria-hidden="true">&middot;</span><span>Entrepreneur</span></p>
     <p class="subhead reveal" style="transition-delay:100ms">I believe in Faith, Growth and Community altogether. I’m a storyteller who aspires to nurture souls through heartfelt words and meaningful stories, believing in embracing our imperfections to become the best version of ourselves.</p>
     <div class="hero-actions reveal" style="transition-delay:200ms">
@@ -2216,7 +2230,7 @@ body.cert-modal-open {
         data-cert-title="ECP Certificate, Enterprise Challenge Pakistan"
         data-cert-issuer="Prince's Trust International &amp; SEED Ventures"
         data-cert-date="Feb 2024"
-        data-cert-desc="Certificate of Participation awarded to Madiha Rasheed for active participation in Enterprise Challenge Pakistan, 2023 to 2024, Pakistan's largest entrepreneurship challenge for young people."
+        data-cert-desc="Certificate of Participation awarded to Madiha Rasheed for active participation in Enterprise Challenge Pakistan, 2023 to 2024, Pakistan's largest nationwide entrepreneurship apprenticeship program for young people."
         aria-label="View full certificate: ECP Certificate, Enterprise Challenge Pakistan">
         <div class="cert-marquee-media">
           <img src="/assets/certificates/ecp-certificate.jpg" alt="Enterprise Challenge Pakistan Certificate awarded to Madiha Rasheed" loading="lazy">
@@ -2262,7 +2276,7 @@ body.cert-modal-open {
         data-cert-title="The Capstone Program, Cohort 1"
         data-cert-issuer="The Capstone Program"
         data-cert-date="Cohort 1"
-        data-cert-desc="Certificate of Completion awarded to Madiha Rasheed for successfully completing and actively contributing to Cohort 1 of The Capstone Program, recognizing dedication, professional growth, and impactful participation."
+        data-cert-desc="Certificate of Completion awarded to Madiha Rasheed for successfully completing and actively participating in Cohort 1 of The Capstone Program, a highly selective nationwide mentorship program in which global mentors provided mentorship to dedicated students from across Pakistan."
         aria-label="View full certificate: The Capstone Program, Cohort 1">
         <div class="cert-marquee-media">
           <img src="/assets/certificates/tcp-certificate.jpg" alt="The Capstone Program Certificate of Completion awarded to Madiha Rasheed" loading="lazy">
@@ -2539,46 +2553,7 @@ body.cert-modal-open {
   </div>
 </section>
 
-<section class="newsletter" id="newsletter" tabindex="-1">
-  <div class="newsletter-inner">
-    <h2 class="newsletter-heading reveal">
-      Newsletter
-      <span class="newsletter-info">
-        <button class="newsletter-info-icon" aria-label="Why Reflections?" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 18h6"/>
-            <path d="M10 22h4"/>
-            <path d="M12 2a6 6 0 0 0-4 10.5c.6.55 1 1.3 1 2.1V16h6v-1.4c0-.8.4-1.55 1-2.1A6 6 0 0 0 12 2z"/>
-          </svg>
-        </button>
-        <span class="newsletter-info-tooltip">
-          <strong>Why Reflections?</strong>
-          <span><span class="insight-em">Reflections</span> is a weekly letter to take a pause, reflect, and help you become the best version of yourself, written by Madiha Rasheed.</span>
-        </span>
-      </span>
-    </h2>
-    <div class="newsletter-banner reveal">
-      <img src="/assets/generated/newsletter-banner.jpg" alt="Weekly Reflections newsletter stationery sealed with burgundy wax stamps">
-      <svg class="crack-overlay" aria-hidden="true"></svg>
-    </div>
-    <p class="newsletter-tagline reveal" style="transition-delay:100ms">In 2026, I started writing reflections, a weekly letter to take a pause, reflect, and help you become the best version of yourself. Subscribe to the newsletter here for weekly reflections.</p>
-    <div class="newsletter-cta reveal" style="transition-delay:200ms">
-      <form class="reflections-form" id="reflections-form" action="/api/newsletter/" method="POST" novalidate>
-        <label class="reflections-form__label" for="reflections-email">Email address</label>
-        <div class="reflections-form__fields">
-          <input id="reflections-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
-          <button class="btn btn-primary newsletter-btn" type="submit" disabled aria-disabled="true">Subscribe to Newsletter</button>
-        </div>
-        <div class="reflections-form__trap" aria-hidden="true"><input type="text" name="honeypot" tabindex="-1" autocomplete="off"></div>
-        <label class="reflections-form__consent"><input type="checkbox" name="consent" required><span>I agree to receive Reflections by email and understand that I can unsubscribe at any time.</span></label>
-        <p class="reflections-form__privacy">Your email will only be used for newsletter updates. Please check your inbox to confirm your subscription. You can unsubscribe at any time.</p>
-        <p class="reflections-form__status" id="reflections-status" role="status" tabindex="-1">Online subscription availability is being checked.</p>
-        <noscript><p>Please enable JavaScript to subscribe online.</p></noscript>
-      </form>
-    </div>
-  </div>
-  <div class="newsletter-fade" aria-hidden="true"></div>
-</section>
+
 
 <script>
   // Global scroll-reveal: elements marked .reveal rise up and fade in once,
@@ -3153,7 +3128,7 @@ body.cert-modal-open {
           <li><a class="madiha-footer__link" href="/courses/">Courses</a></li>
           <li><a class="madiha-footer__link" href="/articles/">Read and Reflect</a></li>
           <li><a class="madiha-footer__link" href="/begin-your-journey/">Begin Your Journey</a></li>
-          <li><a class="madiha-footer__link" href="/#newsletter">Subscribe to Newsletter</a></li>
+          <li><a class="madiha-footer__link" href="/articles/#newsletter">Subscribe to Newsletter</a></li>
         </ul>
       </div>
       <div class="madiha-footer__column madiha-footer__contact">
@@ -3161,7 +3136,6 @@ body.cert-modal-open {
         <ul class="madiha-footer__links">
           <li><a class="madiha-footer__link" href="mailto:team@madiharasheed.com">team@madiharasheed.com</a></li>
           <li><a class="madiha-footer__link" href="tel:+923492471307">+92 3492471307</a></li>
-          <li><a class="madiha-footer__link" href="/speakerform/">Speaking Invitation</a></li>
         </ul>
         <a class="madiha-footer__social" href="https://www.linkedin.com/in/madiha-rasheed-39660b290/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="Madiha Rasheed on LinkedIn">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 8.98h4v12H3v-12zm7 0h3.83v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v6.32h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96v5.7h-4v-12z"/></svg>
